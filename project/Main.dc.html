@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Matt Mabin — Senior Graphic Designer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+.mm-intro{animation:mmOut .8s cubic-bezier(.76,0,.24,1) 2.2s forwards}
+.mm-line{display:block;opacity:0;transform:translateY(-60vh);animation:mmIn .85s cubic-bezier(.2,1.25,.45,1) forwards}
+.mm-line2{animation-delay:.2s}.mm-line3{animation-delay:.4s}
+.mm-drop{transform:translateY(105%);animation:mmDrop .9s cubic-bezier(.3,1.35,.5,1) .45s forwards}
+@keyframes mmDrop{to{transform:translateY(0)}}
+.mm-ground{transform:scaleX(0);transform-origin:0 50%;animation:mmGround .8s cubic-bezier(.65,0,.35,1) .15s forwards}
+@keyframes mmGround{to{transform:scaleX(1)}}
+@keyframes mmSwing{0%{transform:translateY(0) rotate(180deg)}30%{transform:translateY(0) rotate(184deg)}65%{transform:translateY(0) rotate(177.5deg)}100%{transform:translateY(0) rotate(180deg)}}
+@keyframes mmIn{to{opacity:1;transform:none}}
+@keyframes mmOut{to{transform:translateY(-100%);visibility:hidden}}
+@media (prefers-reduced-motion: reduce){.mm-line,.mm-drop,.mm-ground{animation-duration:.01s;animation-delay:0s}.mm-intro{animation:mmFade .4s ease 1.6s forwards}}
+@keyframes mmFade{to{opacity:0;visibility:hidden}}
+@keyframes rvUp{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+@keyframes rvImg{from{opacity:0;transform:scale(.9);clip-path:inset(14% 8% round 12px)}to{opacity:1;transform:none;clip-path:inset(0 round 0)}}
+@keyframes rvPar{from{transform:translateY(-7%) scale(1.15)}to{transform:translateY(7%) scale(1.15)}}
+@keyframes hlIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes hlLeft{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
+@keyframes hlRight{from{opacity:0;transform:translateX(140px)}to{opacity:1;transform:none}}
+@keyframes rvLeft{from{opacity:0;transform:translateX(-220px)}to{opacity:1;transform:none}}
+@keyframes rvRight{from{opacity:0;transform:translateX(220px)}to{opacity:1;transform:none}}
+@keyframes rvPop{0%{opacity:0;transform:translateY(110px) scale(.92)}65%{opacity:1;transform:translateY(-10px) scale(1.015)}82%{transform:translateY(3px) scale(.998)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+.hl{animation:hlIn .9s cubic-bezier(.2,.7,.2,1) both}
+.hlL{animation:hlLeft 1s cubic-bezier(.16,.8,.2,1) both}
+.hlR{animation:hlRight 1s cubic-bezier(.16,.8,.2,1) both}
+@supports (animation-timeline: view()){
+.rv-l{animation:rvLeft linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.rv-l2{animation:rvLeft linear both;animation-timeline:view();animation-range:entry 20% cover 38%}
+.rv-r{animation:rvRight linear both;animation-timeline:view();animation-range:entry 10% cover 34%}
+.rv-pop{animation:rvPop linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.rv{animation:rvUp linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.rv-img{animation:rvImg linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+.rv-par{animation:rvPar linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+}
+}
+.hl1{animation-delay:2.5s}.d1{animation-delay:2.6s}.d2{animation-delay:2.78s}.d3{animation-delay:2.96s}.hl3{animation-delay:3.15s}.hl4{animation-delay:3.3s}.hl5{animation-delay:2.7s}
+.nointro .hl1{animation-delay:.1s}.nointro .d1{animation-delay:.2s}.nointro .d2{animation-delay:.38s}.nointro .d3{animation-delay:.56s}.nointro .hl3{animation-delay:.75s}.nointro .hl4{animation-delay:.9s}.nointro .hl5{animation-delay:.3s}
+.bg-sparkle{position:absolute;left:0;right:0;top:-12%;bottom:-12%;background:url(/_blob/4d0953d03e58bb005af6ee09cee39601) center/cover no-repeat;pointer-events:none;z-index:0}
+.logo{filter:grayscale(1);opacity:.6;transition:filter .3s ease,opacity .3s ease,transform .3s ease}
+.logo:hover{filter:none;opacity:1;transform:scale(1.06)}
+@media (max-width:640px){
+.logo-wrap{padding:36px 0 40px!important;gap:20px!important}
+.logo-wrap>p{padding:0 24px;font-size:13px!important}
+.logos{display:flex!important;flex-wrap:nowrap;align-items:center;gap:32px!important;overflow-x:auto;padding:4px 24px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%)}
+.logos::-webkit-scrollbar{display:none}
+.logos img{flex:0 0 auto;max-height:34px!important;max-width:96px!important;scroll-snap-align:start}
+}
+body{margin:0}
+a{color:#d42a47}a:hover{color:#a81d36}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="font-family: 'Urbanist', system-ui, sans-serif; color: #1d2735; background: #ffffff; min-width: 0; overflow-x: clip">
+
+<sc-if value="{{showIntro}}" hint-placeholder-val="{{ false }}">
+<div class="mm-intro" aria-hidden="true" style="position: fixed; inset: 0; z-index: 50; background: #ffffff; overflow: hidden">
+<p style="position: absolute; top: 7vh; left: 6vw; right: 6vw; z-index: 3; margin: 0; font-family: 'Urbanist', system-ui, sans-serif; font-weight: 700; font-size: clamp(64px, min(11vw, 17vh), 190px); line-height: 0.92; letter-spacing: -0.035em; color: {{accent}}"><span class="mm-line">Hello</span><span class="mm-line mm-line2">there!</span><span class="mm-line mm-line3" style="margin-top: 0.35em; font-size: 0.17em; font-weight: 400; font-style: italic; letter-spacing: 0; color: #1d2735">(in my best Obi-Wan Kenobi voice)</span></p>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; justify-content: center">
+<img class="mm-drop" src="/_blob/d36df04413bcf2af6bee894e7a3ebb8d" alt="" style="display: block; height: 62vh; width: auto; max-width: 92vw; object-fit: contain">
+</div>
+</div>
+</sc-if>
+
+<header style="position: relative; overflow: hidden; background: #1d2735; color: #ffffff">
+<div class="bg-sparkle rv-par" aria-hidden="true" style="opacity: 0.35"></div>
+<nav aria-label="Main" style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<a href="#top" style="text-decoration: none; color: {{accent}}; font-weight: 700; font-size: 24px; letter-spacing: 0.06em; line-height: 0.95">MATT<br>MABIN</a>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<a href="#work" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 0">Work</a>
+<a href="#about" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 0">About</a>
+<a href="#contact" style="color: #1d2735; background: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px">Get in touch</a>
+</div>
+</nav>
+
+<section id="top" style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 40px 40px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<p class="hl hl1" style="margin: 0; font-size: 18px; font-weight: 300; letter-spacing: 0.32em; text-transform: uppercase; color: #ffffff">Portfolio <span style="font-weight: 700; letter-spacing: 0.08em; color: #ff7a8c">2026</span></p>
+<h1 style="margin: 0; font-weight: 300; font-size: clamp(56px, 8vw, 120px); line-height: 0.98; letter-spacing: -0.02em"><span class="hlL d1" style="display: block; font-weight: 700">Dive into</span><span class="hlR d2" style="display: block; font-weight: 400; font-style: italic; color: {{accent}}">my world</span><span class="hlL d3" style="display: block">of design</span></h1>
+<p class="hl hl3" style="margin: 0; max-width: 520px; font-size: 19px; font-weight: 300; line-height: 1.6; color: #d5dbe4">I’m Matt — a senior graphic designer from Caterham with 10+ years making pitch decks, motion graphics and brand work for Shell, Roche, Metro Bank, Noah Media and more.</p>
+<div class="hl hl4" style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="#work" style="background: {{accent}}; color: #ffffff; text-decoration: none; font-weight: 500; font-size: 16px; padding: 16px 28px; border-radius: 999px">See selected work</a>
+<a href="https://vimeo.com/user130620584" style="color: #ffffff; text-decoration: none; font-weight: 500; font-size: 16px; padding: 16px 28px; border-radius: 999px; border: 1.5px solid #5b6778">Watch my videos on Vimeo</a>
+</div>
+</div>
+<div class="hl hl5" style="flex: 1 1 440px; min-width: 0; height: 560px; overflow: hidden; border-radius: 4px">
+<img class="rv-par" src="/_blob/776e799df4ba1f04f46e333a6262a4fa" alt="Matt leaping into the sea" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%">
+</div>
+</section>
+</header>
+
+<section aria-label="Clients" style="border-bottom: 1px solid #e6e8ec">
+<div class="logo-wrap" style="max-width: 1240px; margin: 0 auto; padding: 64px 40px 72px; display: flex; flex-direction: column; gap: 40px">
+<p class="rv" style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1d2735; text-align: center">Companies / agencies <span style="font-weight: 400; font-style: italic; text-transform: none; letter-spacing: 0; color: #d42a47">I’ve had the pleasure of working with</span></p>
+<div class="rv logos" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 32px 40px; align-items: center; justify-items: center">
+<img class="logo" src="/_blob/26e587be4d912342400357509ca34480" alt="Shell" style="max-width: 120px; max-height: 60px; object-fit: contain">
+<img class="logo" src="/_blob/bff29887016578716f9fc483c22e086d" alt="Roche" style="max-width: 120px; max-height: 56px; object-fit: contain">
+<img class="logo" src="/_blob/4ff3140cac3fee4ec9d0207a901c54b6" alt="Olympic Channel" style="max-width: 120px; max-height: 68px; object-fit: contain">
+<img class="logo" src="/_blob/8159cbec9193b50852fa29d7e018c624" alt="Noah Media Group" style="max-width: 120px; max-height: 68px; object-fit: contain">
+<img class="logo" src="/_blob/561ec965d2dfaa50676543468d42aba8" alt="Eni" style="max-width: 120px; max-height: 72px; object-fit: contain">
+<img class="logo" src="/_blob/4d8d796caa66c6e480b28cb1856aa66e" alt="OT Group" style="max-width: 140px; max-height: 40px; object-fit: contain">
+<img class="logo" src="/_blob/0c27833893c4aa211cc9d738b3c795ab" alt="Hallite" style="max-width: 140px; max-height: 44px; object-fit: contain">
+<img class="logo" src="/_blob/6480499b6e697ed79424f6c0b38e4231" alt="Fishawack Health" style="max-width: 140px; max-height: 56px; object-fit: contain">
+<img class="logo" src="/_blob/3714011871cf464aa779bfd9708d7e35" alt="Colas Rail" style="max-width: 140px; max-height: 52px; object-fit: contain">
+<img class="logo" src="/_blob/331ab30bfa4b94e96b5265e886f2d045" alt="Powercor" style="max-width: 140px; max-height: 36px; object-fit: contain">
+<img class="logo" src="/_blob/096e7795ba35c607dd881178f20ce746" alt="Space &amp; Time" style="max-width: 130px; max-height: 60px; object-fit: contain">
+<img class="logo" src="/_blob/19563793ea2b8fefd11d366c3121738d" alt="io powerful thinking" style="max-width: 120px; max-height: 72px; object-fit: contain">
+</div>
+</div>
+</section>
+
+<section id="work" style="background: #f6f5f3">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; font-size: clamp(48px, 6vw, 88px); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em"><span class="rv-l" style="display: block; font-weight: 300; color: #d42a47">Recent</span><span class="rv-l2" style="display: block; font-weight: 700">Work</span></h2>
+<div class="rv-r" role="group" aria-label="Filter projects" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="6">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="{{f.style}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 32px">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="6">
+<a class="rv-pop" href="{{p.href}}" style="display: flex; flex-direction: column; text-decoration: none; color: #1d2735; background: #ffffff; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgba(29,39,53,0.06), 0 8px 24px rgba(29,39,53,0.06)">
+<img class="rv-img" src="{{p.img}}" alt="{{p.alt}}" style="display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: cover; background: #e6e8ec">
+<div style="padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 20px; font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.01em">{{p.title}}</span>
+<span style="font-size: 14px; font-weight: 400; font-style: italic; text-transform: uppercase; letter-spacing: 0.02em; color: #d42a47">{{p.sub}}</span>
+<span style="margin-top: 10px; font-size: 15px; font-weight: 500">{{p.tag}}</span>
+<span style="font-size: 15px; font-weight: 300; line-height: 1.55; color: #3a4556">{{p.desc}}</span>
+<span style="margin-top: 8px; font-size: 14px; font-weight: 500; color: #1d2735">{{p.cta}} →</span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="other" aria-label="Other work" style="background: #ffffff; border-bottom: 1px solid #e6e8ec">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; font-size: clamp(48px, 6vw, 88px); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em"><span class="rv-l" style="display: block; font-weight: 300; color: #d42a47">Other</span><span class="rv-l2" style="display: block; font-weight: 700">Work</span></h2>
+<p class="rv-r" style="margin: 0; max-width: 420px; font-size: 17px; font-weight: 300; line-height: 1.6; color: #3a4556"><span style="font-weight: 400; font-style: italic; color: #d42a47">A bit of everything</span> — decks, videos, emails, iPDFs, banners, logos and more. Tap a category to take a closer look.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px">
+<sc-for list="{{others}}" as="o" hint-placeholder-count="8">
+<button type="button" class="rv-pop" onClick="{{o.open}}" aria-label="Open {{o.cat}}" style="font-family: inherit; text-align: left; cursor: pointer; padding: 0; border: 0; display: flex; flex-direction: column; background: #f6f5f3; color: #1d2735; border-radius: 6px; overflow: hidden">
+<img src="{{o.img}}" alt="" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left center; background: #e6e8ec">
+<span style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em">{{o.cat}}</span>
+<span style="font-size: 13px; font-weight: 400; font-style: italic; text-transform: uppercase; letter-spacing: 0.02em; color: #d42a47">{{o.sub}}</span>
+<span style="margin-top: 6px; font-size: 14px; font-weight: 300; line-height: 1.5; color: #3a4556">{{o.summary}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{lb.show}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{lb.cat}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(17,24,34,0.95); color: #ffffff; display: flex; flex-direction: column; padding: 20px 24px 24px; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1400px; width: 100%; margin: 0 auto">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em">{{lb.cat}}</span>
+<span style="font-size: 14px; font-style: italic; color: #ff7a8c">{{lb.sub}}</span>
+</div>
+<button type="button" onClick="{{close}}" aria-label="Close" style="width: 48px; height: 48px; border-radius: 999px; border: 1.5px solid #5b6778; background: transparent; color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+</div>
+<div style="flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center">
+<img src="{{lb.img}}" alt="{{lb.alt}}" style="display: block; max-width: min(1400px, 100%); max-height: 100%; object-fit: contain; border-radius: 4px; background: #ffffff">
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: 1400px; width: 100%; margin: 0 auto">
+<p style="margin: 0; flex: 1 1 400px; font-size: 14px; font-weight: 300; line-height: 1.6; color: #d5dbe4">{{lb.list}}</p>
+<div style="display: flex; gap: 8px">
+<button type="button" onClick="{{prev}}" style="font-family: inherit; font-size: 14px; font-weight: 500; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1.5px solid #5b6778; background: transparent; color: #ffffff; cursor: pointer">← Previous</button>
+<button type="button" onClick="{{next}}" style="font-family: inherit; font-size: 14px; font-weight: 500; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 0; background: {{accent}}; color: #ffffff; cursor: pointer">Next →</button>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section id="about" style="background: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(64px, 8vw, 128px); line-height: 0.9; letter-spacing: -0.035em; color: {{accent}}"><span class="rv-l" style="display: block">Hello</span><span class="rv-l2" style="display: block">there!</span></h2>
+<span class="rv-l2" style="font-size: 17px; font-weight: 400; font-style: italic; color: #5b6778">Kenobi voice</span>
+</div>
+<div class="rv" style="display: flex; gap: 20px; align-items: center">
+<img src="/_blob/6ce44390bb9b5e97483d4b73d79fb4fc" alt="Illustrated portrait of Matt" style="width: 88px; height: 104px; object-fit: cover; border-radius: 4px">
+<p style="margin: 0; font-size: 24px; line-height: 1.35; font-weight: 300">I’m Matt <span style="font-weight: 400; font-style: italic; color: #d42a47">Mabs</span> — an easy-going Senior Graphic Designer from the delightful town of Caterham.</p>
+</div>
+<p class="rv" style="margin: 0; font-size: 17px; font-weight: 300; line-height: 1.7; color: #3a4556">I’ve been in the design industry for more than ten years. I’ve handled every kind of project — from crafting motion graphics to perfecting PowerPoint decks. I love the challenge in every corner of design.</p>
+<p class="rv" style="margin: 0; font-size: 17px; font-weight: 300; line-height: 1.7; color: #3a4556">Outside design I’ve played hockey for a good 25 years <span style="font-weight: 400; font-style: italic">(astro, not ice — I can’t skate well)</span>. When it’s time to chill I’m a bit of a gaming nerd, a fascination from childhood that ultimately led me into design.</p>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 44px">
+<div class="rv" style="display: flex; flex-direction: column">
+<h3 style="margin: 0 0 12px; font-size: 18px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #d42a47">Experience <span style="font-weight: 400; font-style: italic; text-transform: none; letter-spacing: 0; color: #1d2735">so far</span></h3>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid #e6e8ec"><span style="font-size: 18px; font-weight: 500">Wizzard</span><span style="font-weight: 300; color: #3a4556">Graphic Designer · <span style="font-weight: 400; font-style: italic">May 2024 – Present</span></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid #e6e8ec"><span style="font-size: 18px; font-weight: 500">Freelance</span><span style="font-weight: 300; color: #3a4556">Graphic Designer · <span style="font-weight: 400; font-style: italic">Jan 2021 – Present</span></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid #e6e8ec; border-bottom: 1px solid #e6e8ec"><span style="font-size: 18px; font-weight: 500">Fourleaf</span><span style="font-weight: 300; color: #3a4556">Graphic Designer · <span style="font-weight: 400; font-style: italic">May 2014 – Dec 2020</span></span></div>
+<a href="/_blob/e23251992d7931f7aeeeb9b76c630ae2" download="Matt_Mabin_CV_2026.pdf" style="align-self: flex-start; margin-top: 20px; display: inline-flex; align-items: center; gap: 10px; background: #1d2735; color: #ffffff; text-decoration: none; font-weight: 500; font-size: 15px; padding: 14px 24px; border-radius: 999px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>Download my CV</a>
+</div>
+<div class="rv" style="display: flex; flex-direction: column">
+<h3 style="margin: 0 0 12px; font-size: 18px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #d42a47">Qualifications <span style="font-weight: 400; font-style: italic; text-transform: none; letter-spacing: 0; color: #1d2735">clever clogs!</span></h3>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid #e6e8ec"><span style="font-size: 18px; font-weight: 500">BA (Hons) Visual Communication</span><span style="font-weight: 300; color: #3a4556">Arts University Bournemouth · <span style="font-weight: 400; font-style: italic">3 yrs</span></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid #e6e8ec; border-bottom: 1px solid #e6e8ec"><span style="font-size: 18px; font-weight: 500">Foundation Degree in Art &amp; Design</span><span style="font-weight: 300; color: #3a4556">UCA Epsom · <span style="font-weight: 400; font-style: italic">1 yr</span></span></div>
+</div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #d42a47">My skills</h3>
+<p style="margin: 0; font-size: 17px; font-weight: 500; line-height: 1.6">Photoshop, After Effects, Premiere Pro, Illustrator, XD, InDesign, Microsoft Office, Figma, Mailchimp, Formstack.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="position: relative; overflow: hidden; background: #1d2735; color: #ffffff">
+<div class="bg-sparkle rv-par" aria-hidden="true" style="opacity: 0.6"></div>
+<div style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 112px 40px; display: flex; flex-direction: column; gap: 32px; align-items: flex-start">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(44px, 6.5vw, 96px); line-height: 1; letter-spacing: -0.025em"><span class="rv-l" style="display: block">Got a deck, a video</span><span class="rv-r" style="display: block">or a brand <span style="font-weight: 400; font-style: italic; color: {{accent}}">to bring to life?</span></span></h2>
+<p class="rv" style="margin: 0; font-size: 19px; line-height: 1.6; color: #d5dbe4; max-width: 560px"><span style="font-weight: 700">If you’d like a reference, just shout!</span> <span style="font-weight: 300">I’m available for freelance projects.</span></p>
+<a class="rv" href="mailto:matt.mabin@gmail.com" style="background: {{accent}}; color: #ffffff; text-decoration: none; font-weight: 500; font-size: 18px; padding: 18px 32px; border-radius: 999px">matt.mabin@gmail.com</a>
+</div>
+<footer style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 28px 40px 40px; border-top: 1px solid #364254; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 300; color: #aeb8c6">
+<span><span style="font-weight: 700; letter-spacing: 0.06em; color: #ffffff">MATT MABIN</span> · <span style="letter-spacing: 0.24em">PORTFOLIO</span> 2026</span>
+<div style="display: flex; gap: 24px">
+<a href="https://vimeo.com/user130620584" style="color: #ffffff; font-weight: 500">Vimeo</a>
+<a href="[LINKEDIN URL]" style="color: #ffffff; font-weight: 500">LinkedIn</a>
+</div>
+</footer>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"showIntro":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'All', open: null };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#f0405a';
+    const showIntro = this.props.showIntro ?? true;
+    const all = [
+      { tag: 'Report', title: 'Access Infinity', sub: 'The State of Market Access in 2024', desc: 'A 24-page industry report for a pharma consultancy, made at Wizzard: bold section dividers and data you can scan.', img: '/_blob/43c1d798e75548e56915b9af7a7952f5', alt: 'Access Infinity report cover fanned in front of inside pages', href: 'Wizzard.dc.html', cta: 'Read case study' },
+      { tag: 'App', title: 'The Malmstone Edit', sub: 'Home-planning app', desc: 'A private app for Kate and me: every idea for our new home, pinned to the rooms of the real floor plan.', img: '/_blob/e0d20b1c4f3bbc43268db8d47ef9b71f', alt: 'The Malmstone Edit logo beside a shaded floor plan', href: 'Malmstone.dc.html', cta: 'Read case study' },
+      { tag: 'Web', title: 'TMG Electrical Engineers', sub: 'Website redesign', desc: 'A ground-up redesign for a high-end electrical firm, shaped hand in hand with the client.', img: '/_blob/9572f1312077e1446a94ee92e39107eb', alt: 'New TMG Electrical Engineers homepage', href: 'Tmg.dc.html', cta: 'Read case study' },
+      { tag: 'Campaign', title: 'Roche Diabetes', sub: 'Accu-Chek & mySugr', desc: 'A light-hearted campaign route for a pitch: big objects, vibrant backgrounds and a playful tone.', img: '/_blob/25f90b7cd43329f06f21b3b90d8204ab', alt: 'Roche campaign ads with people leaping on bright backgrounds', href: 'Case.dc.html', cta: 'Read case study' },
+      { tag: 'Pitch decks', title: 'Olympic Channel', sub: 'Chase the Flame: Road to Paris 2024', desc: 'Pitch deck for Noah Media, built loosely around the sports on the road to Paris.', img: '/_blob/1c9adc739771546836f36295b251a808', alt: 'Olympic Channel pitch deck spreads', href: '#work', cta: 'View project' },
+      { tag: 'Pitch decks', title: 'FIFA World Cup 2026', sub: 'Life Through a Lens', desc: 'A retro, photography-led proposal for Noah Media, coloured by FIFA’s new branding.', img: '/_blob/cac4a9e471e45cc8746f035020ad0c7a', alt: 'FIFA proposal deck pages', href: '#work', cta: 'View project' },
+      { tag: 'Brand', title: 'Blue Luxury Property', sub: 'Rebrand, guidelines & website', desc: 'Exclusive, sophisticated branding for high-end villas in Antigua.', img: '/_blob/5c100bdc19a0ee3344af16e424fc141c', alt: 'Blue Luxury website on a laptop', href: '#work', cta: 'View project' },
+      { tag: 'Motion', title: 'Shell CNNG', sub: 'Video build', desc: 'Storyboards and a new ident, brought to life with lively animation.', img: '/_blob/6f5d7a67551efd1d5f2a3c79933309e4', alt: 'Shell Energy video frames', href: 'https://vimeo.com/901209980', cta: 'Watch video' },
+      { tag: 'Motion', title: 'Shell RNG Benefits', sub: 'Video production', desc: 'Clean, fluid transitions over artboards supplied by Fourleaf.', img: '/_blob/9ad8b7447f5b4d5bbac4442b63259c6e', alt: 'Shell RNG video frames', href: 'https://vimeo.com/901197061', cta: 'Watch video' },
+      { tag: 'Pitch decks', title: 'Token Recovery', sub: 'PowerPoint deck', desc: 'A presentation deck with a dark, techy look.', img: '/_blob/ca94b1616c30675eee23999826e84e30', alt: 'Token Recovery deck cover', href: '#work', cta: 'View project' },
+      { tag: 'Motion', title: 'OT Group SmartPad', sub: 'Conference video', desc: 'Storyboarded and animated with the client for a major conference, on a tight deadline.', img: '/_blob/9b0a635930bdc51ab2e1979a9ca22b59', alt: 'OT Group SmartPad video frames', href: 'https://vimeo.com/901210569', cta: 'Watch video' },
+      { tag: 'Interactive', title: 'TMC', sub: 'Interactive PDF', desc: 'A follow-up PDF for clients that mirrors TMC’s new website.', img: '/_blob/9e701a2488cc53e0fa9ed6ec6279ccc3', alt: 'TMC interactive PDF pages', href: '#work', cta: 'View project' },
+      { tag: 'Motion', title: 'Hallite', sub: 'Sales presenter video', desc: 'An explainer-style video for a Michelin Group company.', img: '/_blob/4091200e4aab80688050bd170e75f149', alt: 'Hallite video frames', href: 'https://vimeo.com/901870105', cta: 'Watch video' }
+    ];
+    const f = this.state.filter;
+    const labels = ['All', 'Web', 'App', 'Pitch decks', 'Brand', 'Motion', 'Campaign', 'Report', 'Interactive'];
+    const base = 'font-family: inherit; font-size: 14px; font-weight: 500; padding: 12px 18px; min-height: 44px; border-radius: 999px; cursor: pointer; ';
+    const filters = labels.map((label) => ({
+      label,
+      pressed: label === f ? 'true' : 'false',
+      style: base + (label === f ? 'background: #1d2735; color: #ffffff; border: 1.5px solid #1d2735;' : 'background: transparent; color: #1d2735; border: 1.5px solid #c5cbd4;'),
+      pick: () => this.setState({ filter: label })
+    }));
+    const projects = f === 'All' ? all : all.filter((p) => p.tag === f);
+    const rootClass = showIntro ? 'withintro' : 'nointro';
+    const od = [
+      { cat: 'Motion', sub: 'Explainers & conference videos', img: '/_blob/878e3fa85499ff49e5382facb72b4483', items: ['OT Group — Procurement manager video', 'OT Group — Paragon conference video', 'Optime — DHL presenter video', 'ENI — Environmental Golden Rules video', 'Rethinking 2020s — asset videos (Fourleaf)', 'Digital Operation Personalisation (Fourleaf)', 'Agency 53 — animated social banners'] },
+      { cat: 'PowerPoint', sub: 'Shell Motorsport & Metro Bank', img: '/_blob/b0449ca6e7fc5aab2317d18d484e7fcc', items: ['Codugh — information deck', 'Shell Motorsport (Fourleaf)', 'Metro Bank — information deck (Fourleaf)'] },
+      { cat: 'PowerPoint', sub: 'Shell Sustainability & BitcoinSV', img: '/_blob/0429f2d46b67efe4818f4d4e64bd7efa', items: ['BitcoinSV — information deck', 'Shell Sustainability master deck (Fourleaf)'] },
+      { cat: 'Interactive PDFs', sub: 'Toolkits & guides', img: '/_blob/8cedca9fbb44fde11750d1357c9b3089', items: ['Shell Thriving in Change toolkit (Fourleaf)', 'Shell Foundation partners iPDF (Fourleaf)', 'We HRT London — sample pages'] },
+      { cat: 'Website design', sub: 'Layouts & components', img: '/_blob/f9fab883c2c5f1eecdcfde1aea3ab5ce', items: ['Shell Biofuels — website component layouts (Fourleaf)', 'Whatsonchain'] },
+      { cat: 'Email', sub: 'Campaigns & newsletters', img: '/_blob/cdb1e76c98f9196c4d2444a87dcd1207', items: ['Quickplate', 'Freemakers', 'Cubix'] },
+      { cat: 'Email', sub: 'Shell', img: '/_blob/1d4ea316162d5713e71dc5af85cd1990', items: ['Shell Hydrogen', 'Shell Foundation', 'Shell Nature Based Solutions (all Fourleaf)'] },
+      { cat: 'Social & banners', sub: 'LinkedIn, Twitter & Facebook', img: '/_blob/a4fa847800ecca4ccf246c5c049da6a7', items: ['Shell Sky Scenarios LinkedIn banners', 'Global Energy Resources database', 'Shell Scenarios', 'Shell “Powering progress together” Twitter quiz (all Fourleaf)', 'Sports WOD Facebook banners', 'BuzzWell website header'] },
+      { cat: 'Posters', sub: 'Print & infographics', img: '/_blob/9fb8a2c856aab8bd2bb55768f9982582', items: ['MyProtein — infographic', 'Wedding first-dance poster'] },
+      { cat: 'Logo & artwork', sub: 'Identity & illustration', img: '/_blob/2862e7ecb66333cb261089c2e58f54ac', items: ['Artwork for artist JNR', 'Sonning Hockey tour badge', 'Opal & Jaye Photography', 'Pink Ladies Wine — logo'] },
+      { cat: 'Book covers', sub: 'Via 99designs', img: '/_blob/47700515aeda40d410d126f986f4fbf6', items: ['The Veil — Torstein Beck', 'The Boat: Zombie Survivors', 'A Chef’s Approach to Cooking Paleo', 'Momoir — Alyssa DeRose (Kindle)'] }
+    ];
+    const others = od.map((o, i) => ({ ...o, summary: o.items.slice(0, 3).join(' · ') + (o.items.length > 3 ? ' + more' : ''), open: () => this.setState({ open: i }) }));
+    const oi = this.state.open;
+    const cur = oi === null ? null : od[oi];
+    const lb = cur ? { show: true, cat: cur.cat, sub: cur.sub, img: cur.img, alt: cur.cat + ' work samples', list: cur.items.join(' · ') } : { show: false, cat: '', sub: '', img: '', alt: '', list: '' };
+    const close = () => this.setState({ open: null });
+    const next = () => this.setState({ open: ((oi ?? 0) + 1) % od.length });
+    const prev = () => this.setState({ open: ((oi ?? 0) - 1 + od.length) % od.length });
+    return { accent, showIntro, rootClass, filters, projects, others, lb, close, next, prev };
+  }
+}
+</script>
+</body>
+</html>

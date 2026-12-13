@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TMG Electrical Engineers case study — Matt Mabin</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes rvUp{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+@keyframes rvLeft{from{opacity:0;transform:translateX(-220px)}to{opacity:1;transform:none}}
+@keyframes rvPop{0%{opacity:0;transform:translateY(110px) scale(.92)}65%{opacity:1;transform:translateY(-10px) scale(1.015)}82%{transform:translateY(3px) scale(.998)}100%{opacity:1;transform:none}}
+@keyframes hlIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes hlLeft{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
+@keyframes hlRight{from{opacity:0;transform:translateX(140px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+.hl{animation:hlIn .9s cubic-bezier(.2,.7,.2,1) both}
+.hlL{animation:hlLeft 1s cubic-bezier(.16,.8,.2,1) both}
+.hlR{animation:hlRight 1s cubic-bezier(.16,.8,.2,1) both}
+.h1{animation-delay:.1s}.h2d{animation-delay:.28s}.h3d{animation-delay:.45s}.h4d{animation-delay:.6s}
+@supports (animation-timeline: view()){
+.rv{animation:rvUp linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.rv-l{animation:rvLeft linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.rv-pop{animation:rvPop linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+}
+}
+.handle{transition:transform .2s ease}
+.cmp:hover .handle{transform:translate(-50%,-50%) scale(1.08)}
+body{margin:0}
+a{color:#d42a47}a:hover{color:#a81d36}
+</style>
+</helmet>
+<div style="font-family: 'Urbanist', system-ui, sans-serif; color: #1d2735; background: #ffffff; min-width: 0; overflow-x: clip">
+
+<header style="background: #1d2735; color: #ffffff">
+<nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<a href="Main.dc.html" style="text-decoration: none; color: {{accent}}; font-weight: 700; font-size: 24px; letter-spacing: 0.06em; line-height: 0.95">MATT<br>MABIN</a>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<a href="Main.dc.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 0">← All work</a>
+<a href="mailto:matt.mabin@gmail.com" style="color: #1d2735; background: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px">Get in touch</a>
+</div>
+</nav>
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 40px 80px; display: flex; flex-direction: column; gap: 24px">
+<p class="hl h1" style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ff7a8c">TMG Electrical Engineers <span style="font-weight: 400; font-style: italic; letter-spacing: 0.02em; color: #ffffff">Website redesign</span></p>
+<h1 style="margin: 0; font-weight: 300; font-size: clamp(48px, 7vw, 104px); line-height: 0.98; letter-spacing: -0.02em"><span class="hlL h2d" style="display: block; font-weight: 700">Rewired for</span><span class="hlR h3d" style="display: block; font-weight: 400; font-style: italic; color: {{accent}}">a fresh start</span></h1>
+<p class="hl h4d" style="margin: 0; max-width: 680px; font-size: 19px; font-weight: 300; line-height: 1.6; color: #d5dbe4">A ground-up redesign of tmgee.co.uk for a team of NICEIC-qualified electricians specialising in high-end installations, smart homes and LED lighting design.</p>
+</section>
+</header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 64px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; border-bottom: 1px solid #e6e8ec">
+<div class="rv" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #d42a47">Client</span><span style="font-size: 18px; font-weight: 500">TMG Electrical Engineers</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #d42a47">My role</span><span style="font-size: 18px; font-weight: 500">Website design, content structure &amp; motion</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #d42a47">Deliverables</span><span style="font-size: 18px; font-weight: 500">New homepage, services, contact &amp; animated logo intro</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #d42a47">Year</span><span style="font-size: 18px; font-weight: 500">2026</span></div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; text-transform: uppercase"><span class="rv-l" style="display: block; font-weight: 300; color: #d42a47">The</span><span class="rv-l" style="display: block; font-weight: 700">Brief</span></h2>
+</div>
+<div class="rv" style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a4556">TMG’s work is high-end — bespoke lighting schemes, smart home installs, full rewires — and they wanted a website that finally looked the part. Just as importantly, it needed to make it quick and easy for customers to understand what TMG do, trust them, and get in touch for a quote.</p>
+<p style="margin: 0; font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a4556">The plan: strip everything useful out of the existing site, then rebuild it from the ground up with a bolder look, clearer structure and a few moments of delight.</p>
+</div>
+</section>
+
+<section style="background: #1d2735; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; font-size: clamp(44px, 5.5vw, 80px); line-height: 0.95; text-transform: uppercase"><span class="rv-l" style="display: block; font-weight: 300; color: #ff7a8c">Before</span><span class="rv-l" style="display: block; font-weight: 700">&amp; after</span></h2>
+<p class="rv" style="margin: 0; max-width: 380px; font-size: 17px; font-weight: 300; line-height: 1.6; color: #d5dbe4"><span style="font-weight: 400; font-style: italic; color: #ff7a8c">Drag the slider</span> to compare the old tmgee.co.uk homepage with the new design.</p>
+</div>
+
+<div class="cmp rv-pop" style="position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: #0a1f15; box-shadow: 0 24px 60px rgba(0,0,0,0.35)">
+<sc-if value="{{hasAfter}}" hint-placeholder-val="{{ false }}">
+<img src="{{afterImg}}" alt="New TMG Electrical Engineers homepage design" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center">
+</sc-if>
+<sc-if value="{{noAfter}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 8%; background: radial-gradient(700px 500px at 75% 40%, rgba(61,220,151,0.18), transparent 70%), #0a1f15; color: #a9c9b8; font-size: 20px; font-weight: 500; text-align: right">[NEW DESIGN SCREENSHOT]</div>
+</sc-if>
+<div style="position: absolute; inset: 0; clip-path: {{clip}}">
+<sc-if value="{{hasBefore}}" hint-placeholder-val="{{ false }}">
+<img src="{{beforeImg}}" alt="Old tmgee.co.uk homepage" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center">
+</sc-if>
+<sc-if value="{{noBefore}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; padding: 0 8%; background: #e9ebef; color: #5b6778; font-size: 20px; font-weight: 500">[OLD SITE SCREENSHOT]</div>
+</sc-if>
+</div>
+<span aria-hidden="true" style="position: absolute; top: 20px; left: 20px; z-index: 2; padding: 8px 14px; border-radius: 999px; background: rgba(29,39,53,0.85); color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.08em">BEFORE</span>
+<span aria-hidden="true" style="position: absolute; top: 20px; right: 20px; z-index: 2; padding: 8px 14px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.08em">AFTER</span>
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{posPct}}; z-index: 3; width: 3px; margin-left: -1.5px; background: #ffffff; box-shadow: 0 0 12px rgba(0,0,0,0.35); pointer-events: none"></div>
+<div class="handle" aria-hidden="true" style="position: absolute; top: 50%; left: {{posPct}}; z-index: 4; width: 56px; height: 56px; transform: translate(-50%,-50%); border-radius: 999px; background: #ffffff; box-shadow: 0 6px 20px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; gap: 4px; color: #1d2735; pointer-events: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg>
+</div>
+<input type="range" min="0" max="100" step="1" value="{{pos}}" onInput="{{onPos}}" onChange="{{onPos}}" aria-label="Compare the old and new homepage" style="position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize">
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; margin-top: 40px">
+<div class="rv" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ff7a8c">The full homepage <span style="font-weight: 400; font-style: italic; text-transform: none; letter-spacing: 0; color: #ffffff">top to bottom</span></h3>
+<p style="margin: 0; font-size: 17px; font-weight: 300; line-height: 1.6; color: #d5dbe4">Scroll inside the frame to see the whole page: hero, trust strip, emergency call-out bar, expanding service panels and a quick quote form.</p>
+</div>
+<div class="rv-pop" tabindex="0" role="region" aria-label="Full new TMG homepage, scrollable" style="flex: 2 1 520px; min-width: 0; height: 720px; overflow-y: auto; border-radius: 10px; background: #0a1f15; box-shadow: 0 24px 60px rgba(0,0,0,0.35)">
+<img src="/_blob/8e6e629347dfc8f5e7ff7bad5cc194ba" alt="Full-length view of the new TMG Electrical Engineers homepage" style="display: block; width: 100%; height: auto">
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; text-transform: uppercase"><span class="rv-l" style="display: block; font-weight: 300; color: #d42a47">Working</span><span class="rv-l" style="display: block; font-weight: 700">together</span></h2>
+</div>
+<div class="rv" style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 20px; font-weight: 300; line-height: 1.65; color: #1d2735">This was a real collaboration. I worked closely with the TMG team from the very first conversation through to sign-off — they know their trade inside out, so the best ideas came from listening.</p>
+<p style="margin: 0; font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a4556">We went through the old site together page by page, agreed what was worth keeping and what needed to work harder, and talked through the jobs they’re proudest of. Regular check-ins meant feedback landed early, decisions were made together, and there were no surprises at the end — just a site the team genuinely feels represents them.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div class="rv-pop" style="padding: 28px; border-radius: 8px; background: #f6f5f3; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 40px; font-weight: 300; line-height: 1; color: {{accent}}">01</span><span style="font-size: 18px; font-weight: 700; text-transform: uppercase">Listen &amp; audit</span><span style="font-size: 15px; font-weight: 300; line-height: 1.6; color: #3a4556">Kick-off chats to understand TMG’s customers, then a full audit of the existing site’s content.</span></div>
+<div class="rv-pop" style="padding: 28px; border-radius: 8px; background: #f6f5f3; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 40px; font-weight: 300; line-height: 1; color: {{accent}}">02</span><span style="font-size: 18px; font-weight: 700; text-transform: uppercase">Restructure</span><span style="font-size: 15px; font-weight: 300; line-height: 1.6; color: #3a4556">Services, accreditations and contact details reorganised so visitors find what they need fast.</span></div>
+<div class="rv-pop" style="padding: 28px; border-radius: 8px; background: #f6f5f3; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 40px; font-weight: 300; line-height: 1; color: {{accent}}">03</span><span style="font-size: 18px; font-weight: 700; text-transform: uppercase">Design together</span><span style="font-size: 15px; font-weight: 300; line-height: 1.6; color: #3a4556">Design rounds shared and refined with the client, with feedback built in at every stage.</span></div>
+<div class="rv-pop" style="padding: 28px; border-radius: 8px; background: #f6f5f3; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 40px; font-weight: 300; line-height: 1; color: {{accent}}">04</span><span style="font-size: 18px; font-weight: 700; text-transform: uppercase">Polish &amp; motion</span><span style="font-size: 15px; font-weight: 300; line-height: 1.6; color: #3a4556">Finishing touches, including an animated logo intro and scroll animations that bring the site to life.</span></div>
+</div>
+</section>
+
+<section style="background: #f6f5f3">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; text-transform: uppercase"><span class="rv-l" style="display: block; font-weight: 300; color: #d42a47">What</span><span class="rv-l" style="display: block; font-weight: 700">changed</span></h2>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column">
+<div class="rv" style="padding: 22px 0; border-top: 1px solid #dcdfe4; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 19px; font-weight: 500">A bold, premium look</span><span style="font-size: 16px; font-weight: 300; line-height: 1.6; color: #3a4556">A deep green palette with warm coral highlights, big confident type and TMG’s logo drawing itself in on load.</span></div>
+<div class="rv" style="padding: 22px 0; border-top: 1px solid #dcdfe4; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 19px; font-weight: 500">Clear routes to get in touch</span><span style="font-size: 16px; font-weight: 300; line-height: 1.6; color: #3a4556">“Quick quote” and “Call” buttons up front, plus an emergency call-out bar for urgent jobs.</span></div>
+<div class="rv" style="padding: 22px 0; border-top: 1px solid #dcdfe4; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 19px; font-weight: 500">Services you can see</span><span style="font-size: 16px; font-weight: 300; line-height: 1.6; color: #3a4556">Six services in an interactive, photo-led panel. Hover a service and it opens up to show what TMG offer and a quick route to a quote.</span></div>
+<div class="rv" style="padding: 22px 0; border-top: 1px solid #dcdfe4; border-bottom: 1px solid #dcdfe4; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 19px; font-weight: 500">Trust built in</span><span style="font-size: 16px; font-weight: 300; line-height: 1.6; color: #3a4556">NICEIC and Which? Trusted Trader credentials front and centre, so customers feel confident from the first scroll.</span></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; text-transform: uppercase"><span class="rv-l" style="display: block; font-weight: 300; color: #d42a47">The</span><span class="rv-l" style="display: block; font-weight: 700">outcome</span></h2>
+</div>
+<div class="rv" style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a4556">[RESULT — e.g. launch date, more enquiries, or what the client said about the new site.]</p>
+<blockquote style="margin: 0; padding: 28px 32px; background: #1d2735; color: #ffffff; border-radius: 6px; font-size: 22px; line-height: 1.5; font-weight: 400; font-style: italic">“[CLIENT QUOTE FROM TMG]”</blockquote>
+</div>
+</section>
+
+<a href="Case.dc.html" style="display: block; text-decoration: none; color: #ffffff; background: #1d2735">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ff7a8c">Next <span style="font-weight: 400; font-style: italic; text-transform: none; letter-spacing: 0; color: #ffffff">project</span></span>
+<span style="font-size: clamp(30px, 4vw, 52px); font-weight: 300; line-height: 1.1">Roche Diabetes — <span style="font-weight: 400; font-style: italic; color: {{accent}}">living, not logging</span></span>
+</div>
+<img src="/_blob/25f90b7cd43329f06f21b3b90d8204ab" alt="" style="width: 320px; max-width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px">
+</div>
+</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":4400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pos: 50 };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#f0405a';
+    const beforeImg = '/_blob/89d37c45ca02d47e40afbfaccae575b1';
+    const afterImg = '/_blob/8dedafe1b4521f6534e29e6f362be247';
+    const pos = this.state.pos;
+    return {
+      accent,
+      pos,
+      posPct: pos + '%',
+      clip: 'inset(0 ' + (100 - pos) + '% 0 0)',
+      onPos: (e) => this.setState({ pos: Number(e.target.value) }),
+      beforeImg, afterImg,
+      hasBefore: !!beforeImg, noBefore: !beforeImg,
+      hasAfter: !!afterImg, noAfter: !afterImg
+    };
+  }
+}
+</script>
+</body>
+</html>
