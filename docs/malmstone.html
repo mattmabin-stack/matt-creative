@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Malmstone Edit case study — Matt Mabin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;family=Italiana&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes rvUp{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+@keyframes rvLeft{from{opacity:0;transform:translateX(-220px)}to{opacity:1;transform:none}}
+@keyframes rvImg{from{opacity:0;transform:scale(.9);clip-path:inset(14% 8% round 12px)}to{opacity:1;transform:none;clip-path:inset(0 round 0)}}
+@keyframes rvPop{0%{opacity:0;transform:translateY(110px) scale(.92)}65%{opacity:1;transform:translateY(-10px) scale(1.015)}82%{transform:translateY(3px) scale(.998)}100%{opacity:1;transform:none}}
+@keyframes hlIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes hlLeft{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
+@keyframes hlRight{from{opacity:0;transform:translateX(140px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+.hl{animation:hlIn .9s cubic-bezier(.2,.7,.2,1) both}
+.hlL{animation:hlLeft 1s cubic-bezier(.16,.8,.2,1) both}
+.hlR{animation:hlRight 1s cubic-bezier(.16,.8,.2,1) both}
+.h1{animation-delay:.1s}.h2d{animation-delay:.28s}.h3d{animation-delay:.45s}.h4d{animation-delay:.6s}.h5d{animation-delay:.5s}
+@supports (animation-timeline: view()){
+.rv{animation:rvUp linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.rv-l{animation:rvLeft linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.rv-img{animation:rvImg linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+.rv-pop{animation:rvPop linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+}
+}
+body{margin:0}
+a{color:#d42a47}a:hover{color:#a81d36}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-template"><div style="font-family: 'Urbanist', system-ui, sans-serif; color: #1d2735; background: #ffffff; min-width: 0; overflow-x: clip">
+
+<header style="background: #1d2735; color: #ffffff">
+<nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<a href="index.html" style="text-decoration: none; color: {{accent}}; font-weight: 700; font-size: 24px; letter-spacing: 0.06em; line-height: 0.95">MATT<br>MABIN</a>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<a href="index.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 0">← All work</a>
+<a href="mailto:matt.mabin@gmail.com" style="color: #1d2735; background: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px">Get in touch</a>
+</div>
+</nav>
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 40px 72px; display: flex; flex-direction: column; gap: 24px">
+<p class="hl h1" style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ff7a8c">The Malmstone Edit <span style="font-weight: 400; font-style: italic; letter-spacing: 0.02em; color: #ffffff">Home-planning app</span></p>
+<h1 style="margin: 0; font-weight: 300; font-size: clamp(48px, 7vw, 104px); line-height: 0.98; letter-spacing: -0.02em"><span class="hlL h2d" style="display: block; font-weight: 700">Every idea,</span><span class="hlR h3d" style="display: block; font-weight: 400; font-style: italic; color: {{accent}}">pinned to the room</span></h1>
+<p class="hl h4d" style="margin: 0; max-width: 680px; font-size: 19px; font-weight: 300; line-height: 1.6; color: #d5dbe4">A private app for Kate and me to collect every idea for our new home on Malmstone Avenue: links, photos, paint colours and notes, pinned to the rooms of the real floor plan.</p>
+</section>
+</header>
+
+<div style="background: #1d2735">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px">
+<img class="hl h5d" src="assets/e0d20b1c4f3bbc43268db8d47ef9b71f.svg" alt="The Malmstone Edit arch logo beside the first-floor plan, rooms shaded by how many ideas they hold" style="display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: cover; border-radius: 6px 6px 0 0">
+</div>
+</div>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; border-bottom: 1px solid #e6e8ec">
+<div class="rv" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #d42a47">Client</span><span style="font-size: 18px; font-weight: 500">Personal project, for Kate and me</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #d42a47">My role</span><span style="font-size: 18px; font-weight: 500">Idea, design &amp; build, made with AI</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #d42a47">Deliverables</span><span style="font-size: 18px; font-weight: 500">Phone web app, 3D room view, AI room pictures, app tour</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #d42a47">Year</span><span style="font-size: 18px; font-weight: 500">2026</span></div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; text-transform: uppercase"><span class="rv-l" style="display: block; font-weight: 300; color: #d42a47">The</span><span class="rv-l" style="display: block; font-weight: 700">Brief</span></h2>
+</div>
+<div class="rv" style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a4556">Buying a house means ideas everywhere: screenshots, shop links in WhatsApp, paint chips on the fridge. Kate and I wanted one calm place to keep them all, sorted by the room they’re for, that we could both add to from our phones.</p>
+<p style="margin: 0; font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a4556">It started on 26 October with a 3D model of the Malmstone Avenue floor plan. The rest followed from one thought: what if the plan itself was the way in?</p>
+</div>
+</section>
+
+<section style="background: #26352f; color: #f4efe3">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; font-size: clamp(44px, 5.5vw, 80px); line-height: 0.95; text-transform: uppercase"><span class="rv-l" style="display: block; font-weight: 300; color: #e3a58c">The big</span><span class="rv-l" style="display: block; font-weight: 700">idea</span></h2>
+<p class="rv" style="margin: 0; max-width: 420px; font-size: 17px; font-weight: 300; line-height: 1.6; color: #d6dccf"><span style="font-weight: 400; font-style: italic; color: #e3a58c">An architect’s plan + a mood board on the wall.</span> Calm, warm and a little romantic, like an interiors magazine kept by two people.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: stretch">
+<div class="rv-pop" style="background: #faf6ee; color: #1d2621; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<svg role="img" aria-label="Ground floor plan with rooms shaded from pale to deep sage" viewBox="20 40 285 556" style="display: block; width: 100%; max-height: 360px">
+<polygon points="28.3,47.7 268.3,47.7 268.3,230 299,230 299,591.7 186.7,591.7 186.7,543.3 28.3,543.3" fill="#25302b"></polygon>
+<rect x="36.7" y="56.7" width="223.3" height="171.6" fill="#d6dccf"></rect>
+<rect x="36.7" y="238.3" width="254.3" height="135" fill="#7f9a83"></rect>
+<rect x="36.7" y="378.3" width="169" height="157.7" fill="#e3a58c"></rect>
+<path d="M211 378.3h80v158h-80zM195 541.7h96v41.6h-96z" fill="#ebe6db"></path>
+<text x="148" y="148" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="500" fill="#1d2621">Conservatory</text>
+<text x="158" y="310" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="500" fill="#1d2621">Kitchen</text>
+<text x="121" y="461" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="500" fill="#1d2621">Sitting</text>
+</svg>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 18px; font-family: Jost, sans-serif; font-size: 14px; color: #555f59">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #ebe6db; border: 1px solid #c9c3b2"></span>No ideas</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #d6dccf"></span>A few</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #aebfab"></span>Plenty</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #7f9a83"></span>Well planned</span>
+</div>
+</div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 28px; justify-content: center">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 19px; font-weight: 700; text-transform: uppercase">The house, redrawn</span><span style="font-size: 17px; font-weight: 300; line-height: 1.6; color: #d6dccf">The agent’s floor plan rebuilt as a tappable home screen: four floors, 14 rooms, real room sizes. Tap a room and its board opens.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 19px; font-weight: 700; text-transform: uppercase">Rooms deepen as ideas land</span><span style="font-size: 17px; font-weight: 300; line-height: 1.6; color: #d6dccf">Each room turns a deeper sage as we pin more to it, so at a glance you can see which rooms still need some love.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 19px; font-weight: 700; text-transform: uppercase">Its own look</span><span style="font-size: 17px; font-weight: 300; line-height: 1.6; color: #d6dccf">Deliberately not my brand: moss, limestone and blush clay, with Italiana display type over Jost.</span></div>
+</div>
+</div>
+<div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px">
+<div style="border-radius: 8px; overflow: hidden; border: 1px solid #4b6157"><div style="height: 72px; background: #26352f"></div><div style="padding: 10px 14px; background: #33473f; font-size: 14px">Moss · #26352F</div></div>
+<div style="border-radius: 8px; overflow: hidden; border: 1px solid #4b6157"><div style="height: 72px; background: #c9c3b2"></div><div style="padding: 10px 14px; background: #33473f; font-size: 14px">Malmstone · #C9C3B2</div></div>
+<div style="border-radius: 8px; overflow: hidden; border: 1px solid #4b6157"><div style="height: 72px; background: #faf6ee"></div><div style="padding: 10px 14px; background: #33473f; font-size: 14px">Limestone · #FAF6EE</div></div>
+<div style="border-radius: 8px; overflow: hidden; border: 1px solid #4b6157"><div style="height: 72px; background: #e3a58c"></div><div style="padding: 10px 14px; background: #33473f; font-size: 14px">Clay · #E3A58C</div></div>
+<div style="border-radius: 8px; overflow: hidden; border: 1px solid #4b6157; background: #33473f; padding: 14px; display: flex; flex-direction: column; justify-content: center"><span style="font-family: Italiana, Georgia, serif; font-size: 34px; line-height: 1">Aa Italiana</span><span style="font-family: Jost, sans-serif; font-size: 15px; color: #d6dccf; margin-top: 8px">Aa Jost, for everything else</span></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; text-transform: uppercase"><span class="rv-l" style="display: block; font-weight: 300; color: #d42a47">How it</span><span class="rv-l" style="display: block; font-weight: 700">works</span></h2>
+</div>
+<p class="rv" style="flex: 2 1 520px; min-width: 0; margin: 0; font-size: 20px; font-weight: 300; line-height: 1.65; color: #1d2735">It lives on our phones like a real app, with its own icon. Either of us can add an idea in seconds, and we can see when the other is looking at the same board.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div class="rv-pop" style="padding: 28px; border-radius: 8px; background: #f6f5f3; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 40px; font-weight: 300; line-height: 1; color: {{accent}}">01</span><span style="font-size: 18px; font-weight: 700; text-transform: uppercase">Welcome home</span><span style="font-size: 15px; font-weight: 300; line-height: 1.6; color: #3a4556">The arch logo draws itself in, then a keypad. We each have our own six-digit code, so the app knows who added what.</span></div>
+<div class="rv-pop" style="padding: 28px; border-radius: 8px; background: #f6f5f3; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 40px; font-weight: 300; line-height: 1; color: {{accent}}">02</span><span style="font-size: 18px; font-weight: 700; text-transform: uppercase">Paste a link</span><span style="font-size: 15px; font-weight: 300; line-height: 1.6; color: #3a4556">The app reads the shop’s page and pulls back the title, picture, price and shop name, then keeps its own copy of the picture.</span></div>
+<div class="rv-pop" style="padding: 28px; border-radius: 8px; background: #f6f5f3; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 40px; font-weight: 300; line-height: 1; color: {{accent}}">03</span><span style="font-size: 18px; font-weight: 700; text-transform: uppercase">Photos, paint &amp; notes</span><span style="font-size: 15px; font-weight: 300; line-height: 1.6; color: #3a4556">Drop in a batch of photos, pick paint colours straight from a photo, or jot a note. Then love the ones you like.</span></div>
+<div class="rv-pop" style="padding: 28px; border-radius: 8px; background: #f6f5f3; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 40px; font-weight: 300; line-height: 1; color: {{accent}}">04</span><span style="font-size: 18px; font-weight: 700; text-transform: uppercase">See it in the room</span><span style="font-size: 15px; font-weight: 300; line-height: 1.6; color: #3a4556">Lay out furniture in a 3D view of the real room, then get AI pictures of it from four camera angles, using only what we’ve pinned.</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div data-picture-slot="contain" class="rv" style="width: 100%; aspect-ratio: 9 / 16; border-radius: 10px; background: #e9ebef; color: #5b6778; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 500">Floor plan screen</div>
+<div data-picture-slot="contain" class="rv" style="width: 100%; aspect-ratio: 9 / 16; border-radius: 10px; background: #e9ebef; color: #5b6778; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 500">Room board screen</div>
+<div data-picture-slot="contain" class="rv" style="width: 100%; aspect-ratio: 9 / 16; border-radius: 10px; background: #e9ebef; color: #5b6778; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 500">AI room picture</div>
+</div>
+</section>
+
+<section style="background: #1d2735; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 48px">
+<h2 style="margin: 0; font-size: clamp(44px, 5.5vw, 80px); line-height: 0.95; text-transform: uppercase"><span class="rv-l" style="display: block; font-weight: 300; color: #ff7a8c">Built in</span><span class="rv-l" style="display: block; font-weight: 700">two days</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px 32px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px; padding-top: 20px; border-top: 1px solid #364254"><span style="font-size: 56px; font-weight: 300; line-height: 1; color: {{accent}}">11h 21m</span><span style="font-size: 16px; font-weight: 300; color: #d5dbe4">of hands-on building</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px; padding-top: 20px; border-top: 1px solid #364254"><span style="font-size: 56px; font-weight: 300; line-height: 1">2</span><span style="font-size: 16px; font-weight: 300; color: #d5dbe4">build days, 25 Nov and 1 Dec</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px; padding-top: 20px; border-top: 1px solid #364254"><span style="font-size: 56px; font-weight: 300; line-height: 1">2,385</span><span style="font-size: 16px; font-weight: 300; color: #d5dbe4">lines of code in the live app</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px; padding-top: 20px; border-top: 1px solid #364254"><span style="font-size: 56px; font-weight: 300; line-height: 1; color: {{accent}}">£0</span><span style="font-size: 16px; font-weight: 300; color: #d5dbe4">a month to run, on free tiers</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ff7a8c">Day 1 <span style="font-weight: 400; font-style: italic; text-transform: none; letter-spacing: 0; color: #ffffff">the core app</span></span><span style="font-size: 17px; font-weight: 300; line-height: 1.6; color: #d5dbe4">Keypad, floor plan, room boards, photos and product links, live by the evening. 7h 15m and 10 updates.</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ff7a8c">Day 2 <span style="font-weight: 400; font-style: italic; text-transform: none; letter-spacing: 0; color: #ffffff">AI room pictures</span></span><span style="font-size: 17px; font-weight: 300; line-height: 1.6; color: #d5dbe4">3D room layouts, AI pictures from four angles with one consistent look, and phone app icons. 4h 06m and 12 updates.</span></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; text-transform: uppercase"><span class="rv-l" style="display: block; font-weight: 300; color: #d42a47">The</span><span class="rv-l" style="display: block; font-weight: 700">outcome</span></h2>
+</div>
+<div class="rv" style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a4556">[RESULT — e.g. how many ideas you’ve pinned so far, which room is “well planned”, or a decision the app helped you make.]</p>
+<blockquote style="margin: 0; padding: 28px 32px; background: #1d2735; color: #ffffff; border-radius: 6px; font-size: 22px; line-height: 1.5; font-weight: 400; font-style: italic">“[A LINE FROM KATE]”</blockquote>
+</div>
+</section>
+
+<a href="tmg.html" style="display: block; text-decoration: none; color: #ffffff; background: #1d2735">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ff7a8c">Next <span style="font-weight: 400; font-style: italic; text-transform: none; letter-spacing: 0; color: #ffffff">project</span></span>
+<span style="font-size: clamp(30px, 4vw, 52px); font-weight: 300; line-height: 1.1">TMG Electrical — <span style="font-weight: 400; font-style: italic; color: {{accent}}">rewired for a fresh start</span></span>
+</div>
+<img src="assets/9572f1312077e1446a94ee92e39107eb.jpg" alt="" style="width: 320px; max-width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px">
+</div>
+</a>
+
+</div></template>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":5800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#f0405a' };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

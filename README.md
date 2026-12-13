@@ -17,3 +17,13 @@ Source for Matt Mabin's portfolio site, exported from the Claude Design canvas "
 In the pages, images are referenced as `/_blob/<id>`. Each one is saved here as `assets/<id>.<ext>`. To view the pages outside the canvas, rewrite `/_blob/<id>` to `../assets/<id>.<ext>`.
 
 Brand: Urbanist; navy #1d2735, accent #f0405a, link red #d42a47, pink #ff7a8c, light background #f6f5f3.
+
+## The website
+
+`docs/` is the live site, built for GitHub Pages: `index.html` is the home page and each case study has its own page. Rebuild it after changing anything in `project/` with:
+
+```
+python3 tools/build.py
+```
+
+`tools/dc-lite.js` is a small runtime that lets the pages run outside the canvas (the work filter, the other-work viewer and the TMG before/after slider).
