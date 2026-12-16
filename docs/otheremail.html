@@ -12,6 +12,7 @@
 @keyframes numIn{from{opacity:0;transform:translateY(60px) rotate(-6deg)}to{opacity:1;transform:none}}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes rvPop{0%{opacity:0;transform:translateY(90px) scale(.94)}65%{opacity:1;transform:translateY(-8px) scale(1.01)}100%{opacity:1;transform:none}}
+@keyframes rvImg{from{opacity:0;transform:scale(.94) translateY(40px)}to{opacity:1;transform:none}}
 @keyframes rvUp{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
 .mq-track{display:flex;width:max-content}
 @media (prefers-reduced-motion: no-preference){
@@ -21,6 +22,7 @@
 .mq-track{animation:mq 28s linear infinite}
 @supports (animation-timeline: view()){
 .rv-pop{animation:rvPop linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+.rv-img{animation:rvImg linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
 .rv{animation:rvUp linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
 }
 }
@@ -59,7 +61,7 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <h1 style="margin: 0; font-size: clamp(56px, 8.5vw, 132px); line-height: 0.88; text-transform: uppercase; letter-spacing: -0.02em"><span class="hlL hl2" style="display: block; font-weight: 300; color: {{accent}}">Email</span><span class="hlL hl3" style="display: block; font-weight: 700">design</span></h1>
 <p class="hl hl3" style="margin: 0; max-width: 560px; font-size: 19px; font-weight: 300; line-height: 1.6; color: #d5dbe4">Welcome emails, newsletters and investor updates, for start-ups and for Shell.</p>
 <div class="hl hl4" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<a href="#gallery" style="background: {{accent}}; color: #ffffff; text-decoration: none; font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 999px">See the 7 pieces ↓</a>
+<a href="#gallery" style="background: {{accent}}; color: #ffffff; text-decoration: none; font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 999px">See all 7 pieces ↓</a>
 
 </div>
 </div>
@@ -78,52 +80,27 @@ a{color:#d42a47}a:hover{color:#a81d36}
 </div>
 </div>
 
-<section id="gallery" style="background: #f6f5f3">
-<div style="max-width: 1240px; margin: 0 auto; padding: 88px 40px 96px; display: flex; flex-direction: column; gap: 40px">
-<div class="rv" style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: baseline; justify-content: space-between">
-<h2 style="margin: 0; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; text-transform: uppercase"><span style="font-weight: 300; color: #d42a47">The</span> <span style="font-weight: 700">work</span></h2>
-<p style="margin: 0; font-size: 15px; font-weight: 400; color: #5b6778"><span style="font-style: italic; color: #d42a47">Tap any piece</span> to see it bigger.</p>
-</div>
-<div style="columns: 3 320px; column-gap: 28px">
+<section id="gallery" style="background: #ffffff">
 <sc-for list="{{items}}" as="it" hint-placeholder-count="7">
-<button type="button" class="card rv-pop" onClick="{{it.open}}" aria-label="View {{it.alt}} larger" style="font-family: inherit; text-align: left; cursor: zoom-in; width: 100%; padding: 0; border: 0; margin: 0 0 28px; display: inline-flex; flex-direction: column; break-inside: avoid; background: #ffffff; color: #1d2735; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(29,39,53,0.06), 0 8px 24px rgba(29,39,53,0.06)">
-<span style="position: relative; display: block; overflow: hidden; background: #e6e8ec">
-<img class="pic" src="{{it.img}}" alt="{{it.alt}}" style="display: block; width: 100%; height: auto; aspect-ratio: {{it.ratio}}">
-<span class="ov" style="position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: 16px; background: linear-gradient(transparent 55%, rgba(29,39,53,0.55))"><span style="background: #ffffff; color: #1d2735; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 9px 16px; border-radius: 999px">View ↗</span></span>
-</span>
-<span style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.2">{{it.client}}</span>
-<span style="font-size: 14px; font-weight: 400; font-style: italic; color: #d42a47; line-height: 1.4">{{it.title}}</span>
+<article style="{{it.bg}}">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 40px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; gap: 24px; align-items: flex-start">
+<span aria-hidden="true" style="font-weight: 700; font-size: 72px; line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px #d42a47">{{it.num}}</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em">{{it.client}}</h2>
+<span style="font-size: 18px; font-weight: 400; font-style: italic; color: #d42a47">{{it.title}}</span>
 <sc-if value="{{it.hasVia}}" hint-placeholder-val="{{ true }}">
-<span style="align-self: flex-start; margin-top: 8px; font-size: 12px; font-weight: 500; color: #3a4556; background: #f6f5f3; padding: 5px 10px; border-radius: 999px">With {{it.via}}</span>
+<span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 500; color: #3a4556; background: #e6e8ec; padding: 6px 12px; border-radius: 999px">With {{it.via}}</span>
 </sc-if>
-</span>
-</button>
+</div>
+</div>
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 18px; font-weight: 300; line-height: 1.7; color: #3a4556">{{it.desc}}</p>
+</div>
+<img class="rv-img" src="{{it.img}}" alt="{{it.alt}}" style="display: block; margin: 0 auto; width: 100%; max-width: {{it.maxw}}px; height: auto; aspect-ratio: {{it.ratio}}; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
+</div>
+</article>
 </sc-for>
-</div>
-</div>
-
-<sc-if value="{{lb.show}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="{{lb.client}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(17,24,34,0.95); color: #ffffff; display: flex; flex-direction: column; padding: 20px 24px 24px; gap: 16px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1400px; width: 100%; margin: 0 auto">
-<div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em">{{lb.client}}</span>
-<span style="font-size: 14px; font-style: italic; color: #ff7a8c">{{lb.title}}</span>
-</div>
-<button type="button" onClick="{{close}}" aria-label="Close" style="width: 48px; height: 48px; border-radius: 999px; border: 1.5px solid #5b6778; background: transparent; color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
-</div>
-<div style="flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center">
-<img src="{{lb.img}}" alt="{{lb.alt}}" style="display: block; max-width: min(1400px, 100%); max-height: 100%; object-fit: contain; border-radius: 4px">
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: 1400px; width: 100%; margin: 0 auto">
-<p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.08em; color: #8f9aab">{{lb.pos}}</p>
-<div style="display: flex; gap: 8px">
-<button type="button" onClick="{{prev}}" style="font-family: inherit; font-size: 14px; font-weight: 500; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1.5px solid #5b6778; background: transparent; color: #ffffff; cursor: pointer">← Previous</button>
-<button type="button" onClick="{{next}}" style="font-family: inherit; font-size: 14px; font-weight: 500; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 0; background: {{accent}}; color: #ffffff; cursor: pointer">Next →</button>
-</div>
-</div>
-</div>
-</sc-if>
 </section>
 
 <a class="nextband" href="{{nextHref}}" style="display: block; position: relative; overflow: hidden; background: #1d2735; color: #ffffff; text-decoration: none">
@@ -159,27 +136,21 @@ a{color:#d42a47}a:hover{color:#a81d36}
 </footer>
 
 </div></template>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":3481}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":11275}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { open: null };
+    this.state = {};
   }
   renderVals() {
     const accent = this.props.accent ?? '#f0405a';
-    const D = {"items": [{"img": "assets/ae13f6327b30cf380f6c640dc29f2246.jpg", "client": "Quickplate", "title": "Welcome email", "via": "", "ratio": "561 / 710", "alt": "Quickplate: Welcome email"}, {"img": "assets/313366d704635d825c8beaedcf2504ff.jpg", "client": "Shell Foundation", "title": "Investor update newsletter", "via": "Fourleaf design agency", "ratio": "534 / 953", "alt": "Shell Foundation: Investor update newsletter"}, {"img": "assets/6e6c3b699ea620e2c258bb428a90a408.jpg", "client": "Freemark Partners", "title": "Announcement email", "via": "", "ratio": "574 / 550", "alt": "Freemark Partners: Announcement email"}, {"img": "assets/5782701f21d430b8b0b7e8eed0a4d56e.jpg", "client": "Shell Hydrogen", "title": "Partner email", "via": "Fourleaf design agency", "ratio": "533 / 881", "alt": "Shell Hydrogen: Partner email"}, {"img": "assets/1e1f53cdc0fb27d9db87b45f8d2724f0.jpg", "client": "Cubix Latin America", "title": "Product email", "via": "", "ratio": "707 / 451", "alt": "Cubix Latin America: Product email"}, {"img": "assets/64b3767f4bc7f9b2c1841e571355aefc.jpg", "client": "Shell Nature Based Solutions", "title": "Email", "via": "Fourleaf design agency", "ratio": "542 / 927", "alt": "Shell Nature Based Solutions: Email"}, {"img": "assets/6caec1fea4932a7cf9b58dfa1117dd77.jpg", "client": "Cubix", "title": "Email design", "via": "", "ratio": "362 / 885", "alt": "Cubix: Email design"}], "cats": [{"label": "Motion", "href": "othermotion.html", "cur": false}, {"label": "Websites", "href": "otherweb.html", "cur": false}, {"label": "PowerPoints", "href": "otherpowerpoint.html", "cur": false}, {"label": "Interactive PDFs", "href": "otheripdf.html", "cur": false}, {"label": "Socials", "href": "othersocial.html", "cur": false}, {"label": "Emails", "href": "otheremail.html", "cur": true}, {"label": "Posters", "href": "otherposters.html", "cur": false}, {"label": "Logo & artwork", "href": "otherlogos.html", "cur": false}, {"label": "Book covers", "href": "otherbooks.html", "cur": false}], "clients": ["Quickplate", "Shell Foundation", "Freemark Partners", "Shell Hydrogen", "Cubix Latin America", "Shell Nature Based Solutions", "Cubix"], "next": {"label": "Posters & infographics", "href": "otherposters.html"}};
+    const D = {"items": [{"img": "assets/ae13f6327b30cf380f6c640dc29f2246.jpg", "client": "Quickplate", "title": "Welcome email", "via": "", "desc": "A welcome email for Quickplate, the food ordering app: how it works in four steps, in bold red.", "maxw": 785, "ratio": "561 / 710", "alt": "Quickplate: Welcome email"}, {"img": "assets/313366d704635d825c8beaedcf2504ff.jpg", "client": "Shell Foundation", "title": "Investor update newsletter", "via": "Fourleaf design agency", "desc": "An investor update newsletter for Shell Foundation, with colour-coded sections for portfolio, news and events.", "maxw": 748, "ratio": "534 / 953", "alt": "Shell Foundation: Investor update newsletter"}, {"img": "assets/6e6c3b699ea620e2c258bb428a90a408.jpg", "client": "Freemark Partners", "title": "Announcement email", "via": "", "desc": "An announcement email for Freemark Partners, designed for desktop and mobile.", "maxw": 804, "ratio": "574 / 550", "alt": "Freemark Partners: Announcement email"}, {"img": "assets/5782701f21d430b8b0b7e8eed0a4d56e.jpg", "client": "Shell Hydrogen", "title": "Partner email", "via": "Fourleaf design agency", "desc": "A partner email for Shell Hydrogen, with a video feature and a news callout.", "maxw": 746, "ratio": "533 / 881", "alt": "Shell Hydrogen: Partner email"}, {"img": "assets/1e1f53cdc0fb27d9db87b45f8d2724f0.jpg", "client": "Cubix Latin America", "title": "Product email", "via": "", "desc": "A product email for Cubix Latin America, a technology distributor, built around a Microsoft Office 365 offer.", "maxw": 990, "ratio": "707 / 451", "alt": "Cubix Latin America: Product email"}, {"img": "assets/64b3767f4bc7f9b2c1841e571355aefc.jpg", "client": "Shell Nature Based Solutions", "title": "Email", "via": "Fourleaf design agency", "desc": "An email for Shell Nature Based Solutions, with forest photography and clear calls to action.", "maxw": 759, "ratio": "542 / 927", "alt": "Shell Nature Based Solutions: Email"}, {"img": "assets/6caec1fea4932a7cf9b58dfa1117dd77.jpg", "client": "Cubix", "title": "Email design", "via": "", "desc": "An email inviting people to sell their jewellery: a big headline, a phone mock-up and the reasons to trust the service.", "maxw": 507, "ratio": "362 / 885", "alt": "Cubix: Email design"}], "cats": [{"label": "Motion", "href": "othermotion.html", "cur": false}, {"label": "Websites", "href": "otherweb.html", "cur": false}, {"label": "PowerPoints", "href": "otherpowerpoint.html", "cur": false}, {"label": "Interactive PDFs", "href": "otheripdf.html", "cur": false}, {"label": "Socials", "href": "othersocial.html", "cur": false}, {"label": "Emails", "href": "otheremail.html", "cur": true}, {"label": "Posters", "href": "otherposters.html", "cur": false}, {"label": "Logo & artwork", "href": "otherlogos.html", "cur": false}, {"label": "Book covers", "href": "otherbooks.html", "cur": false}], "clients": ["Quickplate", "Shell Foundation", "Freemark Partners", "Shell Hydrogen", "Cubix Latin America", "Shell Nature Based Solutions", "Cubix"], "next": {"label": "Posters & infographics", "href": "otherposters.html"}};
     const n = D.items.length;
-    const items = D.items.map((it, i) => ({ ...it, hasVia: !!it.via, open: () => this.setState({ open: i }) }));
-    const oi = this.state.open;
-    const cur = oi === null ? null : D.items[oi];
-    const lb = cur ? { show: true, client: cur.client, title: cur.title + (cur.via ? ' · with ' + cur.via : ''), img: cur.img, alt: cur.alt, pos: String(oi + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0') } : { show: false, client: '', title: '', img: '', alt: '', pos: '' };
-    const close = () => this.setState({ open: null });
-    const next = () => this.setState({ open: ((oi ?? 0) + 1) % n });
-    const prev = () => this.setState({ open: ((oi ?? 0) - 1 + n) % n });
+    const items = D.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0'), hasVia: !!it.via, bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
     const base = 'font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px; ';
     const cats = D.cats.map((k) => ({ ...k, current: k.cur ? 'page' : 'false', style: base + (k.cur ? 'background: #1d2735; color: #ffffff; border: 1.5px solid #1d2735;' : 'background: transparent; color: #1d2735; border: 1.5px solid #c5cbd4;') }));
     const marquee = Array.from({ length: 12 }, (_, i) => ({ i }));
-    return { accent, items, lb, close, next, prev, cats, marquee, nextHref: D.next.href, nextLabel: D.next.label };
+    return { accent, items, cats, marquee, nextHref: D.next.href, nextLabel: D.next.label };
   }
 }
 </script>
