@@ -13,17 +13,12 @@
 <style>
 @keyframes hlIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
 @keyframes hlLeft{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
-@keyframes numIn{from{opacity:0;transform:translateY(60px) rotate(-6deg)}to{opacity:1;transform:none}}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes rvPop{0%{opacity:0;transform:translateY(90px) scale(.94)}65%{opacity:1;transform:translateY(-8px) scale(1.01)}100%{opacity:1;transform:none}}
 @keyframes rvImg{from{opacity:0;transform:scale(.94) translateY(40px)}to{opacity:1;transform:none}}
 @keyframes rvUp{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
-.mq-track{display:flex;width:max-content}
 @media (prefers-reduced-motion: no-preference){
 .hl{animation:hlIn .9s cubic-bezier(.2,.7,.2,1) both}
 .hlL{animation:hlLeft 1s cubic-bezier(.16,.8,.2,1) both}
-.num{animation:numIn 1.1s cubic-bezier(.2,1.2,.4,1) .2s both}
-.mq-track{animation:mq 28s linear infinite}
 @supports (animation-timeline: view()){
 .rv-pop{animation:rvPop linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
 .rv-img{animation:rvImg linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
@@ -42,6 +37,13 @@
 .pill:hover{border-color:#1d2735!important}
 .nextband .arr{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .nextband:hover .arr{transform:translateX(16px)}
+@keyframes pxBg{from{transform:translateY(0) scale(1.05)}to{transform:translateY(30%) scale(1.15)}}
+@keyframes pxFg{from{transform:none;opacity:1}to{transform:translateY(-90px);opacity:.15}}
+@media (prefers-reduced-motion: no-preference){@supports (animation-timeline: scroll()){
+.px-bg{animation:pxBg linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+.px-fg{animation:pxFg linear both;animation-timeline:scroll(root);animation-range:0 80vh}
+}}
+.px-bg{position:absolute;left:0;right:0;top:-15%;bottom:-15%;background:url(/_blob/4d0953d03e58bb005af6ee09cee39601) center/cover no-repeat;opacity:.9;pointer-events:none}
 body{margin:0}
 a{color:#d42a47}a:hover{color:#a81d36}
 </style>
@@ -49,7 +51,7 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <div style="font-family: 'Urbanist', system-ui, sans-serif; color: #1d2735; background: #ffffff; min-width: 0; overflow-x: clip">
 
 <header style="position: relative; background: #1d2735; color: #ffffff; overflow: hidden">
-<div class="bg-sparkle" aria-hidden="true"></div>
+<div class="px-bg" aria-hidden="true"></div>
 <nav aria-label="Main" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <a href="Main.dc.html" style="text-decoration: none; color: {{accent}}; font-weight: 700; font-size: 24px; letter-spacing: 0.06em; line-height: 0.95">MATT<br>MABIN</a>
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
@@ -57,7 +59,7 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <a href="mailto:matt.mabin@gmail.com" style="color: #1d2735; background: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px">Get in touch</a>
 </div>
 </nav>
-<section style="position: relative; max-width: 1240px; margin: 0 auto; padding: 40px 40px 88px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<section class="px-fg" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 40px 40px 88px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <p class="hl hl1" style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ff7a8c">Other work <span style="font-weight: 400; font-style: italic; letter-spacing: 0.02em; text-transform: none; color: #ffffff">/ Explainers & conference videos</span></p>
 <h1 style="margin: 0; font-size: clamp(56px, 8.5vw, 132px); line-height: 0.88; text-transform: uppercase; letter-spacing: -0.02em"><span class="hlL hl2" style="display: block; font-weight: 300; color: {{accent}}">Motion</span><span class="hlL hl3" style="display: block; font-weight: 700">& video</span></h1>
@@ -67,20 +69,8 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <a href="https://vimeo.com/user130620584" style="color: #ffffff; text-decoration: none; font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 999px; border: 1.5px solid #5b6778">Watch my videos on Vimeo</a>
 </div>
 </div>
-<div class="num" aria-hidden="true" style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
-<span style="font-weight: 700; font-size: clamp(120px, 16vw, 240px); line-height: 0.8; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 2px #ff7a8c">01</span>
-<span style="font-size: 14px; font-weight: 500; letter-spacing: 0.14em; color: #8f9aab">OF 09</span>
-</div>
 </section>
 </header>
-
-<div aria-hidden="true" style="background: {{accent}}; color: #ffffff; overflow: hidden; padding: 22px 0; white-space: nowrap">
-<div class="mq-track">
-<sc-for list="{{marquee}}" as="m" hint-placeholder-count="12">
-<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-size: 28px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em">MOTION & VIDEO<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"></path></svg></span>
-</sc-for>
-</div>
-</div>
 
 <section id="gallery" style="background: #ffffff">
 <sc-for list="{{items}}" as="it" hint-placeholder-count="6">
@@ -88,7 +78,6 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 40px">
 <div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-start">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; gap: 24px; align-items: flex-start">
-<span aria-hidden="true" style="font-weight: 700; font-size: 72px; line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px #d42a47">{{it.num}}</span>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em">{{it.client}}</h2>
 <span style="font-size: 18px; font-weight: 400; font-style: italic; color: #d42a47">{{it.title}}</span>
@@ -156,11 +145,10 @@ class Component extends DCLogic {
     const accent = this.props.accent ?? '#f0405a';
     const D = {"items": [{"img": "/_blob/23e8b7e0f9cc286a00fde193eeadd90b", "client": "OT Group", "title": "Procurement manager & Paragon conference videos", "via": "", "desc": "Two videos for OT Group: a procurement manager explainer that walks through the role step by step, and a punchy film for the Paragon conference.", "maxw": 1160, "ratio": "1920 / 1080", "alt": "OT Group: Procurement manager & Paragon conference videos", "more": [{"img": "/_blob/de3fecd77aa543631f1fd786eaeb6e26", "ratio": "1920 / 1080", "alt": "OT Group: Procurement manager & Paragon conference videos, view 2"}]}, {"img": "/_blob/f1f7dd4a8aedc9fd7585807404720817", "client": "Rethinking the 2020s", "title": "Videos for asset", "via": "Fourleaf design agency", "desc": "A set of short asset videos for Shell’s “Rethinking the 2020s” scenarios, built around hexagon frames over city, crowd and nature footage.", "maxw": 1160, "ratio": "1920 / 1080", "alt": "Rethinking the 2020s: Videos for asset", "more": [{"img": "/_blob/97b8ef456e4036c4579b018919cad376", "ratio": "1920 / 1080", "alt": "Rethinking the 2020s: Videos for asset, view 2"}, {"img": "/_blob/7beee219dd499b3374c35bedafda3125", "ratio": "1920 / 1080", "alt": "Rethinking the 2020s: Videos for asset, view 3"}]}, {"img": "/_blob/5064dafa7766b6e0a5157631204596ec", "client": "Agency 53", "title": "Animated social media banners", "via": "", "desc": "Animated social media banners for Agency 53, with the brand’s bold curves moving in and out across square, portrait and landscape sizes.", "maxw": 1000, "ratio": "1200 / 1200", "alt": "Agency 53: Animated social media banners", "more": [{"img": "/_blob/e17236a4c5715aca4dc8feb2373b8979", "ratio": "1920 / 1080", "alt": "Agency 53: Animated social media banners, view 2"}, {"img": "/_blob/779469f6fc45eb077280aba4f848cae6", "ratio": "1080 / 1920", "alt": "Agency 53: Animated social media banners, view 3"}]}, {"img": "/_blob/638ebfada594e1e24e647ee68bfabfe8", "client": "Optime", "title": "DHL presenter video", "via": "", "desc": "A presenter video for Optime, made for DHL, mixing a live presenter with flat illustrated airport scenes.", "maxw": 1160, "ratio": "1920 / 1080", "alt": "Optime: DHL presenter video", "more": [{"img": "/_blob/f9077c6838c18a68cf0c8d437dd88bd1", "ratio": "1920 / 1080", "alt": "Optime: DHL presenter video, view 2"}]}, {"img": "/_blob/db287ac7a23f41a37f9f98da0ae94928", "client": "ENI", "title": "Environmental Golden Rules video", "via": "", "desc": "An animated explainer of ENI’s Environmental Golden Rules, turning each rule into a simple, friendly icon.", "maxw": 1160, "ratio": "1920 / 1080", "alt": "ENI: Environmental Golden Rules video", "more": []}, {"img": "/_blob/48311f45438199b6c993ea1c25280b2c", "client": "Digital Operation Personalisation", "title": "Explainer video", "via": "Fourleaf design agency", "desc": "An explainer on digital operation personalisation, with an illustrated character at the centre of their connected devices and channels.", "maxw": 1160, "ratio": "1920 / 1080", "alt": "Digital Operation Personalisation: Explainer video", "more": [{"img": "/_blob/e4dfea2a626154503dca12af89c13e2d", "ratio": "1920 / 1080", "alt": "Digital Operation Personalisation: Explainer video, view 2"}]}], "cats": [{"label": "Motion", "href": "OtherMotion.dc.html", "cur": true}, {"label": "Websites", "href": "OtherWeb.dc.html", "cur": false}, {"label": "PowerPoints", "href": "OtherPowerpoint.dc.html", "cur": false}, {"label": "Interactive PDFs", "href": "OtherIpdf.dc.html", "cur": false}, {"label": "Socials", "href": "OtherSocial.dc.html", "cur": false}, {"label": "Emails", "href": "OtherEmail.dc.html", "cur": false}, {"label": "Posters", "href": "OtherPosters.dc.html", "cur": false}, {"label": "Logo & artwork", "href": "OtherLogos.dc.html", "cur": false}, {"label": "Book covers", "href": "OtherBooks.dc.html", "cur": false}], "clients": ["OT Group", "Rethinking the 2020s", "Agency 53", "Optime", "ENI", "Digital Operation Personalisation"], "next": {"label": "Website design", "href": "OtherWeb.dc.html"}};
     const n = D.items.length;
-    const items = D.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0'), hasVia: !!it.via, more: it.more || [], hasMore: !!(it.more && it.more.length), bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
+    const items = D.items.map((it, i) => ({ ...it, hasVia: !!it.via, more: it.more || [], hasMore: !!(it.more && it.more.length), bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
     const base = 'font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px; ';
     const cats = D.cats.map((k) => ({ ...k, current: k.cur ? 'page' : 'false', style: base + (k.cur ? 'background: #1d2735; color: #ffffff; border: 1.5px solid #1d2735;' : 'background: transparent; color: #1d2735; border: 1.5px solid #c5cbd4;') }));
-    const marquee = Array.from({ length: 12 }, (_, i) => ({ i }));
-    return { accent, items, cats, marquee, nextHref: D.next.href, nextLabel: D.next.label };
+    return { accent, items, cats, nextHref: D.next.href, nextLabel: D.next.label };
   }
 }
 </script>

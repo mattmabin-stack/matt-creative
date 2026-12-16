@@ -9,17 +9,12 @@
 <style>
 @keyframes hlIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
 @keyframes hlLeft{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
-@keyframes numIn{from{opacity:0;transform:translateY(60px) rotate(-6deg)}to{opacity:1;transform:none}}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes rvPop{0%{opacity:0;transform:translateY(90px) scale(.94)}65%{opacity:1;transform:translateY(-8px) scale(1.01)}100%{opacity:1;transform:none}}
 @keyframes rvImg{from{opacity:0;transform:scale(.94) translateY(40px)}to{opacity:1;transform:none}}
 @keyframes rvUp{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
-.mq-track{display:flex;width:max-content}
 @media (prefers-reduced-motion: no-preference){
 .hl{animation:hlIn .9s cubic-bezier(.2,.7,.2,1) both}
 .hlL{animation:hlLeft 1s cubic-bezier(.16,.8,.2,1) both}
-.num{animation:numIn 1.1s cubic-bezier(.2,1.2,.4,1) .2s both}
-.mq-track{animation:mq 28s linear infinite}
 @supports (animation-timeline: view()){
 .rv-pop{animation:rvPop linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
 .rv-img{animation:rvImg linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
@@ -38,6 +33,13 @@
 .pill:hover{border-color:#1d2735!important}
 .nextband .arr{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .nextband:hover .arr{transform:translateX(16px)}
+@keyframes pxBg{from{transform:translateY(0) scale(1.05)}to{transform:translateY(30%) scale(1.15)}}
+@keyframes pxFg{from{transform:none;opacity:1}to{transform:translateY(-90px);opacity:.15}}
+@media (prefers-reduced-motion: no-preference){@supports (animation-timeline: scroll()){
+.px-bg{animation:pxBg linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+.px-fg{animation:pxFg linear both;animation-timeline:scroll(root);animation-range:0 80vh}
+}}
+.px-bg{position:absolute;left:0;right:0;top:-15%;bottom:-15%;background:url(assets/4d0953d03e58bb005af6ee09cee39601.webp) center/cover no-repeat;opacity:.9;pointer-events:none}
 body{margin:0}
 a{color:#d42a47}a:hover{color:#a81d36}
 </style>
@@ -47,7 +49,7 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <template id="dc-template"><div style="font-family: 'Urbanist', system-ui, sans-serif; color: #1d2735; background: #ffffff; min-width: 0; overflow-x: clip">
 
 <header style="position: relative; background: #1d2735; color: #ffffff; overflow: hidden">
-<div class="bg-sparkle" aria-hidden="true"></div>
+<div class="px-bg" aria-hidden="true"></div>
 <nav aria-label="Main" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <a href="index.html" style="text-decoration: none; color: {{accent}}; font-weight: 700; font-size: 24px; letter-spacing: 0.06em; line-height: 0.95">MATT<br>MABIN</a>
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
@@ -55,7 +57,7 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <a href="mailto:matt.mabin@gmail.com" style="color: #1d2735; background: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px">Get in touch</a>
 </div>
 </nav>
-<section style="position: relative; max-width: 1240px; margin: 0 auto; padding: 40px 40px 88px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<section class="px-fg" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 40px 40px 88px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <p class="hl hl1" style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ff7a8c">Other work <span style="font-weight: 400; font-style: italic; letter-spacing: 0.02em; text-transform: none; color: #ffffff">/ Information & pitch decks</span></p>
 <h1 style="margin: 0; font-size: clamp(56px, 8.5vw, 132px); line-height: 0.88; text-transform: uppercase; letter-spacing: -0.02em"><span class="hlL hl2" style="display: block; font-weight: 300; color: {{accent}}">PowerPoint</span><span class="hlL hl3" style="display: block; font-weight: 700">decks</span></h1>
@@ -65,20 +67,8 @@ a{color:#d42a47}a:hover{color:#a81d36}
 
 </div>
 </div>
-<div class="num" aria-hidden="true" style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
-<span style="font-weight: 700; font-size: clamp(120px, 16vw, 240px); line-height: 0.8; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 2px #ff7a8c">03</span>
-<span style="font-size: 14px; font-weight: 500; letter-spacing: 0.14em; color: #8f9aab">OF 09</span>
-</div>
 </section>
 </header>
-
-<div aria-hidden="true" style="background: {{accent}}; color: #ffffff; overflow: hidden; padding: 22px 0; white-space: nowrap">
-<div class="mq-track">
-<sc-for list="{{marquee}}" as="m" hint-placeholder-count="12">
-<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-size: 28px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em">POWERPOINT DECKS<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"></path></svg></span>
-</sc-for>
-</div>
-</div>
 
 <section id="gallery" style="background: #ffffff">
 <sc-for list="{{items}}" as="it" hint-placeholder-count="5">
@@ -86,7 +76,6 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 40px">
 <div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-start">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; gap: 24px; align-items: flex-start">
-<span aria-hidden="true" style="font-weight: 700; font-size: 72px; line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px #d42a47">{{it.num}}</span>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em">{{it.client}}</h2>
 <span style="font-size: 18px; font-weight: 400; font-style: italic; color: #d42a47">{{it.title}}</span>
@@ -153,11 +142,10 @@ class Component extends DCLogic {
     const accent = this.props.accent ?? '#f0405a';
     const D = {"items": [{"img": "assets/421afa3f244ccb29d15996d1216972bc.jpg", "client": "Shell C+P", "title": "Sustainability master deck", "via": "Fourleaf design agency", "desc": "A master deck for Shell C+P’s sustainability discussions: big landscape photography, a pixel motif from the brand and clear data pages.", "maxw": 1160, "ratio": "1280 / 720", "alt": "Shell C+P: Sustainability master deck", "more": [{"img": "assets/46c05239f3b6109d9f653bfb20150190.jpg", "ratio": "1280 / 720", "alt": "Shell C+P: Sustainability master deck, view 2"}, {"img": "assets/99ce7c36b82a611a1ba0d83f698c84b7.jpg", "ratio": "1280 / 720", "alt": "Shell C+P: Sustainability master deck, view 3"}, {"img": "assets/4f922b63d1263f82ad31e435e70a1bfd.jpg", "ratio": "1280 / 720", "alt": "Shell C+P: Sustainability master deck, view 4"}, {"img": "assets/2627f8e8c8cfd7a6c5b7bc15fdc7def7.jpg", "ratio": "1280 / 720", "alt": "Shell C+P: Sustainability master deck, view 5"}, {"img": "assets/95edcc9c5472a5df9dac9be18e099508.jpg", "ratio": "1280 / 720", "alt": "Shell C+P: Sustainability master deck, view 6"}, {"img": "assets/918428d041417dd58cb60bc430d18842.jpg", "ratio": "1280 / 720", "alt": "Shell C+P: Sustainability master deck, view 7"}]}, {"img": "assets/8bc63b3f94d0f190987b85f10a11827c.jpg", "client": "BitcoinSV", "title": "Information deck", "via": "", "desc": "An information deck for BitcoinSV explaining how Teranode enables unbounded scaling, with gold network diagrams on black.", "maxw": 1160, "ratio": "1280 / 720", "alt": "BitcoinSV: Information deck", "more": [{"img": "assets/9ef87963a9affae1e047b92b35eec9fb.jpg", "ratio": "1280 / 720", "alt": "BitcoinSV: Information deck, view 2"}, {"img": "assets/9ae9cb476fa32df4dafd77ec4e4c84b8.jpg", "ratio": "1280 / 720", "alt": "BitcoinSV: Information deck, view 3"}, {"img": "assets/446057f34c2c9a3e3b3eabbb5dde8029.jpg", "ratio": "1280 / 720", "alt": "BitcoinSV: Information deck, view 4"}, {"img": "assets/922c6bf480640e4e597cfb106837823a.jpg", "ratio": "1280 / 720", "alt": "BitcoinSV: Information deck, view 5"}, {"img": "assets/6137df53dde325c7e8b61b293d787bcd.jpg", "ratio": "1280 / 720", "alt": "BitcoinSV: Information deck, view 6"}]}, {"img": "assets/ba535344497e394c46d01695dcd46f0c.jpg", "client": "Metro Bank", "title": "Information deck", "via": "Fourleaf design agency", "desc": "An information deck for Metro Bank’s private banking: black and white photography, red accents and one product per slide.", "maxw": 1160, "ratio": "2000 / 1500", "alt": "Metro Bank: Information deck", "more": [{"img": "assets/46ea47d5e75151784f10d81a540aad0c.jpg", "ratio": "2000 / 1500", "alt": "Metro Bank: Information deck, view 2"}, {"img": "assets/44617caab5baf0f9a1cf544242000271.jpg", "ratio": "2000 / 1500", "alt": "Metro Bank: Information deck, view 3"}, {"img": "assets/76f5166376c1437910871cb40ed52e28.jpg", "ratio": "2000 / 1500", "alt": "Metro Bank: Information deck, view 4"}, {"img": "assets/89d2953e588f835da728b5b4a9885815.jpg", "ratio": "2000 / 1500", "alt": "Metro Bank: Information deck, view 5"}, {"img": "assets/b8d4a2677f344ee79368983aeded4057.jpg", "ratio": "2000 / 1500", "alt": "Metro Bank: Information deck, view 6"}, {"img": "assets/7e7f571ab30e8bdfccb7e7eab5572bb6.jpg", "ratio": "2000 / 1500", "alt": "Metro Bank: Information deck, view 7"}]}, {"img": "assets/a4ffca43e3983fb174719a4aa49f924b.jpg", "client": "Codugh", "title": "Information deck", "via": "", "desc": "An information deck for Codugh on APIs, tokens and AI, in a bright blue with flowing gradients.", "maxw": 1160, "ratio": "1280 / 720", "alt": "Codugh: Information deck", "more": [{"img": "assets/a53d73256c4993ee1d441282598273c2.jpg", "ratio": "1280 / 720", "alt": "Codugh: Information deck, view 2"}, {"img": "assets/4d5aa1339d0864e473e2d74e7e8a9b6e.jpg", "ratio": "1280 / 720", "alt": "Codugh: Information deck, view 3"}, {"img": "assets/04428cd83a9dabbbc1a30b4dc9beea9f.jpg", "ratio": "1280 / 720", "alt": "Codugh: Information deck, view 4"}, {"img": "assets/c815ee16ace261d571118d04104f783c.jpg", "ratio": "1280 / 720", "alt": "Codugh: Information deck, view 5"}]}, {"img": "assets/cfb52743ca8e44950ff08968536959b7.jpg", "client": "Shell Motorsport", "title": "Partnerships creative treatment ideas", "via": "Fourleaf design agency", "desc": "Creative treatment ideas for Shell’s 2020 motorsport partnerships, one idea per page with rally, MotoGP and DTM photography.", "maxw": 1160, "ratio": "1280 / 720", "alt": "Shell Motorsport: Partnerships creative treatment ideas", "more": [{"img": "assets/80977578059760ab2b1cb70a16bec71f.jpg", "ratio": "1280 / 720", "alt": "Shell Motorsport: Partnerships creative treatment ideas, view 2"}, {"img": "assets/c039c67881f837881baf32a7aee2d343.jpg", "ratio": "1280 / 720", "alt": "Shell Motorsport: Partnerships creative treatment ideas, view 3"}, {"img": "assets/62e5b3737e041a93237850b420dfc87b.jpg", "ratio": "1280 / 720", "alt": "Shell Motorsport: Partnerships creative treatment ideas, view 4"}, {"img": "assets/d5e098eb3a020b126b78dc780ab5039f.jpg", "ratio": "1280 / 720", "alt": "Shell Motorsport: Partnerships creative treatment ideas, view 5"}]}], "cats": [{"label": "Motion", "href": "othermotion.html", "cur": false}, {"label": "Websites", "href": "otherweb.html", "cur": false}, {"label": "PowerPoints", "href": "otherpowerpoint.html", "cur": true}, {"label": "Interactive PDFs", "href": "otheripdf.html", "cur": false}, {"label": "Socials", "href": "othersocial.html", "cur": false}, {"label": "Emails", "href": "otheremail.html", "cur": false}, {"label": "Posters", "href": "otherposters.html", "cur": false}, {"label": "Logo & artwork", "href": "otherlogos.html", "cur": false}, {"label": "Book covers", "href": "otherbooks.html", "cur": false}], "clients": ["Shell C+P", "BitcoinSV", "Metro Bank", "Codugh", "Shell Motorsport"], "next": {"label": "Interactive PDFs", "href": "otheripdf.html"}};
     const n = D.items.length;
-    const items = D.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0'), hasVia: !!it.via, more: it.more || [], hasMore: !!(it.more && it.more.length), bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
+    const items = D.items.map((it, i) => ({ ...it, hasVia: !!it.via, more: it.more || [], hasMore: !!(it.more && it.more.length), bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
     const base = 'font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px; ';
     const cats = D.cats.map((k) => ({ ...k, current: k.cur ? 'page' : 'false', style: base + (k.cur ? 'background: #1d2735; color: #ffffff; border: 1.5px solid #1d2735;' : 'background: transparent; color: #1d2735; border: 1.5px solid #c5cbd4;') }));
-    const marquee = Array.from({ length: 12 }, (_, i) => ({ i }));
-    return { accent, items, cats, marquee, nextHref: D.next.href, nextLabel: D.next.label };
+    return { accent, items, cats, nextHref: D.next.href, nextLabel: D.next.label };
   }
 }
 </script>

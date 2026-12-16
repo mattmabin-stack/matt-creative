@@ -9,17 +9,12 @@
 <style>
 @keyframes hlIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
 @keyframes hlLeft{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
-@keyframes numIn{from{opacity:0;transform:translateY(60px) rotate(-6deg)}to{opacity:1;transform:none}}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes rvPop{0%{opacity:0;transform:translateY(90px) scale(.94)}65%{opacity:1;transform:translateY(-8px) scale(1.01)}100%{opacity:1;transform:none}}
 @keyframes rvImg{from{opacity:0;transform:scale(.94) translateY(40px)}to{opacity:1;transform:none}}
 @keyframes rvUp{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
-.mq-track{display:flex;width:max-content}
 @media (prefers-reduced-motion: no-preference){
 .hl{animation:hlIn .9s cubic-bezier(.2,.7,.2,1) both}
 .hlL{animation:hlLeft 1s cubic-bezier(.16,.8,.2,1) both}
-.num{animation:numIn 1.1s cubic-bezier(.2,1.2,.4,1) .2s both}
-.mq-track{animation:mq 28s linear infinite}
 @supports (animation-timeline: view()){
 .rv-pop{animation:rvPop linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
 .rv-img{animation:rvImg linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
@@ -38,6 +33,13 @@
 .pill:hover{border-color:#1d2735!important}
 .nextband .arr{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .nextband:hover .arr{transform:translateX(16px)}
+@keyframes pxBg{from{transform:translateY(0) scale(1.05)}to{transform:translateY(30%) scale(1.15)}}
+@keyframes pxFg{from{transform:none;opacity:1}to{transform:translateY(-90px);opacity:.15}}
+@media (prefers-reduced-motion: no-preference){@supports (animation-timeline: scroll()){
+.px-bg{animation:pxBg linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+.px-fg{animation:pxFg linear both;animation-timeline:scroll(root);animation-range:0 80vh}
+}}
+.px-bg{position:absolute;left:0;right:0;top:-15%;bottom:-15%;background:url(assets/4d0953d03e58bb005af6ee09cee39601.webp) center/cover no-repeat;opacity:.9;pointer-events:none}
 body{margin:0}
 a{color:#d42a47}a:hover{color:#a81d36}
 </style>
@@ -47,7 +49,7 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <template id="dc-template"><div style="font-family: 'Urbanist', system-ui, sans-serif; color: #1d2735; background: #ffffff; min-width: 0; overflow-x: clip">
 
 <header style="position: relative; background: #1d2735; color: #ffffff; overflow: hidden">
-<div class="bg-sparkle" aria-hidden="true"></div>
+<div class="px-bg" aria-hidden="true"></div>
 <nav aria-label="Main" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <a href="index.html" style="text-decoration: none; color: {{accent}}; font-weight: 700; font-size: 24px; letter-spacing: 0.06em; line-height: 0.95">MATT<br>MABIN</a>
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
@@ -55,7 +57,7 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <a href="mailto:matt.mabin@gmail.com" style="color: #1d2735; background: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px">Get in touch</a>
 </div>
 </nav>
-<section style="position: relative; max-width: 1240px; margin: 0 auto; padding: 40px 40px 88px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<section class="px-fg" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 40px 40px 88px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <p class="hl hl1" style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ff7a8c">Other work <span style="font-weight: 400; font-style: italic; letter-spacing: 0.02em; text-transform: none; color: #ffffff">/ Print & eBook, via 99designs</span></p>
 <h1 style="margin: 0; font-size: clamp(56px, 8.5vw, 132px); line-height: 0.88; text-transform: uppercase; letter-spacing: -0.02em"><span class="hlL hl2" style="display: block; font-weight: 300; color: {{accent}}">Book</span><span class="hlL hl3" style="display: block; font-weight: 700">covers</span></h1>
@@ -65,20 +67,8 @@ a{color:#d42a47}a:hover{color:#a81d36}
 
 </div>
 </div>
-<div class="num" aria-hidden="true" style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
-<span style="font-weight: 700; font-size: clamp(120px, 16vw, 240px); line-height: 0.8; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 2px #ff7a8c">09</span>
-<span style="font-size: 14px; font-weight: 500; letter-spacing: 0.14em; color: #8f9aab">OF 09</span>
-</div>
 </section>
 </header>
-
-<div aria-hidden="true" style="background: {{accent}}; color: #ffffff; overflow: hidden; padding: 22px 0; white-space: nowrap">
-<div class="mq-track">
-<sc-for list="{{marquee}}" as="m" hint-placeholder-count="12">
-<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-size: 28px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em">BOOK COVERS<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"></path></svg></span>
-</sc-for>
-</div>
-</div>
 
 <section id="gallery" style="background: #ffffff">
 <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
@@ -86,7 +76,6 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 40px">
 <div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-start">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; gap: 24px; align-items: flex-start">
-<span aria-hidden="true" style="font-weight: 700; font-size: 72px; line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px #d42a47">{{it.num}}</span>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em">{{it.client}}</h2>
 <span style="font-size: 18px; font-weight: 400; font-style: italic; color: #d42a47">{{it.title}}</span>
@@ -153,11 +142,10 @@ class Component extends DCLogic {
     const accent = this.props.accent ?? '#f0405a';
     const D = {"items": [{"img": "assets/469b651d34cfc4780ba6358e2a0e0170.jpg", "client": "The Veil", "title": "Book cover, Torstein Beck", "via": "", "desc": "A print cover for Torstein Beck’s The Veil: a misty forest and distressed type, shown flat and as a 3D book.", "maxw": 450, "ratio": "1800 / 4000", "alt": "The Veil: Book cover, Torstein Beck", "more": []}, {"img": "assets/69153f943b82879f08ab331cdc771f86.jpg", "client": "Momoir", "title": "Kindle cover, Alyssa DeRose", "via": "", "desc": "A Kindle cover for Alyssa DeRose’s Momoir, with hand-lettered type over a family photo.", "maxw": 1000, "ratio": "1347 / 1347", "alt": "Momoir: Kindle cover, Alyssa DeRose", "more": []}, {"img": "assets/a09d31c2c6e007d6dd19138a97bae6a1.jpg", "client": "The Boat: Zombie Survivors", "title": "eBook cover", "via": "", "desc": "An eBook cover for Christine Dougherty’s The Boat: Zombie Survivors.", "maxw": 739, "ratio": "1773 / 2400", "alt": "The Boat: Zombie Survivors: eBook cover", "more": []}, {"img": "assets/3bb0d129dc457fe99cb3d569e814883d.jpg", "client": "A Chef’s Approach to Cooking Paleo", "title": "eBook cover", "via": "", "desc": "An eBook cover for Peter Servold’s A Chef’s Approach to Cooking Paleo, with elegant type over a plated dish.", "maxw": 749, "ratio": "1794 / 2395", "alt": "A Chef’s Approach to Cooking Paleo: eBook cover", "more": []}], "cats": [{"label": "Motion", "href": "othermotion.html", "cur": false}, {"label": "Websites", "href": "otherweb.html", "cur": false}, {"label": "PowerPoints", "href": "otherpowerpoint.html", "cur": false}, {"label": "Interactive PDFs", "href": "otheripdf.html", "cur": false}, {"label": "Socials", "href": "othersocial.html", "cur": false}, {"label": "Emails", "href": "otheremail.html", "cur": false}, {"label": "Posters", "href": "otherposters.html", "cur": false}, {"label": "Logo & artwork", "href": "otherlogos.html", "cur": false}, {"label": "Book covers", "href": "otherbooks.html", "cur": true}], "clients": ["The Veil", "Momoir", "The Boat: Zombie Survivors", "A Chef’s Approach to Cooking Paleo"], "next": {"label": "Motion & video", "href": "othermotion.html"}};
     const n = D.items.length;
-    const items = D.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0'), hasVia: !!it.via, more: it.more || [], hasMore: !!(it.more && it.more.length), bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
+    const items = D.items.map((it, i) => ({ ...it, hasVia: !!it.via, more: it.more || [], hasMore: !!(it.more && it.more.length), bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
     const base = 'font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px; ';
     const cats = D.cats.map((k) => ({ ...k, current: k.cur ? 'page' : 'false', style: base + (k.cur ? 'background: #1d2735; color: #ffffff; border: 1.5px solid #1d2735;' : 'background: transparent; color: #1d2735; border: 1.5px solid #c5cbd4;') }));
-    const marquee = Array.from({ length: 12 }, (_, i) => ({ i }));
-    return { accent, items, cats, marquee, nextHref: D.next.href, nextLabel: D.next.label };
+    return { accent, items, cats, nextHref: D.next.href, nextLabel: D.next.label };
   }
 }
 </script>

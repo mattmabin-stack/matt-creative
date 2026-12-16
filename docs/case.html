@@ -20,6 +20,13 @@
 }
 }
 .hl1{animation-delay:.1s}.hl2{animation-delay:.25s}.hl3{animation-delay:.4s}.hl5{animation-delay:.5s}
+@keyframes pxBg{from{transform:translateY(0) scale(1.05)}to{transform:translateY(30%) scale(1.15)}}
+@keyframes pxFg{from{transform:none;opacity:1}to{transform:translateY(-90px);opacity:.15}}
+@media (prefers-reduced-motion: no-preference){@supports (animation-timeline: scroll()){
+.px-bg{animation:pxBg linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+.px-fg{animation:pxFg linear both;animation-timeline:scroll(root);animation-range:0 80vh}
+}}
+.px-bg{position:absolute;left:0;right:0;top:-15%;bottom:-15%;background:url(assets/4d0953d03e58bb005af6ee09cee39601.webp) center/cover no-repeat;opacity:.9;pointer-events:none}
 body{margin:0}
 a{color:#d42a47}a:hover{color:#a81d36}
 </style>
@@ -28,15 +35,16 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <div id="dc-root"></div>
 <template id="dc-template"><div style="font-family: 'Urbanist', system-ui, sans-serif; color: #1d2735; background: #ffffff; min-width: 0">
 
-<header style="background: #1d2735; color: #ffffff">
-<nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<header style="position: relative; background: #1d2735; color: #ffffff; overflow: hidden">
+<div class="px-bg" aria-hidden="true"></div>
+<nav aria-label="Main" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <a href="index.html" style="text-decoration: none; color: {{accent}}; font-weight: 700; font-size: 24px; letter-spacing: 0.06em; line-height: 0.95">MATT<br>MABIN</a>
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <a href="index.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 0">← All work</a>
 <a href="mailto:matt.mabin@gmail.com" style="color: #1d2735; background: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px">Get in touch</a>
 </div>
 </nav>
-<section style="max-width: 1240px; margin: 0 auto; padding: 48px 40px 72px; display: flex; flex-direction: column; gap: 24px">
+<section class="px-fg" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 48px 40px 72px; display: flex; flex-direction: column; gap: 24px">
 <p class="hl hl1" style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ff7a8c">Roche Diabetes <span style="font-weight: 400; font-style: italic; letter-spacing: 0.02em; color: #ffffff">Concept campaign</span></p>
 <h1 class="hl hl2" style="margin: 0; font-weight: 300; font-size: clamp(44px, 6.5vw, 96px); line-height: 1; letter-spacing: -0.02em">Roche Diabetes:<br><span style="font-weight: 400; font-style: italic; color: {{accent}}">living, not logging</span></h1>
 <p class="hl hl3" style="margin: 0; max-width: 640px; font-size: 19px; font-weight: 300; line-height: 1.6; color: #d5dbe4">A playful campaign route to promote Accu-Chek and the mySugr app, made as part of a multi-team creative pitch.</p>
