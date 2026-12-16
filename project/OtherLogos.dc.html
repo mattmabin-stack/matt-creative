@@ -100,6 +100,13 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 18px; font-weight: 300; line-height: 1.7; color: #3a4556">{{it.desc}}</p>
 </div>
 <img class="rv-img" src="{{it.img}}" alt="{{it.alt}}" style="display: block; margin: 0 auto; width: 100%; max-width: {{it.maxw}}px; height: auto; aspect-ratio: {{it.ratio}}; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
+<sc-if value="{{it.hasMore}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 24px; align-items: start; width: 100%; max-width: 1160px; margin: 0 auto">
+<sc-for list="{{it.more}}" as="m" hint-placeholder-count="2">
+<img class="rv-img" src="{{m.img}}" alt="{{m.alt}}" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: {{m.ratio}}; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
+</sc-for>
+</div>
+</sc-if>
 </div>
 </article>
 </sc-for>
@@ -139,7 +146,7 @@ a{color:#d42a47}a:hover{color:#a81d36}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":6649}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":6846}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -147,9 +154,9 @@ class Component extends DCLogic {
   }
   renderVals() {
     const accent = this.props.accent ?? '#f0405a';
-    const D = {"items": [{"img": "/_blob/c3292aaf75a51d9cb3bb9f15059f4536", "client": "JNR", "title": "B.O.S.S. artwork for the artist", "via": "", "desc": "Cover artwork for the artist JNR’s “B.O.S.S. (Built On Self Success)”: a studio mic wrapped in flowers.", "maxw": 1151, "ratio": "822 / 823", "alt": "JNR: B.O.S.S. artwork for the artist"}, {"img": "/_blob/e63475d4214ca94b2ab9404673159f4f", "client": "Pink Ladies Wine", "title": "Logo & label", "via": "", "desc": "A logo for Pink Ladies Wine, shown on the bottle label and on its own.", "maxw": 577, "ratio": "412 / 996", "alt": "Pink Ladies Wine: Logo & label"}, {"img": "/_blob/501fedcae26931e76bd959ac72f1def3", "client": "Sonning Hockey", "title": "2019 tour badge", "via": "", "desc": "A retro, sunset-style tour badge for Sonning Hockey’s 2019 tour.", "maxw": 578, "ratio": "413 / 527", "alt": "Sonning Hockey: 2019 tour badge"}, {"img": "/_blob/2a051f0df5006f8a4788c8b6c69be45c", "client": "Opal & Jaye Photography", "title": "Logo", "via": "", "desc": "An ornate logo for Opal & Jaye Photography, made to work in black and in white.", "maxw": 578, "ratio": "413 / 415", "alt": "Opal & Jaye Photography: Logo"}], "cats": [{"label": "Motion", "href": "OtherMotion.dc.html", "cur": false}, {"label": "Websites", "href": "OtherWeb.dc.html", "cur": false}, {"label": "PowerPoints", "href": "OtherPowerpoint.dc.html", "cur": false}, {"label": "Interactive PDFs", "href": "OtherIpdf.dc.html", "cur": false}, {"label": "Socials", "href": "OtherSocial.dc.html", "cur": false}, {"label": "Emails", "href": "OtherEmail.dc.html", "cur": false}, {"label": "Posters", "href": "OtherPosters.dc.html", "cur": false}, {"label": "Logo & artwork", "href": "OtherLogos.dc.html", "cur": true}, {"label": "Book covers", "href": "OtherBooks.dc.html", "cur": false}], "clients": ["JNR", "Pink Ladies Wine", "Sonning Hockey", "Opal & Jaye Photography"], "next": {"label": "Book covers", "href": "OtherBooks.dc.html"}};
+    const D = {"items": [{"img": "/_blob/e30a0dd899f8a65b93aad8a5a8e1b89b", "client": "JNR", "title": "B.O.S.S. artwork for the artist", "via": "", "desc": "Cover artwork for the artist JNR’s “B.O.S.S. (Built On Self Success)”: a studio mic wrapped in flowers.", "maxw": 1160, "ratio": "1690 / 1200", "alt": "JNR: B.O.S.S. artwork for the artist", "more": []}, {"img": "/_blob/8f733f0dd482c424c90bf5d771c364d4", "client": "Pink Ladies Wine", "title": "Logo & label", "via": "", "desc": "A logo for Pink Ladies Wine, shown on the bottle label and on its own.", "maxw": 1160, "ratio": "2000 / 1429", "alt": "Pink Ladies Wine: Logo & label", "more": [{"img": "/_blob/47272a9e7bba310feaaf065d6ab73cfa", "ratio": "1250 / 1250", "alt": "Pink Ladies Wine: Logo & label, view 2"}]}, {"img": "/_blob/612bc2c0b4b276f4edcf0279a6939fb1", "client": "Sonning Hockey", "title": "2019 tour badge", "via": "", "desc": "A retro, sunset-style tour badge for Sonning Hockey’s 2019 tour.", "maxw": 1160, "ratio": "2000 / 765", "alt": "Sonning Hockey: 2019 tour badge", "more": []}, {"img": "/_blob/82e6dc409ec73b23678737fa1fb2f7b6", "client": "Opal & Jaye Photography", "title": "Logo", "via": "", "desc": "An ornate logo for Opal & Jaye Photography, made to work in black and in white.", "maxw": 752, "ratio": "1447 / 1923", "alt": "Opal & Jaye Photography: Logo", "more": []}], "cats": [{"label": "Motion", "href": "OtherMotion.dc.html", "cur": false}, {"label": "Websites", "href": "OtherWeb.dc.html", "cur": false}, {"label": "PowerPoints", "href": "OtherPowerpoint.dc.html", "cur": false}, {"label": "Interactive PDFs", "href": "OtherIpdf.dc.html", "cur": false}, {"label": "Socials", "href": "OtherSocial.dc.html", "cur": false}, {"label": "Emails", "href": "OtherEmail.dc.html", "cur": false}, {"label": "Posters", "href": "OtherPosters.dc.html", "cur": false}, {"label": "Logo & artwork", "href": "OtherLogos.dc.html", "cur": true}, {"label": "Book covers", "href": "OtherBooks.dc.html", "cur": false}], "clients": ["JNR", "Pink Ladies Wine", "Sonning Hockey", "Opal & Jaye Photography"], "next": {"label": "Book covers", "href": "OtherBooks.dc.html"}};
     const n = D.items.length;
-    const items = D.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0'), hasVia: !!it.via, bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
+    const items = D.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0'), hasVia: !!it.via, more: it.more || [], hasMore: !!(it.more && it.more.length), bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
     const base = 'font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px; ';
     const cats = D.cats.map((k) => ({ ...k, current: k.cur ? 'page' : 'false', style: base + (k.cur ? 'background: #1d2735; color: #ffffff; border: 1.5px solid #1d2735;' : 'background: transparent; color: #1d2735; border: 1.5px solid #c5cbd4;') }));
     const marquee = Array.from({ length: 12 }, (_, i) => ({ i }));

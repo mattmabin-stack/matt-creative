@@ -100,6 +100,13 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 18px; font-weight: 300; line-height: 1.7; color: #3a4556">{{it.desc}}</p>
 </div>
 <img class="rv-img" src="{{it.img}}" alt="{{it.alt}}" style="display: block; margin: 0 auto; width: 100%; max-width: {{it.maxw}}px; height: auto; aspect-ratio: {{it.ratio}}; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
+<sc-if value="{{it.hasMore}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 24px; align-items: start; width: 100%; max-width: 1160px; margin: 0 auto">
+<sc-for list="{{it.more}}" as="m" hint-placeholder-count="2">
+<img class="rv-img" src="{{m.img}}" alt="{{m.alt}}" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: {{m.ratio}}; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
+</sc-for>
+</div>
+</sc-if>
 </div>
 </article>
 </sc-for>
@@ -139,7 +146,7 @@ a{color:#d42a47}a:hover{color:#a81d36}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":4748}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":6022}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -147,9 +154,9 @@ class Component extends DCLogic {
   }
   renderVals() {
     const accent = this.props.accent ?? '#f0405a';
-    const D = {"items": [{"img": "/_blob/ece2d51fa2bda6fb018d3e1f90423ccf", "client": "Shell Biofuels", "title": "Website component layout", "via": "Fourleaf design agency", "desc": "Component layouts for Shell’s Biofuels page: hero, intro, explainer sections and image cards, designed to slot into Shell’s web system.", "maxw": 1151, "ratio": "822 / 879", "alt": "Shell Biofuels: Website component layout"}, {"img": "/_blob/59fc1e1b455f55e57beda964626f2994", "client": "Whatsonchain", "title": "Blockchain explorer website", "via": "", "desc": "Website design for Whatsonchain, a blockchain explorer: a bold network hero, live stats and block tables made easy to scan.", "maxw": 1151, "ratio": "822 / 995", "alt": "Whatsonchain: Blockchain explorer website"}], "cats": [{"label": "Motion", "href": "OtherMotion.dc.html", "cur": false}, {"label": "Websites", "href": "OtherWeb.dc.html", "cur": true}, {"label": "PowerPoints", "href": "OtherPowerpoint.dc.html", "cur": false}, {"label": "Interactive PDFs", "href": "OtherIpdf.dc.html", "cur": false}, {"label": "Socials", "href": "OtherSocial.dc.html", "cur": false}, {"label": "Emails", "href": "OtherEmail.dc.html", "cur": false}, {"label": "Posters", "href": "OtherPosters.dc.html", "cur": false}, {"label": "Logo & artwork", "href": "OtherLogos.dc.html", "cur": false}, {"label": "Book covers", "href": "OtherBooks.dc.html", "cur": false}], "clients": ["Shell Biofuels", "Whatsonchain"], "next": {"label": "PowerPoint decks", "href": "OtherPowerpoint.dc.html"}};
+    const D = {"items": [{"img": "/_blob/1e1cdfd1f3d2b96f3f3457ca686708f3", "client": "Shell Biofuels", "title": "Website component layout", "via": "Fourleaf design agency", "desc": "Component layouts for Shell’s Biofuels page: hero, intro, explainer sections and image cards, designed to slot into Shell’s web system.", "maxw": 749, "ratio": "2000 / 2670", "alt": "Shell Biofuels: Website component layout", "more": [{"img": "/_blob/9c2bc6dcb87fcd8e4d018d0e439c919d", "ratio": "2000 / 4065", "alt": "Shell Biofuels: Website component layout, view 2"}, {"img": "/_blob/1f3edc84945a5154be2d8ebccae29136", "ratio": "1928 / 4800", "alt": "Shell Biofuels: Website component layout, view 3"}]}, {"img": "/_blob/383631f7b10b5f0a10a48714bf82e510", "client": "Whatsonchain", "title": "Blockchain explorer website", "via": "", "desc": "Website design for Whatsonchain, a blockchain explorer: a bold network hero, live stats and block tables made easy to scan.", "maxw": 1160, "ratio": "2000 / 1500", "alt": "Whatsonchain: Blockchain explorer website", "more": [{"img": "/_blob/47f7a60d81673362de6be37ed12a84b8", "ratio": "2000 / 2382", "alt": "Whatsonchain: Blockchain explorer website, view 2"}, {"img": "/_blob/80d30dd405a7c9f92574f0db76c9301c", "ratio": "2000 / 2382", "alt": "Whatsonchain: Blockchain explorer website, view 3"}]}], "cats": [{"label": "Motion", "href": "OtherMotion.dc.html", "cur": false}, {"label": "Websites", "href": "OtherWeb.dc.html", "cur": true}, {"label": "PowerPoints", "href": "OtherPowerpoint.dc.html", "cur": false}, {"label": "Interactive PDFs", "href": "OtherIpdf.dc.html", "cur": false}, {"label": "Socials", "href": "OtherSocial.dc.html", "cur": false}, {"label": "Emails", "href": "OtherEmail.dc.html", "cur": false}, {"label": "Posters", "href": "OtherPosters.dc.html", "cur": false}, {"label": "Logo & artwork", "href": "OtherLogos.dc.html", "cur": false}, {"label": "Book covers", "href": "OtherBooks.dc.html", "cur": false}], "clients": ["Shell Biofuels", "Whatsonchain"], "next": {"label": "PowerPoint decks", "href": "OtherPowerpoint.dc.html"}};
     const n = D.items.length;
-    const items = D.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0'), hasVia: !!it.via, bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
+    const items = D.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0'), hasVia: !!it.via, more: it.more || [], hasMore: !!(it.more && it.more.length), bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
     const base = 'font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px; ';
     const cats = D.cats.map((k) => ({ ...k, current: k.cur ? 'page' : 'false', style: base + (k.cur ? 'background: #1d2735; color: #ffffff; border: 1.5px solid #1d2735;' : 'background: transparent; color: #1d2735; border: 1.5px solid #c5cbd4;') }));
     const marquee = Array.from({ length: 12 }, (_, i) => ({ i }));

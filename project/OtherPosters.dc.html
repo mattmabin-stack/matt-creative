@@ -100,6 +100,13 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 18px; font-weight: 300; line-height: 1.7; color: #3a4556">{{it.desc}}</p>
 </div>
 <img class="rv-img" src="{{it.img}}" alt="{{it.alt}}" style="display: block; margin: 0 auto; width: 100%; max-width: {{it.maxw}}px; height: auto; aspect-ratio: {{it.ratio}}; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
+<sc-if value="{{it.hasMore}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 24px; align-items: start; width: 100%; max-width: 1160px; margin: 0 auto">
+<sc-for list="{{it.more}}" as="m" hint-placeholder-count="2">
+<img class="rv-img" src="{{m.img}}" alt="{{m.alt}}" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: {{m.ratio}}; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
+</sc-for>
+</div>
+</sc-if>
 </div>
 </article>
 </sc-for>
@@ -139,7 +146,7 @@ a{color:#d42a47}a:hover{color:#a81d36}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":4362}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":4389}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -147,9 +154,9 @@ class Component extends DCLogic {
   }
   renderVals() {
     const accent = this.props.accent ?? '#f0405a';
-    const D = {"items": [{"img": "/_blob/99835d0128b8e932e105e5bcbfaed7d8", "client": "MyProtein", "title": "“Which states are the best at golf?” infographic", "via": "", "desc": "A long-form infographic for MyProtein ranking which US states are the best at golf, with tables and a colour-coded map.", "maxw": 1160, "ratio": "881 / 824", "alt": "MyProtein: “Which states are the best at golf?” infographic"}, {"img": "/_blob/fda7db2d5548e3ad4c033f0309de147d", "client": "Wedding first dance", "title": "Lyrical poster", "via": "", "desc": "A framed lyric poster of a couple’s first dance song, with their photo set into a geometric layout.", "maxw": 1070, "ratio": "764 / 824", "alt": "Wedding first dance: Lyrical poster"}], "cats": [{"label": "Motion", "href": "OtherMotion.dc.html", "cur": false}, {"label": "Websites", "href": "OtherWeb.dc.html", "cur": false}, {"label": "PowerPoints", "href": "OtherPowerpoint.dc.html", "cur": false}, {"label": "Interactive PDFs", "href": "OtherIpdf.dc.html", "cur": false}, {"label": "Socials", "href": "OtherSocial.dc.html", "cur": false}, {"label": "Emails", "href": "OtherEmail.dc.html", "cur": false}, {"label": "Posters", "href": "OtherPosters.dc.html", "cur": true}, {"label": "Logo & artwork", "href": "OtherLogos.dc.html", "cur": false}, {"label": "Book covers", "href": "OtherBooks.dc.html", "cur": false}], "clients": ["MyProtein", "Wedding first dance"], "next": {"label": "Logo & artwork", "href": "OtherLogos.dc.html"}};
+    const D = {"items": [{"img": "/_blob/880081a27af303c0c698ecd9d47881d7", "client": "MyProtein", "title": "“Which states are the best at golf?” infographic", "via": "", "desc": "A long-form infographic for MyProtein ranking which US states are the best at golf, with tables and a colour-coded map.", "maxw": 440, "ratio": "1600 / 4707", "alt": "MyProtein: “Which states are the best at golf?” infographic", "more": []}, {"img": "/_blob/fda7db2d5548e3ad4c033f0309de147d", "client": "Wedding first dance", "title": "Lyrical poster", "via": "", "desc": "A framed lyric poster of a couple’s first dance song, with their photo set into a geometric layout.", "maxw": 1070, "ratio": "764 / 824", "alt": "Wedding first dance: Lyrical poster"}], "cats": [{"label": "Motion", "href": "OtherMotion.dc.html", "cur": false}, {"label": "Websites", "href": "OtherWeb.dc.html", "cur": false}, {"label": "PowerPoints", "href": "OtherPowerpoint.dc.html", "cur": false}, {"label": "Interactive PDFs", "href": "OtherIpdf.dc.html", "cur": false}, {"label": "Socials", "href": "OtherSocial.dc.html", "cur": false}, {"label": "Emails", "href": "OtherEmail.dc.html", "cur": false}, {"label": "Posters", "href": "OtherPosters.dc.html", "cur": true}, {"label": "Logo & artwork", "href": "OtherLogos.dc.html", "cur": false}, {"label": "Book covers", "href": "OtherBooks.dc.html", "cur": false}], "clients": ["MyProtein", "Wedding first dance"], "next": {"label": "Logo & artwork", "href": "OtherLogos.dc.html"}};
     const n = D.items.length;
-    const items = D.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0'), hasVia: !!it.via, bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
+    const items = D.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0'), hasVia: !!it.via, more: it.more || [], hasMore: !!(it.more && it.more.length), bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
     const base = 'font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px; ';
     const cats = D.cats.map((k) => ({ ...k, current: k.cur ? 'page' : 'false', style: base + (k.cur ? 'background: #1d2735; color: #ffffff; border: 1.5px solid #1d2735;' : 'background: transparent; color: #1d2735; border: 1.5px solid #c5cbd4;') }));
     const marquee = Array.from({ length: 12 }, (_, i) => ({ i }));

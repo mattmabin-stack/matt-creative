@@ -100,6 +100,13 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 18px; font-weight: 300; line-height: 1.7; color: #3a4556">{{it.desc}}</p>
 </div>
 <img class="rv-img" src="{{it.img}}" alt="{{it.alt}}" style="display: block; margin: 0 auto; width: 100%; max-width: {{it.maxw}}px; height: auto; aspect-ratio: {{it.ratio}}; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
+<sc-if value="{{it.hasMore}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 24px; align-items: start; width: 100%; max-width: 1160px; margin: 0 auto">
+<sc-for list="{{it.more}}" as="m" hint-placeholder-count="2">
+<img class="rv-img" src="{{m.img}}" alt="{{m.alt}}" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: {{m.ratio}}; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
+</sc-for>
+</div>
+</sc-if>
 </div>
 </article>
 </sc-for>
@@ -139,7 +146,7 @@ a{color:#d42a47}a:hover{color:#a81d36}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":6559}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":6621}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -147,9 +154,9 @@ class Component extends DCLogic {
   }
   renderVals() {
     const accent = this.props.accent ?? '#f0405a';
-    const D = {"items": [{"img": "/_blob/a64ff1e990e6a7c242233eb9ccf94ae5", "client": "The Veil", "title": "Book cover, Torstein Beck", "via": "", "desc": "A print cover for Torstein Beck’s The Veil: a misty forest and distressed type, shown flat and as a 3D book.", "maxw": 654, "ratio": "467 / 956", "alt": "The Veil: Book cover, Torstein Beck"}, {"img": "/_blob/a80492f26cf3192a369e6d0522eaff31", "client": "Momoir", "title": "Kindle cover, Alyssa DeRose", "via": "", "desc": "A Kindle cover for Alyssa DeRose’s Momoir, with hand-lettered type over a family photo.", "maxw": 496, "ratio": "354 / 582", "alt": "Momoir: Kindle cover, Alyssa DeRose"}, {"img": "/_blob/75046fc0c052ce6c21a9eb677df99641", "client": "The Boat: Zombie Survivors", "title": "eBook cover", "via": "", "desc": "An eBook cover for Christine Dougherty’s The Boat: Zombie Survivors.", "maxw": 493, "ratio": "352 / 578", "alt": "The Boat: Zombie Survivors: eBook cover"}, {"img": "/_blob/861e10f27899c87b1fbaff023ad40cbb", "client": "A Chef’s Approach to Cooking Paleo", "title": "eBook cover", "via": "", "desc": "An eBook cover for Peter Servold’s A Chef’s Approach to Cooking Paleo, with elegant type over a plated dish.", "maxw": 494, "ratio": "353 / 580", "alt": "A Chef’s Approach to Cooking Paleo: eBook cover"}], "cats": [{"label": "Motion", "href": "OtherMotion.dc.html", "cur": false}, {"label": "Websites", "href": "OtherWeb.dc.html", "cur": false}, {"label": "PowerPoints", "href": "OtherPowerpoint.dc.html", "cur": false}, {"label": "Interactive PDFs", "href": "OtherIpdf.dc.html", "cur": false}, {"label": "Socials", "href": "OtherSocial.dc.html", "cur": false}, {"label": "Emails", "href": "OtherEmail.dc.html", "cur": false}, {"label": "Posters", "href": "OtherPosters.dc.html", "cur": false}, {"label": "Logo & artwork", "href": "OtherLogos.dc.html", "cur": false}, {"label": "Book covers", "href": "OtherBooks.dc.html", "cur": true}], "clients": ["The Veil", "Momoir", "The Boat: Zombie Survivors", "A Chef’s Approach to Cooking Paleo"], "next": {"label": "Motion & video", "href": "OtherMotion.dc.html"}};
+    const D = {"items": [{"img": "/_blob/469b651d34cfc4780ba6358e2a0e0170", "client": "The Veil", "title": "Book cover, Torstein Beck", "via": "", "desc": "A print cover for Torstein Beck’s The Veil: a misty forest and distressed type, shown flat and as a 3D book.", "maxw": 450, "ratio": "1800 / 4000", "alt": "The Veil: Book cover, Torstein Beck", "more": []}, {"img": "/_blob/69153f943b82879f08ab331cdc771f86", "client": "Momoir", "title": "Kindle cover, Alyssa DeRose", "via": "", "desc": "A Kindle cover for Alyssa DeRose’s Momoir, with hand-lettered type over a family photo.", "maxw": 1000, "ratio": "1347 / 1347", "alt": "Momoir: Kindle cover, Alyssa DeRose", "more": []}, {"img": "/_blob/a09d31c2c6e007d6dd19138a97bae6a1", "client": "The Boat: Zombie Survivors", "title": "eBook cover", "via": "", "desc": "An eBook cover for Christine Dougherty’s The Boat: Zombie Survivors.", "maxw": 739, "ratio": "1773 / 2400", "alt": "The Boat: Zombie Survivors: eBook cover", "more": []}, {"img": "/_blob/3bb0d129dc457fe99cb3d569e814883d", "client": "A Chef’s Approach to Cooking Paleo", "title": "eBook cover", "via": "", "desc": "An eBook cover for Peter Servold’s A Chef’s Approach to Cooking Paleo, with elegant type over a plated dish.", "maxw": 749, "ratio": "1794 / 2395", "alt": "A Chef’s Approach to Cooking Paleo: eBook cover", "more": []}], "cats": [{"label": "Motion", "href": "OtherMotion.dc.html", "cur": false}, {"label": "Websites", "href": "OtherWeb.dc.html", "cur": false}, {"label": "PowerPoints", "href": "OtherPowerpoint.dc.html", "cur": false}, {"label": "Interactive PDFs", "href": "OtherIpdf.dc.html", "cur": false}, {"label": "Socials", "href": "OtherSocial.dc.html", "cur": false}, {"label": "Emails", "href": "OtherEmail.dc.html", "cur": false}, {"label": "Posters", "href": "OtherPosters.dc.html", "cur": false}, {"label": "Logo & artwork", "href": "OtherLogos.dc.html", "cur": false}, {"label": "Book covers", "href": "OtherBooks.dc.html", "cur": true}], "clients": ["The Veil", "Momoir", "The Boat: Zombie Survivors", "A Chef’s Approach to Cooking Paleo"], "next": {"label": "Motion & video", "href": "OtherMotion.dc.html"}};
     const n = D.items.length;
-    const items = D.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0'), hasVia: !!it.via, bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
+    const items = D.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0'), hasVia: !!it.via, more: it.more || [], hasMore: !!(it.more && it.more.length), bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
     const base = 'font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px; ';
     const cats = D.cats.map((k) => ({ ...k, current: k.cur ? 'page' : 'false', style: base + (k.cur ? 'background: #1d2735; color: #ffffff; border: 1.5px solid #1d2735;' : 'background: transparent; color: #1d2735; border: 1.5px solid #c5cbd4;') }));
     const marquee = Array.from({ length: 12 }, (_, i) => ({ i }));
