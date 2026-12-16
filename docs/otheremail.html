@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email design — Other work — Matt Mabin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes hlIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes hlLeft{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
+@keyframes numIn{from{opacity:0;transform:translateY(60px) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes rvPop{0%{opacity:0;transform:translateY(90px) scale(.94)}65%{opacity:1;transform:translateY(-8px) scale(1.01)}100%{opacity:1;transform:none}}
+@keyframes rvUp{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+.mq-track{display:flex;width:max-content}
+@media (prefers-reduced-motion: no-preference){
+.hl{animation:hlIn .9s cubic-bezier(.2,.7,.2,1) both}
+.hlL{animation:hlLeft 1s cubic-bezier(.16,.8,.2,1) both}
+.num{animation:numIn 1.1s cubic-bezier(.2,1.2,.4,1) .2s both}
+.mq-track{animation:mq 28s linear infinite}
+@supports (animation-timeline: view()){
+.rv-pop{animation:rvPop linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+.rv{animation:rvUp linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+}
+.hl1{animation-delay:.05s}.hl2{animation-delay:.18s}.hl3{animation-delay:.32s}.hl4{animation-delay:.45s}
+.bg-sparkle{position:absolute;inset:0;background:url(assets/4d0953d03e58bb005af6ee09cee39601.webp) center/cover no-repeat;opacity:.9;pointer-events:none}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.card .pic{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card .ov{opacity:0;transition:opacity .3s ease}
+.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 2px 4px rgba(29,39,53,.08),0 24px 48px rgba(29,39,53,.16)}
+.card:hover .pic,.card:focus-visible .pic{transform:scale(1.04)}
+.card:hover .ov,.card:focus-visible .ov{opacity:1}
+.pill{transition:background .2s ease,color .2s ease,border-color .2s ease}
+.pill:hover{border-color:#1d2735!important}
+.nextband .arr{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nextband:hover .arr{transform:translateX(16px)}
+body{margin:0}
+a{color:#d42a47}a:hover{color:#a81d36}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-template"><div style="font-family: 'Urbanist', system-ui, sans-serif; color: #1d2735; background: #ffffff; min-width: 0; overflow-x: clip">
+
+<header style="position: relative; background: #1d2735; color: #ffffff; overflow: hidden">
+<div class="bg-sparkle" aria-hidden="true"></div>
+<nav aria-label="Main" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<a href="index.html" style="text-decoration: none; color: {{accent}}; font-weight: 700; font-size: 24px; letter-spacing: 0.06em; line-height: 0.95">MATT<br>MABIN</a>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<a href="index.html#other" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 0">← All other work</a>
+<a href="mailto:matt.mabin@gmail.com" style="color: #1d2735; background: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px">Get in touch</a>
+</div>
+</nav>
+<section style="position: relative; max-width: 1240px; margin: 0 auto; padding: 40px 40px 88px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p class="hl hl1" style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ff7a8c">Other work <span style="font-weight: 400; font-style: italic; letter-spacing: 0.02em; text-transform: none; color: #ffffff">/ Campaigns & newsletters</span></p>
+<h1 style="margin: 0; font-size: clamp(56px, 8.5vw, 132px); line-height: 0.88; text-transform: uppercase; letter-spacing: -0.02em"><span class="hlL hl2" style="display: block; font-weight: 300; color: {{accent}}">Email</span><span class="hlL hl3" style="display: block; font-weight: 700">design</span></h1>
+<p class="hl hl3" style="margin: 0; max-width: 560px; font-size: 19px; font-weight: 300; line-height: 1.6; color: #d5dbe4">Welcome emails, newsletters and investor updates, for start-ups and for Shell.</p>
+<div class="hl hl4" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<a href="#gallery" style="background: {{accent}}; color: #ffffff; text-decoration: none; font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 999px">See the 7 pieces ↓</a>
+
+</div>
+</div>
+<div class="num" aria-hidden="true" style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
+<span style="font-weight: 700; font-size: clamp(120px, 16vw, 240px); line-height: 0.8; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 2px #ff7a8c">06</span>
+<span style="font-size: 14px; font-weight: 500; letter-spacing: 0.14em; color: #8f9aab">OF 09</span>
+</div>
+</section>
+</header>
+
+<div aria-hidden="true" style="background: {{accent}}; color: #ffffff; overflow: hidden; padding: 22px 0; white-space: nowrap">
+<div class="mq-track">
+<sc-for list="{{marquee}}" as="m" hint-placeholder-count="12">
+<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-size: 28px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em">EMAIL DESIGN<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"></path></svg></span>
+</sc-for>
+</div>
+</div>
+
+<section id="gallery" style="background: #f6f5f3">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 40px 96px; display: flex; flex-direction: column; gap: 40px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: baseline; justify-content: space-between">
+<h2 style="margin: 0; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; text-transform: uppercase"><span style="font-weight: 300; color: #d42a47">The</span> <span style="font-weight: 700">work</span></h2>
+<p style="margin: 0; font-size: 15px; font-weight: 400; color: #5b6778"><span style="font-style: italic; color: #d42a47">Tap any piece</span> to see it bigger.</p>
+</div>
+<div style="columns: 3 320px; column-gap: 28px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="7">
+<button type="button" class="card rv-pop" onClick="{{it.open}}" aria-label="View {{it.alt}} larger" style="font-family: inherit; text-align: left; cursor: zoom-in; width: 100%; padding: 0; border: 0; margin: 0 0 28px; display: inline-flex; flex-direction: column; break-inside: avoid; background: #ffffff; color: #1d2735; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(29,39,53,0.06), 0 8px 24px rgba(29,39,53,0.06)">
+<span style="position: relative; display: block; overflow: hidden; background: #e6e8ec">
+<img class="pic" src="{{it.img}}" alt="{{it.alt}}" style="display: block; width: 100%; height: auto; aspect-ratio: {{it.ratio}}">
+<span class="ov" style="position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: 16px; background: linear-gradient(transparent 55%, rgba(29,39,53,0.55))"><span style="background: #ffffff; color: #1d2735; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 9px 16px; border-radius: 999px">View ↗</span></span>
+</span>
+<span style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.2">{{it.client}}</span>
+<span style="font-size: 14px; font-weight: 400; font-style: italic; color: #d42a47; line-height: 1.4">{{it.title}}</span>
+<sc-if value="{{it.hasVia}}" hint-placeholder-val="{{ true }}">
+<span style="align-self: flex-start; margin-top: 8px; font-size: 12px; font-weight: 500; color: #3a4556; background: #f6f5f3; padding: 5px 10px; border-radius: 999px">With {{it.via}}</span>
+</sc-if>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{lb.show}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{lb.client}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(17,24,34,0.95); color: #ffffff; display: flex; flex-direction: column; padding: 20px 24px 24px; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1400px; width: 100%; margin: 0 auto">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em">{{lb.client}}</span>
+<span style="font-size: 14px; font-style: italic; color: #ff7a8c">{{lb.title}}</span>
+</div>
+<button type="button" onClick="{{close}}" aria-label="Close" style="width: 48px; height: 48px; border-radius: 999px; border: 1.5px solid #5b6778; background: transparent; color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+</div>
+<div style="flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center">
+<img src="{{lb.img}}" alt="{{lb.alt}}" style="display: block; max-width: min(1400px, 100%); max-height: 100%; object-fit: contain; border-radius: 4px">
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: 1400px; width: 100%; margin: 0 auto">
+<p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.08em; color: #8f9aab">{{lb.pos}}</p>
+<div style="display: flex; gap: 8px">
+<button type="button" onClick="{{prev}}" style="font-family: inherit; font-size: 14px; font-weight: 500; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1.5px solid #5b6778; background: transparent; color: #ffffff; cursor: pointer">← Previous</button>
+<button type="button" onClick="{{next}}" style="font-family: inherit; font-size: 14px; font-weight: 500; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 0; background: {{accent}}; color: #ffffff; cursor: pointer">Next →</button>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+
+<a class="nextband" href="{{nextHref}}" style="display: block; position: relative; overflow: hidden; background: #1d2735; color: #ffffff; text-decoration: none">
+<div class="bg-sparkle" aria-hidden="true"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 88px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ff7a8c">Next up</span>
+<span style="font-size: clamp(48px, 7vw, 104px); font-weight: 700; line-height: 0.9; text-transform: uppercase; letter-spacing: -0.02em">{{nextLabel}}</span>
+</div>
+<span class="arr" aria-hidden="true" style="width: 96px; height: 96px; border-radius: 999px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
+</div>
+</a>
+
+<nav aria-label="Other work categories" style="background: #ffffff; border-bottom: 1px solid #e6e8ec">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 40px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 28px; line-height: 1; text-transform: uppercase"><span style="font-weight: 300; color: #d42a47">More</span> <span style="font-weight: 700">other work</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{cats}}" as="k" hint-placeholder-count="9">
+<a class="pill" href="{{k.href}}" aria-current="{{k.current}}" style="{{k.style}}">{{k.label}}</a>
+</sc-for>
+</div>
+</div>
+</nav>
+
+<footer style="background: #1d2735; color: #d5dbe4">
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; font-size: 15px">
+<span>© Matt Mabin <span style="font-style: italic; color: #ff7a8c">Senior Graphic Designer</span></span>
+<div style="display: flex; gap: 24px; flex-wrap: wrap">
+<a href="index.html#work" style="color: #ffffff; font-weight: 500">Recent work</a>
+<a href="mailto:matt.mabin@gmail.com" style="color: #ffffff; font-weight: 500">matt.mabin@gmail.com</a>
+</div>
+</div>
+</footer>
+
+</div></template>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0405a","options":["#f0405a","#ff6a3d","#2fbfa0","#7a5cff"]},"$preview":{"width":1440,"height":3481}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: null };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#f0405a';
+    const D = {"items": [{"img": "assets/ae13f6327b30cf380f6c640dc29f2246.jpg", "client": "Quickplate", "title": "Welcome email", "via": "", "ratio": "561 / 710", "alt": "Quickplate: Welcome email"}, {"img": "assets/313366d704635d825c8beaedcf2504ff.jpg", "client": "Shell Foundation", "title": "Investor update newsletter", "via": "Fourleaf design agency", "ratio": "534 / 953", "alt": "Shell Foundation: Investor update newsletter"}, {"img": "assets/6e6c3b699ea620e2c258bb428a90a408.jpg", "client": "Freemark Partners", "title": "Announcement email", "via": "", "ratio": "574 / 550", "alt": "Freemark Partners: Announcement email"}, {"img": "assets/5782701f21d430b8b0b7e8eed0a4d56e.jpg", "client": "Shell Hydrogen", "title": "Partner email", "via": "Fourleaf design agency", "ratio": "533 / 881", "alt": "Shell Hydrogen: Partner email"}, {"img": "assets/1e1f53cdc0fb27d9db87b45f8d2724f0.jpg", "client": "Cubix Latin America", "title": "Product email", "via": "", "ratio": "707 / 451", "alt": "Cubix Latin America: Product email"}, {"img": "assets/64b3767f4bc7f9b2c1841e571355aefc.jpg", "client": "Shell Nature Based Solutions", "title": "Email", "via": "Fourleaf design agency", "ratio": "542 / 927", "alt": "Shell Nature Based Solutions: Email"}, {"img": "assets/6caec1fea4932a7cf9b58dfa1117dd77.jpg", "client": "Cubix", "title": "Email design", "via": "", "ratio": "362 / 885", "alt": "Cubix: Email design"}], "cats": [{"label": "Motion", "href": "othermotion.html", "cur": false}, {"label": "Websites", "href": "otherweb.html", "cur": false}, {"label": "PowerPoints", "href": "otherpowerpoint.html", "cur": false}, {"label": "Interactive PDFs", "href": "otheripdf.html", "cur": false}, {"label": "Socials", "href": "othersocial.html", "cur": false}, {"label": "Emails", "href": "otheremail.html", "cur": true}, {"label": "Posters", "href": "otherposters.html", "cur": false}, {"label": "Logo & artwork", "href": "otherlogos.html", "cur": false}, {"label": "Book covers", "href": "otherbooks.html", "cur": false}], "clients": ["Quickplate", "Shell Foundation", "Freemark Partners", "Shell Hydrogen", "Cubix Latin America", "Shell Nature Based Solutions", "Cubix"], "next": {"label": "Posters & infographics", "href": "otherposters.html"}};
+    const n = D.items.length;
+    const items = D.items.map((it, i) => ({ ...it, hasVia: !!it.via, open: () => this.setState({ open: i }) }));
+    const oi = this.state.open;
+    const cur = oi === null ? null : D.items[oi];
+    const lb = cur ? { show: true, client: cur.client, title: cur.title + (cur.via ? ' · with ' + cur.via : ''), img: cur.img, alt: cur.alt, pos: String(oi + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0') } : { show: false, client: '', title: '', img: '', alt: '', pos: '' };
+    const close = () => this.setState({ open: null });
+    const next = () => this.setState({ open: ((oi ?? 0) + 1) % n });
+    const prev = () => this.setState({ open: ((oi ?? 0) - 1 + n) % n });
+    const base = 'font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px; ';
+    const cats = D.cats.map((k) => ({ ...k, current: k.cur ? 'page' : 'false', style: base + (k.cur ? 'background: #1d2735; color: #ffffff; border: 1.5px solid #1d2735;' : 'background: transparent; color: #1d2735; border: 1.5px solid #c5cbd4;') }));
+    const marquee = Array.from({ length: 12 }, (_, i) => ({ i }));
+    return { accent, items, lb, close, next, prev, cats, marquee, nextHref: D.next.href, nextLabel: D.next.label };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>
