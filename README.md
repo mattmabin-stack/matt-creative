@@ -9,6 +9,7 @@ Source for Matt Mabin's portfolio site, exported from the Claude Design canvas "
 - `project/Tmg.dc.html`: TMG case study
 - `project/Malmstone.dc.html`: The Malmstone Edit (home-planning app) case study
 - `project/Wizzard.dc.html`: Access Infinity "State of Market Access in 2024" report case study
+- `project/Lodresso.dc.html`: Ergonomic Solutions × Lodresso ISE 2026 kiosk screens case study
 - `project/Other*.dc.html`: one page per Other work category (Motion, Websites, PowerPoints, Interactive PDFs, Socials, Emails, Posters, Logo & artwork, Book covers)
 - `project/canvas.json`: canvas layout (artboard positions and notes)
 - `assets/`: every image and PDF the pages use
