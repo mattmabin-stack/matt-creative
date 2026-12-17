@@ -77,6 +77,14 @@ h2 span{display:block;font-weight:300;color:var(--red)}
 .fr .grid9 div:nth-child(5){outline:.5cqw solid var(--acc)}
 .fr .side{position:absolute;right:6cqw;top:50%;transform:translateY(-50%);width:40cqw;font-size:2.2cqw;font-weight:300;color:var(--txt)}
 .fr .side i{color:var(--red)}
+.fr .exw{position:absolute;left:50%;top:46%;width:54cqw;transform:translate(-50%,-50%) rotate(-2deg);border-radius:.8cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.35);z-index:1}
+.fr .exw.two{width:40cqw;left:36%}.fr .exw.b{left:66%;top:54%;transform:translate(-50%,-50%) rotate(4deg)}
+.fr .pc{position:absolute;left:50%;top:50%;width:17cqw;height:12.75cqw;background-size:200% 200%;border-radius:.6cqw;z-index:2;box-shadow:0 1cqw 2cqw rgba(0,0,0,.25)}
+.fr .lab{position:absolute;left:4cqw;bottom:3.4cqw;margin:0;text-transform:uppercase;font-size:4.4cqw;line-height:.95;z-index:3}
+.fr .lab span{display:block;font-weight:300;color:var(--red)}.fr.dk .lab span{color:var(--pink)}
+.fr .whole{position:absolute;left:50%;top:50%;width:46cqw;transform:translate(-50%,-50%);border-radius:.6cqw}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid #fff}
+.steps>div{position:relative}.steps small{position:absolute;left:1cqw;top:1cqw;z-index:5;background:#fff;color:var(--navy);font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
 .fr .ticker{position:absolute;z-index:1;background:#fff;padding:1cqw 0;left:0;right:0;bottom:7cqw;white-space:nowrap;font-size:4cqw;font-weight:700;text-transform:uppercase;color:var(--navy)}
 .fr .ticker span{color:var(--acc);font-weight:300;margin:0 1.4cqw}
 .fr .stat{position:absolute;left:6cqw;top:7cqw;font-size:15cqw;font-weight:700;line-height:.85;color:var(--acc)}
@@ -105,8 +113,8 @@ footer b{color:#fff;letter-spacing:.06em}
 <div class="wrap">
 <div>
 <h1><span>Portfolio</span>in 30 seconds</h1>
-<p class="lede">A storyboard for a quick, snappy promo cut from the portfolio site: 10 shots, cut on the beat, all in the site’s own look. <span class="aside">Draft one, for your notes.</span></p>
-<div class="facts"><b>30 sec · 16:9</b><b>~120 BPM</b><b>10 shots</b><b>No voiceover</b></div>
+<p class="lede">A storyboard for a quick, snappy promo cut from the portfolio site: Intro, then 12 work types: each icon bursts apart to reveal that kind of work. <span class="aside">Draft two, with your exploded icons.</span></p>
+<div class="facts"><b>30 sec · 16:9</b><b>~120 BPM</b><b>18 shots</b><b>No voiceover</b></div>
 </div>
 <div class="bar" id="bar"></div>
 </div>
@@ -115,7 +123,7 @@ footer b{color:#fff;letter-spacing:.06em}
 <section class="sec">
 <div class="wrap">
 <h2><span>The</span>Shots</h2>
-<p>Each frame is a mock of the key moment in that shot, made from the real portfolio images. Cuts land on the beat, so most shots are 2 to 4 beats long.</p>
+<p>Each frame is a mock of the key moment in that shot, made from the real portfolio images. Shots 5 to 16 are the exploded icons: shot 5 shows the move step by step.</p>
 <div class="shots" id="shots"></div>
 </div>
 </section>
@@ -127,62 +135,64 @@ footer b{color:#fff;letter-spacing:.06em}
 <div class="qs">
 <div><b>Shape</b><p>Built at 16:9 for Vimeo, LinkedIn and the site. A 9:16 cut for Reels and Stories can follow, with the same shots stacked.</p></div>
 <div><b>Music</b><p>Upbeat, punchy, around 120 BPM with clear hits for the cuts. Do you have a track, or shall I suggest royalty-free ones?</p></div>
-<div><b>Which projects</b><p>Shot 5 uses 8 case studies. The Malmstone Edit is left out as it’s a private app. Swap any in or out.</p></div>
+<div><b>Pace</b><p>12 types at 1.6 s each is quick. If it feels rushed, I can pair some up (posters with book covers, socials with emails) to give each one more time.</p></div>
 <div><b>The ending</b><p>Ends on your email and Vimeo. Add your LinkedIn or website address once it’s live?</p></div>
 </div>
 </div>
 </section>
 
-<footer><div class="wrap"><b>MATT MABIN</b> · Portfolio promo · storyboard v1</div></footer>
+<footer><div class="wrap"><b>MATT MABIN</b> · Portfolio promo · storyboard v2</div></footer>
 
 <script>
 {
+const ICON=(k,dk)=>`img/art/${k}.png`;
+const PCS=[[-1,-1,-14],[1,-1,10],[-1,1,8],[1,1,-12]];
+const EX=(k,dk,imgs,a,b,spread=1)=>`<div class="fr${dk?' dk':''}">${dk?'<div class="spark"></div>':''}${imgs.map((m,j)=>`<img class="exw${imgs.length>1?' two':''}${j?' b':''}" src="img/${m}" alt="">`).join('')}${PCS.map(([x,y,r],j)=>`<i class="pc" style="background-image:url(${ICON(k)});background-position:${x<0?0:100}% ${y<0?0:100}%;transform:translate(calc(-50% + ${x*31*spread}cqw),calc(-50% + ${y*17*spread}cqw)) rotate(${r}deg)"></i>`).join('')}<p class="lab"><span>${a}</span>${b}</p></div>`;
+const T=[
+['motion','Motion','Graphics',['c-shell.jpg','o-motion.jpg'],'Shell CNNG video frames, then the Other work motion reel'],
+['web','Web','Design',['c-tmg.jpg','o-web.jpg'],'TMG website, then Shell Biofuels and Whatsonchain'],
+['decks','Pitch','Decks',['c-olympic.jpg','c-fifa.jpg'],'Olympic Channel and FIFA decks, with PowerPoint slides flicking past'],
+['brand','Brand','& Logos',['c-blue.jpg','o-logos.jpg'],'Blue Luxury branding, then the logos and artwork'],
+['app','App','Design',['c-malm.svg'],'The Malmstone Edit'],
+['campaign','Campaign','Ads',['c-roche.jpg'],'Roche Accu-Chek and mySugr ads'],
+['report','Reports','& Docs',['c-access.jpg'],'Access Infinity report spreads'],
+['ipdf','Interactive','PDFs',['c-tmc.jpg','o-ipdf.jpg'],'TMC iPDF, then We HRT London and Shell toolkits'],
+['social','Social','Media',['o-social.jpg'],'Shell, Sports WOD and BuzzWell banners'],
+['email','Email','Campaigns',['o-email.jpg'],'Quickplate, Shell Foundation and Cubix emails'],
+['poster','Posters','& Print',['o-wed1.jpg','o-wed2.jpg'],'the wedding posters in their exploded frames (Alin & Diogo, then Rachael & Mike), then the MyProtein golf infographic'],
+['books','Book','Covers',['o-books.jpg'],'The Veil, Momoir and the eBook covers']];
+const t0=6.4,d=1.6;
 const S=[
 {t:'Hello there!',a:0,b:2,c:'#f0405a',
  f:`<div class="fr"><p class="big">Hello<br>there!<em>(in my best Obi-Wan Kenobi voice)</em></p><img class="matt" src="img/matt.png" alt="Matt, arms crossed"></div>`,
  txt:'“Hello there!” <i>(in my best Obi-Wan Kenobi voice)</i>',
  mo:'The site’s intro, sped up. Each line drops from above with a bouncy overshoot, Matt rises from the bottom edge and gives a tiny settle.',
  snd:'Track starts on the first word. Small “whoosh” on Matt.'},
-{t:'Dive into my world',a:2,b:4,c:'#1d2735',
+{t:'Dive into my world',a:2,b:3.6,c:'#1d2735',
  f:`<div class="fr dk"><div class="spark"></div><div class="h1"><span class="kick">Portfolio <b>2026</b></span><b>Dive into</b><i>my world</i>of design</div><img class="photo" src="img/leap.jpg" alt="Matt leaping into the sea"></div>`,
  txt:'Portfolio 2026 · Dive into <i>my world</i> of design',
- mo:'White intro wipes up to reveal the navy panel. Lines slide in from left, right, left. The sea-leap photo drifts in with slow parallax and the sparkle texture shimmers.',
- snd:'Splash on the photo, landing on beat 1 of bar 2.'},
-{t:'Who I’ve worked with',a:4,b:6.5,c:'#ff7a8c',
+ mo:'White intro wipes up to reveal the navy panel. Lines slide in from left, right, left. The sea-leap photo drifts in with slow parallax.',
+ snd:'Splash on the photo.'},
+{t:'Who I’ve worked with',a:3.6,b:5.6,c:'#ff7a8c',
  f:`<div class="fr"><p class="cap">Companies / agencies <i>I’ve had the pleasure of working with</i></p><div class="logos">${[...Array(12).keys()].map(i=>`<img src="img/logo${String(i).padStart(2,'0')}.png" alt="">`).join('')}</div></div>`,
  txt:'Companies / agencies <i>I’ve had the pleasure of working with</i>',
- mo:'All 12 client logos pop in two per beat, grey first, then each flips to full colour. Shown mid-move: the top row has turned colour.',
+ mo:'All 12 client logos pop in two per beat, grey first, then each flips to full colour.',
  snd:'Light tick on each pop.'},
-{t:'Recent work',a:6.5,b:7.5,c:'#d42a47',
- f:`<div class="fr" style="background:#f6f5f3"><h4 class="head"><span>Recent</span>Work</h4><p class="side"><i>13 case studies</i> — pitch decks, motion, brand, web, reports and apps.</p></div>`,
- txt:'RECENT / WORK',
- mo:'Fast title card. “Recent” slides in from the left, “Work” follows a beat later, like the site’s headings.',
- snd:'Riser into the montage.'},
-{t:'Case-study montage',a:7.5,b:16.5,c:'#f0405a',
- f:`<div class="fr"><img class="full" src="img/c-olympic.jpg" alt="Olympic Channel deck"><span class="tag">Pitch decks</span><div class="lt"><b>Olympic Channel</b><i>Chase the Flame: Road to Paris 2024</i></div></div>`,
- txt:'Name and subtitle on a white tag for each project',
- mo:'8 projects, about 1.1 s each, hard cuts on the beat: Olympic Channel, Access Infinity, FIFA World Cup 2026, Roche Diabetes, TMG, Blue Luxury, Shell CNNG, OT Group. Each image does a quick push-in, the tag pops up in the corner, and the category pill flips over.',
- snd:'Main groove kicks in. Cut on every other beat.',
- extra:`<div class="fr" style="aspect-ratio:32/9;border-top:3px solid #fff"><div class="strip"><img src="img/c-access.jpg" alt=""><img src="img/c-fifa.jpg" alt=""><img src="img/c-roche.jpg" alt=""><img src="img/c-tmg.jpg" alt=""></div></div><div class="fr" style="aspect-ratio:32/9;border-top:3px solid #fff"><div class="strip"><img src="img/c-blue.jpg" alt=""><img src="img/c-shell.jpg" alt=""><img src="img/c-otg.jpg" alt=""><img src="img/c-olympic.jpg" alt=""></div></div>`},
-{t:'Other work',a:16.5,b:17.5,c:'#d42a47',
- f:`<div class="fr"><h4 class="head"><span>Other</span>Work</h4><p class="side"><i>A bit of everything</i> — decks, videos, emails, iPDFs, banners, logos and more.</p></div>`,
- txt:'OTHER / WORK · <i>A bit of everything</i>',
- mo:'Same title move as shot 4, on white this time, to mark the change of pace.',
- snd:'Drum fill.'},
-{t:'A bit of everything',a:17.5,b:23,c:'#ff7a8c',
- f:`<div class="fr"><div class="grid9">${[['motion','Motion'],['web','Websites'],['ppt','PowerPoints'],['ipdf','iPDFs'],['social','Socials'],['email','Emails'],['posters','Posters'],['logos','Logos'],['books','Book covers']].map(([k,l])=>`<div><img src="img/o-${k}.jpg" alt=""><span>${l}</span></div>`).join('')}</div></div>`,
- txt:'One label per category',
- mo:'Each of the 9 categories flashes full screen for half a beat, then they all shrink into this grid. The camera pushes into the middle tile, which leads to the next shot.',
- snd:'Fastest part of the track. Stutter edit on the flashes.'},
-{t:'Ten years in',a:23,b:26,c:'#1d2735',
- f:`<div class="fr"><div class="stat">10+<small>years in design <em>clever clogs!</em></small></div><img class="matt" src="img/matt.png" alt="" style="height:78%;bottom:13cqw;right:10cqw"><div class="ticker">Photoshop<span>·</span>After Effects<span>·</span>Premiere Pro<span>·</span>Illustrator<span>·</span>Figma<span>·</span>InDesign</div></div>`,
- txt:'10+ years in design <i>clever clogs!</i> · skills ticker',
- mo:'“10+” counts up from 0. The skills scroll right to left along the bottom. “clever clogs!” pops in last with a small wobble.',
- snd:'Track drops back a little for the ending.'},
-{t:'Got a project?',a:26,b:29,c:'#f0405a',
+{t:'What I do',a:5.6,b:t0,c:'#d42a47',
+ f:`<div class="fr" style="background:#f6f5f3"><h4 class="head"><span>What</span>I do</h4><img class="whole" src="img/icon/motion.png" alt="" style="left:72%;width:30cqw"></div>`,
+ txt:'WHAT / I DO',
+ mo:'Quick title card. As “I do” lands, the first icon slides in from the right and fills the screen, starting the sequence.',
+ snd:'Riser into the main groove.'},
+...T.map(([k,a,b,imgs,what],i)=>({t:`${a} ${b}`,a:+(t0+i*d).toFixed(1),b:+(t0+(i+1)*d).toFixed(1),c:i%2?'#1d2735':'#f0405a',
+ f:EX(k,i%2,imgs,a,b),
+ txt:`${a.toUpperCase()} / ${b.toUpperCase()} label stays bottom left`,
+ mo:`Icon holds for half a beat, then bursts into four pieces that fly to the corners, revealing: ${what}.`+(imgs.length>1?' The second piece of work slides in on the next beat.':''),
+ snd:i==0?'Main groove kicks in. One burst on every second beat.':'Burst hit on the beat.',
+ extra:i==0?`<div class="steps"><div><small>1 · icon</small><div class="fr"><img class="whole" src="img/icon/motion.png" alt="" style="width:34cqw"></div></div><div><small>2 · burst</small>${EX(k,0,[],'','',.45).replace('<p class="lab"><span></span></p>','')}</div><div><small>3 · work</small>${EX(k,0,imgs.slice(0,1),'','',1.25).replace('<p class="lab"><span></span></p>','')}</div></div>`:''})),
+{t:'Got a project?',a:25.6,b:29,c:'#f0405a',
  f:`<div class="fr dk"><div class="spark"></div><p class="end">Got a deck, a video<br>or a brand <i>to bring to life?</i></p><span class="pill">matt.mabin@gmail.com</span><span class="url">vimeo.com/user130620584</span></div>`,
  txt:'Got a deck, a video or a brand <i>to bring to life?</i> · email pill · Vimeo',
- mo:'Navy sparkle panel wipes up. The two lines slide in from opposite sides, as on the site. The email pill pops in with a little bounce.',
+ mo:'The last burst’s pieces fly back in and lock together as the navy sparkle panel. The two lines slide in from opposite sides, as on the site. The email pill pops in with a little bounce.',
  snd:'Final hit as the pill lands.'},
 {t:'Sign-off',a:29,b:30,c:'#ff7a8c',
  f:`<div class="fr dk"><div class="spark"></div><div class="mark" style="right:auto;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);font-size:9cqw;text-align:left">MATT<br>MABIN</div></div>`,
@@ -191,7 +201,7 @@ const S=[
  snd:'Track rings out.'}
 ];
 const fmt=s=>'0:'+String(Math.floor(s)).padStart(2,'0')+(s%1?'.'+Math.round(s%1*10):'');
-document.getElementById('bar').innerHTML='<div class="row">'+S.map((s,i)=>`<i style="width:${(s.b-s.a)/30*100}%;background:${s.c}" title="${s.t}">${i+1}</i>`).join('')+'</div><small><span>0:00</span><span>0:15</span><span>0:30</span></small>';
+document.getElementById('bar').innerHTML='<div class="row">'+S.map((s,i)=>`<i style="width:${(s.b-s.a)/30*100}%;background:${s.c}" title="${s.t}">${(s.b-s.a)>1.5?i+1:''}</i>`).join('')+'</div><small><span>0:00</span><span>0:15</span><span>0:30</span></small>';
 document.getElementById('shots').innerHTML=S.map((s,i)=>`<article class="shot"><div>${s.f}${s.extra||''}</div><div class="notes"><div class="t"><span class="n">${i+1}</span><h3>${s.t}</h3><span class="time">${fmt(s.a)}–${fmt(s.b)} · ${+(s.b-s.a).toFixed(1)} s</span></div><p><span class="lbl">On screen</span>${s.txt}</p><p><span class="lbl">Motion</span>${s.mo}</p><p><span class="lbl">Sound</span>${s.snd}</p></div></article>`).join('');
 }
 </script>
