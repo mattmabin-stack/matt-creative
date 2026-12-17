@@ -85,6 +85,8 @@ h2 span{display:block;font-weight:300;color:var(--red)}
 .fr .whole{position:absolute;left:50%;top:50%;width:46cqw;transform:translate(-50%,-50%);border-radius:.6cqw}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid #fff}
 .steps>div{position:relative}.steps small{position:absolute;left:1cqw;top:1cqw;z-index:5;background:#fff;color:var(--navy);font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.fr .xp{position:absolute;left:50%;top:50%;height:112%;transform:translate(-50%,-50%)}
+.steps.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fr .ticker{position:absolute;z-index:1;background:#fff;padding:1cqw 0;left:0;right:0;bottom:7cqw;white-space:nowrap;font-size:4cqw;font-weight:700;text-transform:uppercase;color:var(--navy)}
 .fr .ticker span{color:var(--acc);font-weight:300;margin:0 1.4cqw}
 .fr .stat{position:absolute;left:6cqw;top:7cqw;font-size:15cqw;font-weight:700;line-height:.85;color:var(--acc)}
@@ -113,7 +115,7 @@ footer b{color:#fff;letter-spacing:.06em}
 <div class="wrap">
 <div>
 <h1><span>Portfolio</span>in 30 seconds</h1>
-<p class="lede">A storyboard for a quick, snappy promo cut from the portfolio site: Intro, then 12 work types: each icon bursts apart to reveal that kind of work. <span class="aside">Draft two, with your exploded icons.</span></p>
+<p class="lede">A storyboard for a quick, snappy promo cut from the portfolio site: Intro, then 12 work types: each icon starts as an exploded view, clicks together, then turns into that kind of work. <span class="aside">Draft three.</span></p>
 <div class="facts"><b>30 sec · 16:9</b><b>~120 BPM</b><b>18 shots</b><b>No voiceover</b></div>
 </div>
 <div class="bar" id="bar"></div>
@@ -123,7 +125,7 @@ footer b{color:#fff;letter-spacing:.06em}
 <section class="sec">
 <div class="wrap">
 <h2><span>The</span>Shots</h2>
-<p>Each frame is a mock of the key moment in that shot, made from the real portfolio images. Shots 5 to 16 are the exploded icons: shot 5 shows the move step by step.</p>
+<p>Each frame is a mock of the key moment in that shot, made from the real portfolio images. Shots 5 to 16 are the work types. The big frame is the exploded view; the two small frames under it are the next steps: the assembled icon, then the work.</p>
 <div class="shots" id="shots"></div>
 </div>
 </section>
@@ -141,13 +143,15 @@ footer b{color:#fff;letter-spacing:.06em}
 </div>
 </section>
 
-<footer><div class="wrap"><b>MATT MABIN</b> · Portfolio promo · storyboard v2</div></footer>
+<footer><div class="wrap"><b>MATT MABIN</b> · Portfolio promo · storyboard v3</div></footer>
 
 <script>
 {
 const ICON=(k,dk)=>`img/art/${k}.png`;
 const PCS=[[-1,-1,-14],[1,-1,10],[-1,1,8],[1,1,-12]];
-const EX=(k,dk,imgs,a,b,spread=1)=>`<div class="fr${dk?' dk':''}">${dk?'<div class="spark"></div>':''}${imgs.map((m,j)=>`<img class="exw${imgs.length>1?' two':''}${j?' b':''}" src="img/${m}" alt="">`).join('')}${PCS.map(([x,y,r],j)=>`<i class="pc" style="background-image:url(${ICON(k)});background-position:${x<0?0:100}% ${y<0?0:100}%;transform:translate(calc(-50% + ${x*31*spread}cqw),calc(-50% + ${y*17*spread}cqw)) rotate(${r}deg)"></i>`).join('')}<p class="lab"><span>${a}</span>${b}</p></div>`;
+const EX=(k,dk,imgs,a,b,spread=1)=>`<div class="fr${dk?' dk':''}">${dk?'<div class="spark"></div>':''}${imgs.map((m,j)=>`<img class="exw${imgs.length>1?' two':''}${j?' b':''}" src="img/${m}" alt="">`).join('')}<p class="lab"><span>${a}</span>${b}</p></div>`;
+const XP=(k,dk,a,b)=>`<div class="fr${dk?' dk':''}" style="background:${dk?'#1d2735':'#f6f5f3'}"><img class="xp" src="img/xp/${k}.png" alt="Exploded view of the ${a} ${b} icon"><p class="lab"><span>${a}</span>${b}</p></div>`;
+const ICN=(k,dk)=>`<div class="fr" style="background:${dk?'#1d2735':'#f6f5f3'}"><img class="whole" src="img/icon/${k}.png" alt="" style="width:auto;height:100%"></div>`;
 const T=[
 ['motion','Motion','Graphics',['c-shell.jpg','o-motion.jpg'],'Shell CNNG video frames, then the Other work motion reel'],
 ['web','Web','Design',['c-tmg.jpg','o-web.jpg'],'TMG website, then Shell Biofuels and Whatsonchain'],
@@ -179,20 +183,20 @@ const S=[
  mo:'All 12 client logos pop in two per beat, grey first, then each flips to full colour.',
  snd:'Light tick on each pop.'},
 {t:'What I do',a:5.6,b:t0,c:'#d42a47',
- f:`<div class="fr" style="background:#f6f5f3"><h4 class="head"><span>What</span>I do</h4><img class="whole" src="img/icon/motion.png" alt="" style="left:72%;width:30cqw"></div>`,
+ f:`<div class="fr" style="background:#f6f5f3"><h4 class="head"><span>What</span>I do</h4><img class="whole" src="img/xp/motion.png" alt="" style="left:74%;width:34cqw"></div>`,
  txt:'WHAT / I DO',
- mo:'Quick title card. As “I do” lands, the first icon slides in from the right and fills the screen, starting the sequence.',
+ mo:'Quick title card. As “I do” lands, the camera tilts down into the first exploded view.',
  snd:'Riser into the main groove.'},
 ...T.map(([k,a,b,imgs,what],i)=>({t:`${a} ${b}`,a:+(t0+i*d).toFixed(1),b:+(t0+(i+1)*d).toFixed(1),c:i%2?'#1d2735':'#f0405a',
- f:EX(k,i%2,imgs,a,b),
+ f:XP(k,i%2,a,b),
  txt:`${a.toUpperCase()} / ${b.toUpperCase()} label stays bottom left`,
- mo:`Icon holds for half a beat, then bursts into four pieces that fly to the corners, revealing: ${what}.`+(imgs.length>1?' The second piece of work slides in on the next beat.':''),
- snd:i==0?'Main groove kicks in. One burst on every second beat.':'Burst hit on the beat.',
- extra:i==0?`<div class="steps"><div><small>1 · icon</small><div class="fr"><img class="whole" src="img/icon/motion.png" alt="" style="width:34cqw"></div></div><div><small>2 · burst</small>${EX(k,0,[],'','',.45).replace('<p class="lab"><span></span></p>','')}</div><div><small>3 · work</small>${EX(k,0,imgs.slice(0,1),'','',1.25).replace('<p class="lab"><span></span></p>','')}</div></div>`:''})),
+ mo:`Starts as an exploded view, big in the middle: the icon’s parts float apart on stacked layers with dashed guide lines. The layers drop down and click together into the finished icon, then it transitions into the work: ${what}.`,
+ snd:i==0?'Main groove kicks in. Each “click” lands on the beat.':'Click on the beat as the layers lock together.',
+ extra:`<div class="steps two"><div><small>2 · assembled</small>${ICN(k,i%2)}</div><div><small>3 · the work</small>${EX(k,i%2,imgs,'','').replace('<p class="lab"><span></span></p>','')}</div></div>`})),
 {t:'Got a project?',a:25.6,b:29,c:'#f0405a',
  f:`<div class="fr dk"><div class="spark"></div><p class="end">Got a deck, a video<br>or a brand <i>to bring to life?</i></p><span class="pill">matt.mabin@gmail.com</span><span class="url">vimeo.com/user130620584</span></div>`,
  txt:'Got a deck, a video or a brand <i>to bring to life?</i> · email pill · Vimeo',
- mo:'The last burst’s pieces fly back in and lock together as the navy sparkle panel. The two lines slide in from opposite sides, as on the site. The email pill pops in with a little bounce.',
+ mo:'The last piece of work drops away and the navy sparkle panel slides up. The two lines slide in from opposite sides, as on the site. The email pill pops in with a little bounce.',
  snd:'Final hit as the pill lands.'},
 {t:'Sign-off',a:29,b:30,c:'#ff7a8c',
  f:`<div class="fr dk"><div class="spark"></div><div class="mark" style="right:auto;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);font-size:9cqw;text-align:left">MATT<br>MABIN</div></div>`,

@@ -142,3 +142,46 @@ for i,(key,a,b,fn) in enumerate(T):
     open(f'{OUT}/svg/{key}.svg','w').write(tile(i,key,a,b,fn))
     meta.append({'key':key,'a':a,'b':b})
 json.dump(meta,open(f'{OUT}/meta.json','w'))
+
+# ---- exploded views ----
+import re
+def split_top(svg):
+    out=[];depth=0;start=None
+    for m in re.finditer(r'<(/?)(\w+)[^>]*?(/?)>',svg):
+        close,tag,selfc=m.group(1),m.group(2),m.group(3)
+        if depth==0 and not close: start=m.start()
+        if close: depth-=1
+        elif not selfc: depth+=1
+        if depth==0: out.append(svg[start:m.end()])
+    return out
+
+def exploded(i,key,a,b,fn):
+    dark=i%2==1
+    bg=N if dark else L; k=W if dark else N; p=W
+    els=split_top(fn(k,p,i))
+    n=4 if len(els)>=8 else 3
+    per=-(-len(els)//n)
+    layers=[els[j*per:(j+1)*per] for j in range(n)]
+    layers=[l for l in layers if l]
+    gap=150
+    iso='matrix(0.866 0.5 -0.866 0.5 0 0)'
+    plate=f'<rect x="120" y="70" width="840" height="620" rx="30" fill="{W}" fill-opacity="{.22 if not dark else .07}" stroke="{P}" stroke-width="4" stroke-dasharray="14 12"/>'
+    tot=(len(layers)-1)*gap
+    g=''
+    # guide lines at plate corners
+    cs=[(120,70),(960,70),(120,690),(960,690)]
+    def isoP(x,y,dy):
+        x-=540;y-=380
+        return (540+0.866*x-0.866*y)*0.6+540*(1-0.6), (380+0.5*x+0.5*y)*0.6+540*(1-0.6)+dy
+    for (cx,cy) in cs:
+        x1,y1=isoP(cx,cy,tot/2); x2,y2=isoP(cx,cy,-tot/2)
+        g+=f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="{P}" stroke-width="3" stroke-dasharray="6 10" opacity=".8"/>'
+    for j,l in enumerate(layers):
+        dy=tot/2-j*gap
+        g+=f'<g transform="translate(0 {dy:.0f}) translate(540 540) scale(0.6) translate(-540 -540) translate(540 380) {iso} translate(-540 -380)">{plate if j==0 or True else ""}{"".join(l)}</g>'
+    deco=f'<circle cx="1010" cy="70" r="160" fill="{P}" opacity=".18"/>' if not dark else f'<circle cx="1000" cy="1040" r="380" fill="{A}" opacity=".18"/>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080"><rect width="1080" height="1080" fill="{bg}"/>{deco}<g transform="translate(20 70)">{g}</g></svg>'
+
+os.makedirs(f'{OUT}/exploded',exist_ok=True)
+for i,(key,a,b,fn) in enumerate(T):
+    open(f'{OUT}/exploded/{key}.svg','w').write(exploded(i,key,a,b,fn))
