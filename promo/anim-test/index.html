@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploded icon animation test</title>
+<meta name="claude:search" content="A playable animation test for a portfolio promo video. Each detailed icon starts as an exploded 3D stack of layers, the layers snap together into the finished icon, the icon turns face-on and then opens into a piece of real design work. Navy, coral red and pink brand styling, like a motion-design pre-visualisation or animatic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--n:#1d2735;--a:#f0405a;--r:#d42a47;--p:#ff7a8c;--l:#f6f5f3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--n);color:#fff;font:17px/1.55 Urbanist,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 20px}
+h1{margin:0;text-transform:uppercase;font-size:clamp(36px,5vw,64px);line-height:.95}
+h1 span{display:block;font-weight:300;color:var(--p)}
+header p{margin:14px 0 0;max-width:640px;font-weight:300;color:#d5dbe4}
+header i{color:var(--a)}
+.stage{container-type:inline-size;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:var(--l);transition:background .35s;perspective:2400px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.stage.dk{background:var(--n)}
+.spark{position:absolute;inset:0;background:url(img/sparkle.jpg) center/cover;opacity:0;transition:opacity .35s;pointer-events:none}
+.stage.dk .spark{opacity:.5}
+.blob{position:absolute;width:40cqw;height:40cqw;border-radius:50%;right:-10cqw;top:-14cqw;background:var(--p);opacity:.16}
+.stack{position:absolute;left:50%;top:50%;width:46cqw;height:32.2cqw;margin:-14.6cqw 0 0 -23cqw;transform-style:preserve-3d}
+.ly{position:absolute;inset:0;transform-style:flat}
+.ly svg{width:100%;height:100%;display:block;overflow:visible}
+.ly .plate{position:absolute;inset:-1.2cqw;border:.25cqw dashed var(--p);border-radius:1.4cqw;background:rgba(255,122,140,.05)}
+.shadow{position:absolute;left:50%;top:50%;width:46cqw;height:32cqw;margin:-16cqw 0 0 -23cqw;border-radius:2cqw;background:rgba(10,16,26,.28);filter:blur(2.4cqw)}
+.flash{position:absolute;left:50%;top:50%;width:60cqw;height:60cqw;margin:-30cqw;border-radius:50%;border:.6cqw solid var(--a);opacity:0;pointer-events:none}
+.lab{position:absolute;left:4.5cqw;bottom:4cqw;margin:0;text-transform:uppercase;font-size:5.2cqw;line-height:.95;color:var(--n);z-index:5}
+.lab span{display:block;font-weight:300;color:var(--r)}
+.stage.dk .lab{color:#fff}.stage.dk .lab span{color:var(--p)}
+.lab b{display:block;font-weight:700}
+.work{position:absolute;inset:0;opacity:0;z-index:3}
+.work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(29,39,53,.55),transparent 45%)}
+.stage.wk .lab{color:#fff}.stage.wk .lab span{color:var(--p)}
+.mark{position:absolute;right:4.5cqw;bottom:4cqw;color:var(--a);font-weight:700;font-size:1.6cqw;letter-spacing:.12em;z-index:5}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 10px;align-items:center}
+button{font:500 15px Urbanist,system-ui,sans-serif;min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid #5b6778;background:transparent;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#fff;color:var(--n);border-color:#fff}
+button.go{background:var(--a);border-color:var(--a)}
+button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.sp{margin-left:auto}
+.beats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 48px}
+.beats div{border-top:2px solid #364254;padding-top:10px;font-size:15px;color:#aeb8c6;font-weight:300;transition:border-color .2s,color .2s}
+.beats div.on{border-color:var(--a);color:#fff}
+.beats b{display:block;color:#fff;text-transform:uppercase;font-size:13px;letter-spacing:.04em}
+footer{color:#aeb8c6;font-size:14px;padding:0 0 36px}
+footer b{color:#fff;letter-spacing:.06em}
+@media(max-width:640px){.beats{grid-template-columns:repeat(2,minmax(0,1fr))}.sp{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1><span>Exploded</span>icon test</h1>
+<p>A working test of the work-type move for the promo: the icon starts as an exploded view, the layers snap together, it turns to face you, then opens into the work. <i>Three types to start: Web, Pitch decks and Posters.</i></p>
+</div></header>
+<main class="w">
+<div class="stage" id="stage">
+<div class="spark"></div><div class="blob"></div>
+<div class="shadow" id="shadow"></div>
+<div class="stack" id="stack"></div>
+<div class="flash" id="flash"></div>
+<div class="work" id="work"><img id="workImg" alt=""></div>
+<p class="lab" id="lab"><span id="la"></span><b id="lb"></b></p>
+<div class="mark">MATT MABIN</div>
+</div>
+<div class="ctrl" id="ctrl">
+<button class="go" id="play" type="button">Play all</button>
+<button type="button" data-k="web">Web</button>
+<button type="button" data-k="decks">Pitch decks</button>
+<button type="button" data-k="poster">Posters</button>
+<button type="button" class="sp" id="speed" aria-pressed="false">Slow motion</button>
+</div>
+<div class="beats" id="beats">
+<div><b>1 · Exploded</b>Layers float apart on a tilted stack, dashed outlines like a technical drawing.</div>
+<div><b>2 · Snap</b>Layers drop into place bottom to top, each with a little overshoot and a click.</div>
+<div><b>3 · Face on</b>The finished icon turns flat to camera and the label slides in.</div>
+<div><b>4 · The work</b>The icon opens into the real project, which takes over the frame.</div>
+</div>
+</main>
+<footer><div class="w"><b>MATT MABIN</b> · Promo animation test · v1</div></footer>
+
+<script>
+{
+const N='#1d2735',A='#f0405a',P='#ff7a8c',W='#ffffff',G='#e6e8ec',L='#f6f5f3',K='#b98b5e',GD='#c9a45c';
+const bars=(x,y,ws,c,h=14,g=28)=>ws.map((w,i)=>`<rect x="${x}" y="${y+i*g}" width="${w}" height="${h}" rx="${h/2}" fill="${c}"/>`).join('');
+const star=(x,y,s,c)=>`<path d="M${x} ${y-s}Q${x+s*.18} ${y-s*.18} ${x+s} ${y}Q${x+s*.18} ${y+s*.18} ${x} ${y+s}Q${x-s*.18} ${y+s*.18} ${x-s} ${y}Q${x-s*.18} ${y-s*.18} ${x} ${y-s}Z" fill="${c}"/>`;
+const sv=b=>`<svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+const T={
+web:{a:'Web',b:'Design',dk:1,work:'img/c-tmg.jpg',layers:[
+ // window
+ `<rect x="20" y="10" width="760" height="540" rx="26" fill="${W}"/><rect x="20" y="10" width="760" height="58" rx="26" fill="${G}"/><rect x="20" y="40" width="760" height="28" fill="${G}"/>${[A,P,'#c5cbd4'].map((c,i)=>`<circle cx="${60+i*30}" cy="39" r="9" fill="${c}"/>`).join('')}<rect x="170" y="26" width="420" height="26" rx="13" fill="${W}"/><circle cx="190" cy="39" r="6" fill="${A}"/>${bars(206,33,[200],'#c5cbd4',12)}`,
+ // page structure
+ `<rect x="50" y="88" width="700" height="50" rx="8" fill="${N}"/><text x="72" y="121" font-family="Urbanist,sans-serif" font-weight="700" font-size="22" fill="${A}" letter-spacing="2">MM</text>${bars(470,107,[60,60,60],'#aeb8c6',12,0).replace(/x="470"/g,'x="470"')}${[0,1,2].map(i=>`<rect x="${470+i*80}" y="107" width="60" height="12" rx="6" fill="#aeb8c6"/>`).join('')}<rect x="700" y="100" width="36" height="26" rx="13" fill="${A}"/>${[0,1,2].map(i=>`<rect x="${50+i*238}" y="392" width="224" height="138" rx="12" fill="${L}" stroke="${G}" stroke-width="3"/><rect x="${66+i*238}" y="408" width="192" height="64" rx="8" fill="${G}"/>`).join('')}`,
+ // hero image
+ `<rect x="50" y="156" width="700" height="216" rx="14" fill="${P}"/><circle cx="620" cy="222" r="38" fill="${W}" opacity=".9"/><path d="M50 372 L250 236 L360 312 L470 230 L750 372Z" fill="${A}"/><path d="M50 372 L180 300 L300 372Z" fill="${N}" opacity=".85"/><path d="M380 372 L560 268 L750 372Z" fill="${N}"/>`,
+ // text + buttons
+ `${bars(84,190,[300,220],N,24,40)}${bars(84,276,[240,180],W,10,20)}<rect x="84" y="320" width="130" height="34" rx="17" fill="${N}"/><rect x="226" y="320" width="110" height="34" rx="17" fill="none" stroke="${N}" stroke-width="3"/>${[0,1,2].map(i=>bars(66+i*238,484,[150,110],N,10,18)).join('')}`,
+ // cursor + chips
+ `<g transform="translate(260 320)"><path d="M0 0 L0 64 L16 48 L28 76 L40 70 L28 44 L50 42Z" fill="${W}" stroke="${N}" stroke-width="5" stroke-linejoin="round"/></g><g transform="translate(560 410)"><rect width="190" height="64" rx="32" fill="${N}"/><circle cx="32" cy="32" r="18" fill="${A}"/><path d="M24 32 l6 6 l12 -13" stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round"/>${bars(62,24,[96,70],W,8,16)}</g><g transform="translate(640 160)"><rect width="110" height="56" rx="14" fill="${A}"/><text x="55" y="38" text-anchor="middle" font-family="monospace" font-weight="700" font-size="26" fill="${W}">&lt;/&gt;</text></g>`
+]},
+decks:{a:'Pitch',b:'Decks',dk:0,work:'img/c-olympic.jpg',layers:[
+ `<rect x="70" y="40" width="660" height="440" rx="16" fill="${N}" transform="rotate(-6 400 260)"/><rect x="70" y="40" width="660" height="440" rx="16" fill="${P}" transform="rotate(4 400 260)"/>`,
+ `<rect x="50" y="50" width="700" height="460" rx="16" fill="${W}" stroke="${G}" stroke-width="3"/><rect x="50" y="50" width="700" height="96" rx="16" fill="${N}"/><rect x="50" y="120" width="700" height="26" fill="${N}"/><line x1="380" y1="186" x2="380" y2="470" stroke="${G}" stroke-width="3"/><text x="716" y="494" text-anchor="end" font-family="Urbanist,sans-serif" font-size="16" fill="#aeb8c6">07</text>${star(706,98,16,A)}`,
+ `<line x1="420" y1="450" x2="712" y2="450" stroke="${G}" stroke-width="4"/>${[[110,P],[170,P],[230,A],[300,A]].map(([h,c],i)=>`<rect x="${440+i*66}" y="${450-h}" width="44" height="${h}" rx="6" fill="${c}"/>`).join('')}<path d="M440 380 L506 340 L572 300 L638 236 L704 170" fill="none" stroke="${N}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 0"/>${[[440,380],[506,340],[572,300],[638,236],[704,170]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${W}" stroke="${N}" stroke-width="5"/>`).join('')}`,
+ `${bars(84,82,[320,200],W,22,34)}<text x="84" y="262" font-family="Urbanist,sans-serif" font-weight="700" font-size="92" fill="${A}">64%</text>${bars(84,282,[180],N,12)}${[0,1,2].map(i=>`<circle cx="92" cy="${352+i*40}" r="8" fill="${A}"/>`).join('')}${bars(112,346,[220,190,240],N,12,40)}`,
+ `<g transform="translate(610 70) rotate(8)"><path d="M0 20 a20 20 0 0 1 20 -20 h120 a20 20 0 0 1 20 20 v70 a20 20 0 0 1 -20 20 h-70 l-34 30 v-30 h-16 a20 20 0 0 1 -20 -20z" fill="${A}"/>${star(80,55,26,W)}</g><g transform="translate(330 400)"><circle r="44" fill="${P}" stroke="${W}" stroke-width="6"/><path d="M-16 0 l10 12 l22 -26" stroke="${W}" stroke-width="7" fill="none" stroke-linecap="round"/></g>`
+]},
+poster:{a:'Posters',b:'& Print',dk:1,work:'img/o-wed1.jpg',layers:[
+ `<rect x="190" y="10" width="420" height="540" rx="6" fill="${K}"/>${[0,1,2,3,4,5].map(i=>`<line x1="210" y1="${60+i*84}" x2="590" y2="${60+i*84}" stroke="#a87a4e" stroke-width="3"/>`).join('')}<path d="M330 120 L400 70 L470 120" fill="none" stroke="#e9dcc5" stroke-width="5"/><circle cx="330" cy="120" r="8" fill="#8a6440"/><circle cx="470" cy="120" r="8" fill="#8a6440"/>`,
+ `<rect x="236" y="58" width="328" height="444" fill="${N}"/><circle cx="430" cy="210" r="92" fill="${A}"/><circle cx="350" cy="290" r="66" fill="${P}" opacity=".92"/><path d="M236 380 Q320 330 400 372 T564 350 V502 H236Z" fill="#2c3a50"/>${star(500,120,22,W)}${star(290,140,12,W)}${star(530,300,9,W)}${bars(266,420,[200,140],W,14,26)}${bars(266,476,[90],P,8)}`,
+ `<path fill-rule="evenodd" d="M210 30 H590 V530 H210Z M250 74 V486 H550 V74Z" fill="${W}"/><path d="M250 74 H550 L540 84 H260 V476 L250 486Z" fill="${G}"/>`,
+ `<rect x="196" y="16" width="408" height="528" rx="4" fill="${W}" opacity=".14" stroke="${W}" stroke-opacity=".5" stroke-width="2"/><path d="M260 16 L196 110 V170 L300 16Z M380 16 L330 16 L196 214 V240Z" fill="${W}" opacity=".35"/>`,
+ `<path fill-rule="evenodd" d="M180 0 H620 V560 H180Z M206 26 V534 H594 V26Z" fill="${GD}"/><path fill-rule="evenodd" d="M192 12 H608 V548 H192Z M206 26 V534 H594 V26Z" fill="#e3c27e"/><path d="M180 0 L206 26 M620 0 L594 26 M180 560 L206 534 M620 560 L594 534" stroke="#a8843e" stroke-width="3"/>`
+]}
+};
+const order=['web','decks','poster'];
+const $=id=>document.getElementById(id);
+const stage=$('stage'),stack=$('stack'),flash=$('flash'),work=$('work'),wimg=$('workImg'),lab=$('lab'),shadow=$('shadow');
+const beats=[...$('beats').children];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let slow=1,run=0,anims=[];
+const TILT='rotateX(56deg) rotateZ(-36deg) scale(.78)';
+const wait=ms=>new Promise(r=>setTimeout(r,ms*slow));
+const an=(el,kf,o)=>{const a=el.animate(kf,{fill:'forwards',easing:'cubic-bezier(.2,.7,.2,1)',...o,duration:o.duration*slow,delay:(o.delay||0)*slow});anims.push(a);return a};
+const beat=i=>beats.forEach((b,j)=>b.classList.toggle('on',j===i));
+async function playOne(k,id){
+ const t=T[k];
+ anims.forEach(a=>a.cancel());anims=[];
+ stage.classList.toggle('dk',!!t.dk);stage.classList.remove('wk');
+ $('la').textContent=t.a;$('lb').textContent=t.b;wimg.src=t.work;
+ const n=t.layers.length,gap=6.5;
+ stack.innerHTML=t.layers.map((s,i)=>`<div class="ly"><div class="plate"></div>${sv(s)}</div>`).join('');
+ const lys=[...stack.children];
+ const zOpen=i=>(i-(n-1)/2)*gap+'cqw';
+ // 1 exploded
+ beat(0);
+ an(stack,[{transform:TILT+' translateZ(-6cqw)'},{transform:TILT}],{duration:500});
+ an(shadow,[{opacity:0,transform:'rotateX(56deg) rotateZ(-36deg) scale(.7) translateZ(-30cqw)'},{opacity:.9,transform:'rotateX(56deg) rotateZ(-36deg) scale(.78) translateZ(-24cqw)'}],{duration:500});
+ lys.forEach((l,i)=>an(l,[{transform:`translateZ(calc(${zOpen(i)} + 14cqw))`,opacity:0},{transform:`translateZ(${zOpen(i)})`,opacity:1}],{duration:520,delay:i*70}));
+ an(lab,[{opacity:0},{opacity:0}],{duration:10});
+ await wait(1150);if(id!==run)return;
+ // 2 snap
+ beat(1);
+ lys.forEach((l,i)=>{
+  an(l,[{transform:`translateZ(${zOpen(i)})`},{transform:`translateZ(${i*0.12}cqw)`,offset:.72},{transform:`translateZ(${i*0.12+0.9}cqw)`,offset:.86},{transform:`translateZ(${i*0.12}cqw)`}],{duration:380,delay:i*110,easing:'cubic-bezier(.6,0,.9,.4)'});
+  an(l.firstChild,[{opacity:1},{opacity:0}],{duration:200,delay:i*110+260});
+ });
+ an(flash,[{opacity:.9,transform:'scale(.35)'},{opacity:0,transform:'scale(1)'}],{duration:500,delay:(n-1)*110+300,easing:'ease-out'});
+ an(stack,[{transform:TILT},{transform:TILT.replace('scale(.78)','scale(.8)'),offset:.5},{transform:TILT}],{duration:180,delay:(n-1)*110+290});
+ await wait((n-1)*110+700);if(id!==run)return;
+ // 3 face on
+ beat(2);
+ an(stack,[{transform:TILT},{transform:'rotateX(0) rotateZ(0) scale(1)'}],{duration:620,easing:'cubic-bezier(.65,0,.25,1)'});
+ an(shadow,[{opacity:.9},{opacity:0}],{duration:400});
+ an(lab,[{opacity:0,transform:'translateX(-6cqw)'},{opacity:1,transform:'none'}],{duration:500,delay:380});
+ await wait(1250);if(id!==run)return;
+ // 4 the work
+ beat(3);
+ an(stack,[{transform:'scale(1)',opacity:1},{transform:'scale(2.6)',opacity:0}],{duration:620,easing:'cubic-bezier(.7,0,.3,1)'});
+ an(work,[{opacity:1,clipPath:'inset(30% 33% round 2cqw)',transform:'scale(1.08)'},{opacity:1,clipPath:'inset(0% 0% round 0cqw)',transform:'scale(1)'}],{duration:700,delay:120,easing:'cubic-bezier(.7,0,.2,1)'});
+ setTimeout(()=>{if(id===run)stage.classList.add('wk')},380*slow);
+ an(work.firstChild,[{transform:'scale(1)'},{transform:'scale(1.06)'}],{duration:2200,delay:200,easing:'linear'});
+ await wait(1900);
+}
+async function go(list){
+ const id=++run;
+ do{for(const k of list){await playOne(k,id);if(id!==run)return}}while(list.length>1&&id===run);
+}
+function staticView(k){const t=T[k];stage.classList.toggle('dk',!!t.dk);$('la').textContent=t.a;$('lb').textContent=t.b;stack.innerHTML=t.layers.map(s=>`<div class="ly">${sv(s)}</div>`).join('');lab.style.opacity=1}
+$('ctrl').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='speed'){slow=slow===1?2.5:1;b.setAttribute('aria-pressed',slow>1);return}
+ if(rm){staticView(b.dataset.k||'web');return}
+ if(b.id==='play')go(order);else go([b.dataset.k]);
+});
+if(rm)staticView('web');else go(order);
+}
+</script>
+</body>
+</html>
