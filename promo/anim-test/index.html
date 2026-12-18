@@ -76,12 +76,12 @@ footer b{color:#fff;letter-spacing:.06em}
 </div>
 <div class="beats" id="beats">
 <div><b>1 · Exploded</b>Layers float apart on a tilted stack, dashed outlines like a technical drawing.</div>
-<div><b>2 · Snap</b>In one move, every layer snaps together as the icon turns to face you, with a little overshoot and a click.</div>
+<div><b>2 · Snap</b>In one move, every layer snaps together as the icon turns to face you, on an Easy Ease, with a click at the end.</div>
 <div><b>3 · Label</b>The label slides in as the icon settles.</div>
 <div><b>4 · The work</b>The icon opens into the real project, which takes over the frame.</div>
 </div>
 </main>
-<footer><div class="w"><b>MATT MABIN</b> · Promo animation test · v2</div></footer>
+<footer><div class="w"><b>MATT MABIN</b> · Promo animation test · v3</div></footer>
 
 <script>
 {
@@ -145,9 +145,9 @@ async function playOne(k,id){
  await wait(1150);if(id!==run)return;
  // 2 one motion: all layers snap together while the stack turns face on
  beat(1);
- const D=760,E='cubic-bezier(.5,0,.15,1.25)';
+ const D=900,E='cubic-bezier(.33,0,.67,1)'; // After Effects Easy Ease (33% influence)
  lys.forEach((l,i)=>{
-  an(l,[{transform:`translateZ(${zOpen(i)})`},{transform:`translateZ(${i*0.12}cqw)`}],{duration:D*.8,easing:'cubic-bezier(.7,0,.25,1)'});
+  an(l,[{transform:`translateZ(${zOpen(i)})`},{transform:`translateZ(${i*0.12}cqw)`}],{duration:D,easing:E});
   an(l.firstChild,[{opacity:1},{opacity:0}],{duration:D*.6});
  });
  an(stack,[{transform:TILT},{transform:'rotateX(0) rotateZ(0) scale(1)'}],{duration:D,easing:E});
