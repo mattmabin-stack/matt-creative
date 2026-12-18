@@ -81,7 +81,7 @@ footer b{color:#fff;letter-spacing:.06em}
 <div><b>4 · The work</b>The icon opens into the real project, which takes over the frame.</div>
 </div>
 </main>
-<footer><div class="w"><b>MATT MABIN</b> · Promo animation test · v5</div></footer>
+<footer><div class="w"><b>MATT MABIN</b> · Promo animation test · v6</div></footer>
 
 <script>
 {
@@ -148,7 +148,7 @@ async function playOne(k,id){
  await wait(560);if(id!==run)return;
  // 2 one motion: all layers snap together while the stack turns face on
  beat(1);
- const D=520,E='cubic-bezier(.7,0,.3,1)'; // After Effects Easy Ease (33% influence)
+ const D=1000,E='cubic-bezier(.33,0,.67,1)'; // After Effects Easy Ease // After Effects Easy Ease (33% influence)
  lys.forEach((l,i)=>{
   an(l,[{transform:`translateZ(${zOpen(i)})`},{transform:`translateZ(${i*0.12}cqw)`}],{duration:D-40,delay:(n-1-i)*0+i*18,easing:E});
   an(l.firstChild,[{opacity:1},{opacity:0}],{duration:D*.6});
