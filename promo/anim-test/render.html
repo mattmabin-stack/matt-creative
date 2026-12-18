@@ -81,7 +81,7 @@ footer b{color:#fff;letter-spacing:.06em}
 <div><b>4 · The work</b>The icon opens into the real project, which takes over the frame.</div>
 </div>
 </main>
-<footer><div class="w"><b>MATT MABIN</b> · Promo animation test · v4</div></footer>
+<footer><div class="w"><b>MATT MABIN</b> · Promo animation test · v5</div></footer>
 
 <script>
 {
@@ -140,32 +140,32 @@ async function playOne(k,id){
  const zOpen=i=>(i-(n-1)/2)*gap+'cqw';
  // 1 already open: comes on as an exploded view, holds with a slow drift
  beat(0);
- an(stack,[{transform:TILT.replace('rotateZ(-36deg)','rotateZ(-40deg)')},{transform:TILT}],{duration:1100,easing:'cubic-bezier(.33,0,.67,1)'});
+ an(stack,[{transform:TILT.replace('rotateZ(-36deg)','rotateZ(-40deg)')},{transform:TILT}],{duration:700,easing:'cubic-bezier(.33,0,.67,1)'});
  an(shadow,[{opacity:.9},{opacity:.9}],{duration:10});
  lys.forEach((l,i)=>l.style.transform=`translateZ(${zOpen(i)})`);
- an(stage,[{opacity:0},{opacity:1}],{duration:220});
+ an(stage,[{opacity:0},{opacity:1}],{duration:140});
  an(lab,[{opacity:0},{opacity:0}],{duration:10});
- await wait(1100);if(id!==run)return;
+ await wait(560);if(id!==run)return;
  // 2 one motion: all layers snap together while the stack turns face on
  beat(1);
- const D=900,E='cubic-bezier(.33,0,.67,1)'; // After Effects Easy Ease (33% influence)
+ const D=520,E='cubic-bezier(.7,0,.3,1)'; // After Effects Easy Ease (33% influence)
  lys.forEach((l,i)=>{
-  an(l,[{transform:`translateZ(${zOpen(i)})`},{transform:`translateZ(${i*0.12}cqw)`}],{duration:D,easing:E});
+  an(l,[{transform:`translateZ(${zOpen(i)})`},{transform:`translateZ(${i*0.12}cqw)`}],{duration:D-40,delay:(n-1-i)*0+i*18,easing:E});
   an(l.firstChild,[{opacity:1},{opacity:0}],{duration:D*.6});
  });
- an(stack,[{transform:TILT},{transform:'rotateX(0) rotateZ(0) scale(1)'}],{duration:D,easing:E});
+ an(stack,[{transform:TILT,easing:E},{transform:'rotateX(0) rotateZ(0) scale(1.035)',offset:.82,easing:'cubic-bezier(.3,0,.4,1)'},{transform:'rotateX(0) rotateZ(0) scale(1)'}],{duration:D+160});
  setTimeout(()=>{if(id===run)beat(2)},D*.6*slow);
  an(shadow,[{opacity:.9},{opacity:0}],{duration:D*.7});
- an(flash,[{opacity:.9,transform:'scale(.35)'},{opacity:0,transform:'scale(1)'}],{duration:520,delay:D*.78,easing:'ease-out'});
- an(lab,[{opacity:0,transform:'translateX(-6cqw)'},{opacity:1,transform:'none'}],{duration:500,delay:D*.6});
- await wait(D+900);if(id!==run)return;
+ an(flash,[{opacity:.9,transform:'scale(.35)'},{opacity:0,transform:'scale(1)'}],{duration:380,delay:D*.8,easing:'ease-out'});
+ an(lab,[{opacity:0,transform:'translateX(-6cqw)'},{opacity:1,transform:'none'}],{duration:340,delay:D*.55});
+ await wait(D+380);if(id!==run)return;
  // 4 the work
  beat(3);
- an(stack,[{transform:'scale(1)',opacity:1},{transform:'scale(2.6)',opacity:0}],{duration:620,easing:'cubic-bezier(.7,0,.3,1)'});
- an(work,[{opacity:1,clipPath:'inset(30% 33% round 2cqw)',transform:'scale(1.08)'},{opacity:1,clipPath:'inset(0% 0% round 0cqw)',transform:'scale(1)'}],{duration:700,delay:120,easing:'cubic-bezier(.7,0,.2,1)'});
- setTimeout(()=>{if(id===run)stage.classList.add('wk')},380*slow);
- an(work.firstChild,[{transform:'scale(1)'},{transform:'scale(1.06)'}],{duration:2200,delay:200,easing:'linear'});
- await wait(1900);
+ an(stack,[{transform:'scale(1)',opacity:1},{transform:'scale(2.6)',opacity:0}],{duration:420,easing:'cubic-bezier(.7,0,.3,1)'});
+ an(work,[{opacity:1,clipPath:'inset(30% 33% round 2cqw)',transform:'scale(1.08)'},{opacity:1,clipPath:'inset(0% 0% round 0cqw)',transform:'scale(1)'}],{duration:480,delay:60,easing:'cubic-bezier(.7,0,.2,1)'});
+ setTimeout(()=>{if(id===run)stage.classList.add('wk')},260*slow);
+ an(work.firstChild,[{transform:'scale(1)'},{transform:'scale(1.06)'}],{duration:1500,delay:100,easing:'linear'});
+ await wait(1250);
 }
 async function go(list){
  const id=++run;
