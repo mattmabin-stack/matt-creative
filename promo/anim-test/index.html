@@ -23,7 +23,7 @@ header i{color:var(--a)}
 .stage.dk .spark{opacity:.5}
 .blob{position:absolute;width:40cqw;height:40cqw;border-radius:50%;right:-10cqw;top:-14cqw;background:var(--p);opacity:.16}
 .stack{position:absolute;left:50%;top:50%;width:46cqw;height:32.2cqw;margin:-14.6cqw 0 0 -23cqw;transform-style:preserve-3d}
-.ly{position:absolute;inset:0;transform-style:flat}
+.ly{position:absolute;inset:0;transform-style:flat;filter:drop-shadow(0 .8cqw 1.2cqw rgba(10,16,26,.22))}
 .ly svg{width:100%;height:100%;display:block;overflow:visible}
 .ly .plate{position:absolute;inset:-1.2cqw;border:.25cqw dashed var(--p);border-radius:1.4cqw;background:rgba(255,122,140,.05)}
 .shadow{position:absolute;left:50%;top:50%;width:46cqw;height:32cqw;margin:-16cqw 0 0 -23cqw;border-radius:2cqw;background:rgba(10,16,26,.28);filter:blur(2.4cqw)}
@@ -55,7 +55,7 @@ footer b{color:#fff;letter-spacing:.06em}
 <body>
 <header><div class="w">
 <h1><span>Exploded</span>icon test</h1>
-<p>A working test of the work-type move for the promo: the icon starts as an exploded view, the layers snap together, it turns to face you, then opens into the work. <i>Three types to start: Web, Pitch decks and Posters.</i></p>
+<p>A working test of the work-type move for the promo: the icon comes on already open as an exploded view, snaps shut in one move, then opens into the work. <i>Three types to start: Web, Pitch decks and Posters.</i></p>
 </div></header>
 <main class="w">
 <div class="stage" id="stage">
@@ -75,13 +75,13 @@ footer b{color:#fff;letter-spacing:.06em}
 <button type="button" class="sp" id="speed" aria-pressed="false">Slow motion</button>
 </div>
 <div class="beats" id="beats">
-<div><b>1 · Exploded</b>Layers float apart on a tilted stack, dashed outlines like a technical drawing.</div>
+<div><b>1 · Open</b>It comes on already open: an exploded view of the layers, drifting slowly.</div>
 <div><b>2 · Snap</b>In one move, every layer snaps together as the icon turns to face you, on an Easy Ease, with a click at the end.</div>
 <div><b>3 · Label</b>The label slides in as the icon settles.</div>
 <div><b>4 · The work</b>The icon opens into the real project, which takes over the frame.</div>
 </div>
 </main>
-<footer><div class="w"><b>MATT MABIN</b> · Promo animation test · v3</div></footer>
+<footer><div class="w"><b>MATT MABIN</b> · Promo animation test · v4</div></footer>
 
 <script>
 {
@@ -89,32 +89,34 @@ const N='#1d2735',A='#f0405a',P='#ff7a8c',W='#ffffff',G='#e6e8ec',L='#f6f5f3',K=
 const bars=(x,y,ws,c,h=14,g=28)=>ws.map((w,i)=>`<rect x="${x}" y="${y+i*g}" width="${w}" height="${h}" rx="${h/2}" fill="${c}"/>`).join('');
 const star=(x,y,s,c)=>`<path d="M${x} ${y-s}Q${x+s*.18} ${y-s*.18} ${x+s} ${y}Q${x+s*.18} ${y+s*.18} ${x} ${y+s}Q${x-s*.18} ${y+s*.18} ${x-s} ${y}Q${x-s*.18} ${y-s*.18} ${x} ${y-s}Z" fill="${c}"/>`;
 const sv=b=>`<svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+const F='font-family="Urbanist,sans-serif"';
+const tx=(x,y,t,sz,c,w=400,ex='')=>`<text x="${x}" y="${y}" ${F} font-size="${sz}" font-weight="${w}" fill="${c}" ${ex}>${t}</text>`;
 const T={
 web:{a:'Web',b:'Design',dk:1,work:'img/c-tmg.jpg',layers:[
- // window
- `<rect x="20" y="10" width="760" height="540" rx="26" fill="${W}"/><rect x="20" y="10" width="760" height="58" rx="26" fill="${G}"/><rect x="20" y="40" width="760" height="28" fill="${G}"/>${[A,P,'#c5cbd4'].map((c,i)=>`<circle cx="${60+i*30}" cy="39" r="9" fill="${c}"/>`).join('')}<rect x="170" y="26" width="420" height="26" rx="13" fill="${W}"/><circle cx="190" cy="39" r="6" fill="${A}"/>${bars(206,33,[200],'#c5cbd4',12)}`,
- // page structure
- `<rect x="50" y="88" width="700" height="50" rx="8" fill="${N}"/><text x="72" y="121" font-family="Urbanist,sans-serif" font-weight="700" font-size="22" fill="${A}" letter-spacing="2">MM</text>${bars(470,107,[60,60,60],'#aeb8c6',12,0).replace(/x="470"/g,'x="470"')}${[0,1,2].map(i=>`<rect x="${470+i*80}" y="107" width="60" height="12" rx="6" fill="#aeb8c6"/>`).join('')}<rect x="700" y="100" width="36" height="26" rx="13" fill="${A}"/>${[0,1,2].map(i=>`<rect x="${50+i*238}" y="392" width="224" height="138" rx="12" fill="${L}" stroke="${G}" stroke-width="3"/><rect x="${66+i*238}" y="408" width="192" height="64" rx="8" fill="${G}"/>`).join('')}`,
- // hero image
- `<rect x="50" y="156" width="700" height="216" rx="14" fill="${P}"/><circle cx="620" cy="222" r="38" fill="${W}" opacity=".9"/><path d="M50 372 L250 236 L360 312 L470 230 L750 372Z" fill="${A}"/><path d="M50 372 L180 300 L300 372Z" fill="${N}" opacity=".85"/><path d="M380 372 L560 268 L750 372Z" fill="${N}"/>`,
- // text + buttons
- `${bars(84,190,[300,220],N,24,40)}${bars(84,276,[240,180],W,10,20)}<rect x="84" y="320" width="130" height="34" rx="17" fill="${N}"/><rect x="226" y="320" width="110" height="34" rx="17" fill="none" stroke="${N}" stroke-width="3"/>${[0,1,2].map(i=>bars(66+i*238,484,[150,110],N,10,18)).join('')}`,
- // cursor + chips
- `<g transform="translate(260 320)"><path d="M0 0 L0 64 L16 48 L28 76 L40 70 L28 44 L50 42Z" fill="${W}" stroke="${N}" stroke-width="5" stroke-linejoin="round"/></g><g transform="translate(560 410)"><rect width="190" height="64" rx="32" fill="${N}"/><circle cx="32" cy="32" r="18" fill="${A}"/><path d="M24 32 l6 6 l12 -13" stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round"/>${bars(62,24,[96,70],W,8,16)}</g><g transform="translate(640 160)"><rect width="110" height="56" rx="14" fill="${A}"/><text x="55" y="38" text-anchor="middle" font-family="monospace" font-weight="700" font-size="26" fill="${W}">&lt;/&gt;</text></g>`
+ // 1 browser chrome
+ `<defs><linearGradient id="wg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0f3"/></linearGradient></defs><rect x="20" y="10" width="760" height="540" rx="18" fill="url(#wg0)"/><path d="M20 28a18 18 0 0 1 18-18h724a18 18 0 0 1 18 18v32H20z" fill="#dfe3e8"/>${['#ff5f57','#febc2e','#28c840'].map((c,i)=>`<circle cx="${46+i*22}" cy="35" r="7" fill="${c}"/>`).join('')}<rect x="200" y="22" width="400" height="26" rx="8" fill="#fff"/><path d="M214 30v10h8v-10zM216 30v-3a2 2 0 0 1 4 0v3" fill="none" stroke="#7a8595" stroke-width="1.6"/>${tx(232,40,'tmg-electrical.co.uk',13,'#3a4556')}<rect x="20" y="60" width="760" height="1" fill="#cfd4db"/>`,
+ // 2 page structure
+ `<rect x="40" y="76" width="720" height="44" fill="${N}"/>${tx(58,105,'TMG',20,W,700,'letter-spacing="3"')}${tx(108,105,'ELECTRICAL',11,'#aeb8c6',500,'letter-spacing="2"')}${['Services','Projects','About','Contact'].map((t,i)=>tx(420+i*72,103,t,12,'#d5dbe4',500)).join('')}<rect x="40" y="356" width="720" height="182" fill="#f6f5f3"/>${tx(60,384,'WHAT WE DO',11,'#d42a47',700,'letter-spacing="2"')}${tx(60,408,'Lighting, smart homes and full rewires',18,N,700)}${[0,1,2].map(i=>`<rect x="${60+i*234}" y="422" width="214" height="104" rx="6" fill="#fff" stroke="#e6e8ec"/>`).join('')}`,
+ // 3 hero photo
+ `<defs><clipPath id="wc3"><rect x="40" y="120" width="720" height="236"/></clipPath><linearGradient id="wg3" x1="0" x2="1"><stop offset="0" stop-color="#0d141f" stop-opacity=".85"/><stop offset=".6" stop-color="#0d141f" stop-opacity="0"/></linearGradient></defs><image href="img/tmg-photo.jpg" x="40" y="120" width="720" height="236" preserveAspectRatio="xMidYMid slice" clip-path="url(#wc3)"/><rect x="40" y="120" width="720" height="236" fill="url(#wg3)"/>`,
+ // 4 type + UI
+ `${tx(60,170,'NICEIC QUALIFIED · WHICH? TRUSTED TRADER',10,'#8fd6b0',600,'letter-spacing="1.5"')}${tx(60,212,'High end electrical',34,W,700)}${tx(60,250,'installations and',34,W,700)}${tx(326,250,'LED',34,'#f28c6b',700)}${tx(60,282,'Smart homes, bespoke lighting and rewires.',13,'#d5dbe4',400)}<rect x="60" y="300" width="150" height="34" rx="17" fill="#e2725b"/>${tx(80,322,'Get a quote',13,W,600)}<rect x="222" y="300" width="150" height="34" rx="17" fill="#2fbf8f"/>${tx(240,322,'Call 07742 694036',12,W,600)}${[['Lighting design','Scenes, dimming, LED'],['Smart home','Lutron, KNX, Control4'],['Rewires','Full and partial']].map(([h,d],i)=>`<rect x="${72+i*234}" y="434" width="44" height="44" rx="10" fill="${i==1?A:P}" opacity="${i==1?1:.85}"/>${tx(128+i*234,452,h,14,N,700)}${tx(128+i*234,472,d,11,'#5b6778')}${bars(72+i*234,494,[170,120],'#e6e8ec',7,14)}`).join('')}`,
+ // 5 interaction
+ `<g transform="translate(300 316)"><circle r="22" fill="${W}" opacity=".25"/><path d="M0 0 L0 46 L12 35 L21 55 L29 51 L20 32 L36 31Z" fill="${W}" stroke="${N}" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(560 380)"><rect width="196" height="58" rx="12" fill="${W}" stroke="#e6e8ec"/><circle cx="30" cy="29" r="16" fill="#2fbf8f"/><path d="M23 29 l5 5 l10 -11" stroke="${W}" stroke-width="3.5" fill="none" stroke-linecap="round"/>${tx(56,26,'Quote request sent',13,N,700)}${tx(56,44,'We’ll call you back today',11,'#5b6778')}</g><g transform="translate(628 138)"><rect width="116" height="40" rx="10" fill="${A}"/>${tx(16,26,'98 PageSpeed',13,W,700)}</g>`
 ]},
 decks:{a:'Pitch',b:'Decks',dk:0,work:'img/c-olympic.jpg',layers:[
- `<rect x="70" y="40" width="660" height="440" rx="16" fill="${N}" transform="rotate(-6 400 260)"/><rect x="70" y="40" width="660" height="440" rx="16" fill="${P}" transform="rotate(4 400 260)"/>`,
- `<rect x="50" y="50" width="700" height="460" rx="16" fill="${W}" stroke="${G}" stroke-width="3"/><rect x="50" y="50" width="700" height="96" rx="16" fill="${N}"/><rect x="50" y="120" width="700" height="26" fill="${N}"/><line x1="380" y1="186" x2="380" y2="470" stroke="${G}" stroke-width="3"/><text x="716" y="494" text-anchor="end" font-family="Urbanist,sans-serif" font-size="16" fill="#aeb8c6">07</text>${star(706,98,16,A)}`,
- `<line x1="420" y1="450" x2="712" y2="450" stroke="${G}" stroke-width="4"/>${[[110,P],[170,P],[230,A],[300,A]].map(([h,c],i)=>`<rect x="${440+i*66}" y="${450-h}" width="44" height="${h}" rx="6" fill="${c}"/>`).join('')}<path d="M440 380 L506 340 L572 300 L638 236 L704 170" fill="none" stroke="${N}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 0"/>${[[440,380],[506,340],[572,300],[638,236],[704,170]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${W}" stroke="${N}" stroke-width="5"/>`).join('')}`,
- `${bars(84,82,[320,200],W,22,34)}<text x="84" y="262" font-family="Urbanist,sans-serif" font-weight="700" font-size="92" fill="${A}">64%</text>${bars(84,282,[180],N,12)}${[0,1,2].map(i=>`<circle cx="92" cy="${352+i*40}" r="8" fill="${A}"/>`).join('')}${bars(112,346,[220,190,240],N,12,40)}`,
- `<g transform="translate(610 70) rotate(8)"><path d="M0 20 a20 20 0 0 1 20 -20 h120 a20 20 0 0 1 20 20 v70 a20 20 0 0 1 -20 20 h-70 l-34 30 v-30 h-16 a20 20 0 0 1 -20 -20z" fill="${A}"/>${star(80,55,26,W)}</g><g transform="translate(330 400)"><circle r="44" fill="${P}" stroke="${W}" stroke-width="6"/><path d="M-16 0 l10 12 l22 -26" stroke="${W}" stroke-width="7" fill="none" stroke-linecap="round"/></g>`
+ `<g transform="rotate(-5 400 280)"><rect x="70" y="50" width="660" height="440" rx="10" fill="#2a3647"/></g><g transform="rotate(3 400 280)"><rect x="70" y="50" width="660" height="440" rx="10" fill="#e9eaee"/></g>`,
+ `<defs><linearGradient id="dg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f3f4f6"/></linearGradient></defs><rect x="50" y="60" width="700" height="440" rx="10" fill="url(#dg1)" stroke="#dfe2e7"/><rect x="50" y="60" width="700" height="8" rx="4" fill="${A}"/>${tx(76,478,'Noah Media Group · Confidential',10,'#9aa4b2',500)}${tx(718,478,'07',11,'#9aa4b2',700,'text-anchor="end"')}<line x1="76" y1="460" x2="724" y2="460" stroke="#e6e8ec"/>`,
+ `<defs><clipPath id="dc2"><rect x="76" y="140" width="300" height="300" rx="6"/></clipPath><linearGradient id="dg2" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient></defs><image href="img/c-olympic.jpg" x="20" y="140" width="420" height="300" preserveAspectRatio="xMidYMid slice" clip-path="url(#dc2)"/><rect x="76" y="140" width="300" height="300" rx="6" fill="url(#dg2)"/>${tx(92,420,'Road to Paris 2024',13,W,600)}`,
+ `${tx(76,104,'CHASE THE FLAME',26,N,700,'letter-spacing="1"')}${tx(76,126,'Audience growth across the qualifying season',13,'#5b6778')}${[0,1,2,3].map(i=>`<line x1="410" y1="${190+i*56}" x2="724" y2="${190+i*56}" stroke="#e6e8ec"/>${tx(404,194+i*56,['3M','2M','1M','0'][i],10,'#9aa4b2',500,'text-anchor="end"')}`).join('')}${[[60,'#ffc2cb'],[92,P],[128,'#f7647b'],[170,A]].map(([h,c],i)=>`<rect x="${428+i*74}" y="${358-h}" width="46" height="${h}" rx="4" fill="${c}"/>${tx(451+i*74,378,['Q1','Q2','Q3','Q4'][i],11,'#5b6778',600,'text-anchor="middle"')}`).join('')}<path d="M451 300 C480 290 510 272 525 262 S580 228 599 216 S650 190 673 170" fill="none" stroke="${N}" stroke-width="3"/>${[[451,300],[525,262],[599,216],[673,170]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${W}" stroke="${N}" stroke-width="3"/>`).join('')}`,
+ `<g transform="translate(590 86)"><rect width="134" height="66" rx="10" fill="${N}"/>${tx(16,42,'+64%',28,A,700)}${tx(86,30,'views',10,'#aeb8c6',500)}${tx(86,46,'YoY',10,'#aeb8c6',500)}</g><g transform="translate(300 386)"><rect width="150" height="40" rx="20" fill="${A}"/>${tx(75,25,'Watch the reel ▶',12,W,700,'text-anchor="middle"')}</g>`
 ]},
 poster:{a:'Posters',b:'& Print',dk:1,work:'img/o-wed1.jpg',layers:[
- `<rect x="190" y="10" width="420" height="540" rx="6" fill="${K}"/>${[0,1,2,3,4,5].map(i=>`<line x1="210" y1="${60+i*84}" x2="590" y2="${60+i*84}" stroke="#a87a4e" stroke-width="3"/>`).join('')}<path d="M330 120 L400 70 L470 120" fill="none" stroke="#e9dcc5" stroke-width="5"/><circle cx="330" cy="120" r="8" fill="#8a6440"/><circle cx="470" cy="120" r="8" fill="#8a6440"/>`,
- `<rect x="236" y="58" width="328" height="444" fill="${N}"/><circle cx="430" cy="210" r="92" fill="${A}"/><circle cx="350" cy="290" r="66" fill="${P}" opacity=".92"/><path d="M236 380 Q320 330 400 372 T564 350 V502 H236Z" fill="#2c3a50"/>${star(500,120,22,W)}${star(290,140,12,W)}${star(530,300,9,W)}${bars(266,420,[200,140],W,14,26)}${bars(266,476,[90],P,8)}`,
- `<path fill-rule="evenodd" d="M210 30 H590 V530 H210Z M250 74 V486 H550 V74Z" fill="${W}"/><path d="M250 74 H550 L540 84 H260 V476 L250 486Z" fill="${G}"/>`,
- `<rect x="196" y="16" width="408" height="528" rx="4" fill="${W}" opacity=".14" stroke="${W}" stroke-opacity=".5" stroke-width="2"/><path d="M260 16 L196 110 V170 L300 16Z M380 16 L330 16 L196 214 V240Z" fill="${W}" opacity=".35"/>`,
- `<path fill-rule="evenodd" d="M180 0 H620 V560 H180Z M206 26 V534 H594 V26Z" fill="${GD}"/><path fill-rule="evenodd" d="M192 12 H608 V548 H192Z M206 26 V534 H594 V26Z" fill="#e3c27e"/><path d="M180 0 L206 26 M620 0 L594 26 M180 560 L206 534 M620 560 L594 534" stroke="#a8843e" stroke-width="3"/>`
+ `<defs><linearGradient id="pg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c79a6b"/><stop offset="1" stop-color="#a87a4e"/></linearGradient><pattern id="pp0" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="none"/><path d="M0 6L6 0" stroke="#8f6743" stroke-opacity=".18"/></pattern></defs><rect x="196" y="16" width="408" height="528" rx="3" fill="url(#pg0)"/><rect x="196" y="16" width="408" height="528" fill="url(#pp0)"/><rect x="250" y="70" width="300" height="70" fill="#f3ede2" opacity=".85"/>${tx(400,98,'MATT MABIN · PRINT',11,'#6b4e33',700,'text-anchor="middle" letter-spacing="2"')}${tx(400,120,'Giclée on 310gsm matte · A2',10,'#6b4e33',500,'text-anchor="middle"')}<path d="M320 190 L400 160 L480 190" fill="none" stroke="#e9dcc5" stroke-width="3"/>${[320,480].map(x=>`<rect x="${x-10}" y="182" width="20" height="14" rx="3" fill="#7d7d84"/>`).join('')}${[[214,34],[586,34],[214,526],[586,526]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#6f6f76"/>`).join('')}`,
+ `<image href="img/print.jpg" x="236" y="58" width="328" height="444" preserveAspectRatio="xMidYMid slice"/>`,
+ `<defs><linearGradient id="pm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eceae6"/></linearGradient></defs><path fill-rule="evenodd" d="M206 26 H594 V534 H206Z M250 72 V488 H550 V72Z" fill="url(#pm2)"/><path d="M250 72 H550 L544 78 H256 V482 L250 488Z" fill="#d9d6d0"/><path d="M550 72 V488 H250 L256 482 H544 V78Z" fill="#fbfaf8"/>`,
+ `<defs><linearGradient id="pgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".06"/><stop offset=".6" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient></defs><rect x="200" y="20" width="400" height="520" fill="url(#pgl)" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><path d="M200 120 L300 20 H340 L200 160Z M200 210 L390 20 H404 L200 224Z" fill="#fff" opacity=".22"/>`,
+ `<defs><linearGradient id="pf4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f2f0"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#d8d8d4"/></linearGradient></defs><path fill-rule="evenodd" d="M180 0 H620 V560 H180Z M206 26 V534 H594 V26Z" fill="url(#pf4)"/><path fill-rule="evenodd" d="M188 8 H612 V552 H188Z M206 26 V534 H594 V26Z" fill="none" stroke="#c9c9c4" stroke-width="1.5"/><path d="M180 0 L206 26 M620 0 L594 26 M180 560 L206 534 M620 560 L594 534" stroke="#bdbdb8" stroke-width="2"/><path d="M206 26 H594 V534 H206Z" fill="none" stroke="#a9a9a4" stroke-width="2"/>`
 ]}
 };
 const order=['web','decks','poster'];
@@ -136,13 +138,14 @@ async function playOne(k,id){
  stack.innerHTML=t.layers.map((s,i)=>`<div class="ly"><div class="plate"></div>${sv(s)}</div>`).join('');
  const lys=[...stack.children];
  const zOpen=i=>(i-(n-1)/2)*gap+'cqw';
- // 1 exploded
+ // 1 already open: comes on as an exploded view, holds with a slow drift
  beat(0);
- an(stack,[{transform:TILT+' translateZ(-6cqw)'},{transform:TILT}],{duration:500});
- an(shadow,[{opacity:0,transform:'rotateX(56deg) rotateZ(-36deg) scale(.7) translateZ(-30cqw)'},{opacity:.9,transform:'rotateX(56deg) rotateZ(-36deg) scale(.78) translateZ(-24cqw)'}],{duration:500});
- lys.forEach((l,i)=>an(l,[{transform:`translateZ(calc(${zOpen(i)} + 14cqw))`,opacity:0},{transform:`translateZ(${zOpen(i)})`,opacity:1}],{duration:520,delay:i*70}));
+ an(stack,[{transform:TILT.replace('rotateZ(-36deg)','rotateZ(-40deg)')},{transform:TILT}],{duration:1100,easing:'cubic-bezier(.33,0,.67,1)'});
+ an(shadow,[{opacity:.9},{opacity:.9}],{duration:10});
+ lys.forEach((l,i)=>l.style.transform=`translateZ(${zOpen(i)})`);
+ an(stage,[{opacity:0},{opacity:1}],{duration:220});
  an(lab,[{opacity:0},{opacity:0}],{duration:10});
- await wait(1150);if(id!==run)return;
+ await wait(1100);if(id!==run)return;
  // 2 one motion: all layers snap together while the stack turns face on
  beat(1);
  const D=900,E='cubic-bezier(.33,0,.67,1)'; // After Effects Easy Ease (33% influence)
