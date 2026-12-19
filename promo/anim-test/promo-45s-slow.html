@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio promo 45s</title>
+<meta name="claude:search" content="A playable animation test for a portfolio promo video. Each detailed icon starts as an exploded 3D stack of layers, the layers snap together into the finished icon, the icon turns face-on and then opens into a piece of real design work. Navy, coral red and pink brand styling, like a motion-design pre-visualisation or animatic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--n:#1d2735;--a:#f0405a;--r:#d42a47;--p:#ff7a8c;--l:#f6f5f3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--n);color:#fff;font:17px/1.55 Urbanist,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 20px}
+h1{margin:0;text-transform:uppercase;font-size:clamp(36px,5vw,64px);line-height:.95}
+h1 span{display:block;font-weight:300;color:var(--p)}
+header p{margin:14px 0 0;max-width:640px;font-weight:300;color:#d5dbe4}
+header i{color:var(--a)}
+.stage{border-radius:0!important;container-type:inline-size;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:var(--l);transition:background .35s;perspective:2400px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.stage.dk{background:var(--n)}
+.spark{position:absolute;inset:0;background:url(img/sparkle.jpg) center/cover;opacity:0;transition:opacity .35s;pointer-events:none}
+.stage.dk .spark{opacity:.5}
+.blob{position:absolute;width:40cqw;height:40cqw;border-radius:50%;right:-10cqw;top:-14cqw;background:var(--p);opacity:.16}
+.stack{position:absolute;left:50%;top:50%;width:46cqw;height:32.2cqw;margin:-14.6cqw 0 0 -23cqw;transform-style:preserve-3d}
+.ly{position:absolute;inset:0;transform-style:flat;filter:drop-shadow(0 .8cqw 1.2cqw rgba(10,16,26,.22))}
+.ly svg{width:100%;height:100%;display:block;overflow:visible}
+.ly .plate{position:absolute;inset:-1.2cqw;border:.25cqw dashed var(--p);border-radius:1.4cqw;background:rgba(255,122,140,.05)}
+.shadow{position:absolute;left:50%;top:50%;width:46cqw;height:32cqw;margin:-16cqw 0 0 -23cqw;border-radius:2cqw;background:rgba(10,16,26,.28);filter:blur(2.4cqw)}
+.flash{position:absolute;left:50%;top:50%;width:60cqw;height:60cqw;margin:-30cqw;border-radius:50%;border:.6cqw solid var(--a);opacity:0;pointer-events:none}
+.lab{position:absolute;left:4.5cqw;bottom:4cqw;margin:0;text-transform:uppercase;font-size:5.2cqw;line-height:.95;color:var(--n);z-index:5}
+.lab span{display:block;font-weight:300;color:var(--r)}
+.stage.dk .lab{color:#fff}.stage.dk .lab span{color:var(--p)}
+.lab b{display:block;font-weight:700}
+.work{position:absolute;inset:0;opacity:0;z-index:3}
+.work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(29,39,53,.9),rgba(29,39,53,.45) 32%,transparent 58%)}
+.stage.wk .lab{color:#fff}.stage.wk .lab span{color:var(--p)}
+.mark{position:absolute;right:4.5cqw;bottom:4cqw;color:var(--a);font-weight:700;font-size:1.6cqw;letter-spacing:.12em;z-index:5}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 10px;align-items:center}
+button{font:500 15px Urbanist,system-ui,sans-serif;min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid #5b6778;background:transparent;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#fff;color:var(--n);border-color:#fff}
+button.go{background:var(--a);border-color:var(--a)}
+button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.sp{margin-left:auto}
+.beats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 48px}
+.beats div{border-top:2px solid #364254;padding-top:10px;font-size:15px;color:#aeb8c6;font-weight:300;transition:border-color .2s,color .2s}
+.beats div.on{border-color:var(--a);color:#fff}
+.beats b{display:block;color:#fff;text-transform:uppercase;font-size:13px;letter-spacing:.04em}
+footer{color:#aeb8c6;font-size:14px;padding:0 0 36px}
+footer b{color:#fff;letter-spacing:.06em}
+@media(max-width:640px){.beats{grid-template-columns:repeat(2,minmax(0,1fr))}.sp{margin-left:0}}
+
+.sc{position:absolute;inset:0;z-index:10;opacity:0;overflow:hidden;pointer-events:none}
+.sc.dk{background:var(--n);color:#fff}.sc.lt{background:#fff;color:var(--n)}.sc.bg{background:var(--l);color:var(--n)}
+.sc .spark{opacity:.5}
+.hello{position:absolute;left:6cqw;top:7cqw;margin:0;font-weight:700;font-size:13.5cqw;line-height:.9;letter-spacing:-.035em;color:var(--a)}
+.hello span{display:block}
+.hello em{display:block;font-size:1.7cqw;font-weight:400;letter-spacing:0;color:var(--n);margin-top:2cqw}
+.mattc{position:absolute;right:9cqw;bottom:0;height:94%}
+.dive{position:absolute;left:6cqw;top:12cqw;font-size:7.6cqw;line-height:1;font-weight:300}
+.dive>span{display:block}.dive .b{font-weight:700}.dive .i{font-style:italic;color:var(--a);font-weight:400}
+.kick{font-size:1.6cqw;letter-spacing:.32em;text-transform:uppercase;font-weight:300;margin-bottom:2cqw}
+.kick b{color:var(--p);letter-spacing:.08em}
+.leap{position:absolute;right:5cqw;top:6cqw;bottom:6cqw;width:38cqw;overflow:hidden;border-radius:.4cqw}
+.leap img{width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+.cap{position:absolute;left:0;right:0;top:9cqw;text-align:center;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:2.1cqw;margin:0}
+.cap i{font-weight:400;text-transform:none;letter-spacing:0;color:var(--r)}
+.logos{position:absolute;inset:19cqw 7cqw 8cqw;display:grid;grid-template-columns:repeat(6,1fr);gap:4cqw 4cqw;align-items:center;justify-items:center}
+.logos img{max-height:6.4cqw;max-width:11cqw;object-fit:contain}
+.head{position:absolute;left:6cqw;top:50%;transform:translateY(-50%);margin:0;text-transform:uppercase;font-size:12cqw;line-height:.92}
+.head span{display:block}.head .l{font-weight:300;color:var(--r)}.head .bb{font-weight:700}
+.end{position:absolute;left:6cqw;top:12cqw;margin:0;font-size:6.6cqw;line-height:1.02;font-weight:700;letter-spacing:-.025em}
+.end span{display:block}.end i{font-weight:400;color:var(--a)}
+.pill{position:absolute;left:6cqw;top:34cqw;background:var(--a);color:#fff;font-size:2.4cqw;font-weight:500;padding:1.5cqw 3cqw;border-radius:999px}
+.url{position:absolute;left:6cqw;top:44cqw;font-size:1.8cqw;color:#aeb8c6;font-weight:500}
+.sign{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--a);font-weight:700;font-size:10cqw;letter-spacing:.06em;line-height:.95;margin:0}
+.sign small{display:block;font-size:1.6cqw;letter-spacing:.3em;color:#fff;font-weight:300;margin-top:2cqw}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1><span>Exploded</span>icon test</h1>
+<p>A working test of the work-type move for the promo: the icon comes on already open as an exploded view, snaps shut in one move, then opens into the work. <i>Three types to start: Web, Pitch decks and Posters.</i></p>
+</div></header>
+<main class="w">
+<div class="stage" id="stage">
+<div class="spark"></div><div class="blob"></div>
+<div class="shadow" id="shadow"></div>
+<div class="stack" id="stack"></div>
+<div class="flash" id="flash"></div>
+<div class="work" id="work"><img id="workImg" alt=""></div>
+<p class="lab" id="lab"><span id="la"></span><b id="lb"></b></p>
+<div class="mark">MATT MABIN</div>
+<div class="sc lt" id="s1"><p class="hello"><span>Hello</span><span>there!</span><em>(in my best Obi-Wan Kenobi voice)</em></p><img class="mattc" src="img/matt.png" alt=""></div>
+<div class="sc dk" id="s2"><div class="spark"></div><div class="dive"><div class="kick">Portfolio <b>2026</b></div><span class="b">Dive into</span><span class="i">my world</span><span>of design</span></div><div class="leap"><img src="img/leap.jpg" alt=""></div></div>
+<div class="sc lt" id="s3"><p class="cap">Companies / agencies <i>I’ve had the pleasure of working with</i></p><div class="logos"><img src="img/logo00.png" alt=""><img src="img/logo01.png" alt=""><img src="img/logo02.png" alt=""><img src="img/logo03.png" alt=""><img src="img/logo04.png" alt=""><img src="img/logo05.png" alt=""><img src="img/logo06.png" alt=""><img src="img/logo07.png" alt=""><img src="img/logo08.png" alt=""><img src="img/logo09.png" alt=""><img src="img/logo10.png" alt=""><img src="img/logo11.png" alt=""></div></div>
+<div class="sc bg" id="s4"><h2 class="head"><span class="l">What</span><span class="bb">I do</span></h2></div>
+<div class="sc dk" id="s5"><div class="spark"></div><p class="end"><span>Got a deck, a video</span><span>or a brand <i>to bring to life?</i></span></p><span class="pill">matt.mabin@gmail.com</span><span class="url">vimeo.com/user130620584</span></div>
+<div class="sc dk" id="s6"><div class="spark"></div><p class="sign">MATT<br>MABIN<small>PORTFOLIO 2026</small></p></div>
+
+</div>
+<div class="ctrl" id="ctrl">
+<button class="go" id="play" type="button">Play all</button>
+<button type="button" data-k="web">Web</button>
+<button type="button" data-k="decks">Pitch decks</button>
+<button type="button" data-k="poster">Posters</button>
+<button type="button" class="sp" id="speed" aria-pressed="false">Slow motion</button>
+</div>
+<div class="beats" id="beats">
+<div><b>1 · Open</b>It comes on already open: an exploded view of the layers, drifting slowly.</div>
+<div><b>2 · Snap</b>In one move, every layer snaps together as the icon turns to face you, on an Easy Ease, with a click at the end.</div>
+<div><b>3 · Label</b>The label slides in as the icon settles.</div>
+<div><b>4 · The work</b>The icon opens into the real project, which takes over the frame.</div>
+</div>
+</main>
+<footer><div class="w"><b>MATT MABIN</b> · Promo animation test · v7</div></footer>
+
+<script>
+{
+const N='#1d2735',A='#f0405a',P='#ff7a8c',W='#ffffff',G='#e6e8ec',L='#f6f5f3',K='#b98b5e',GD='#c9a45c';
+const bars=(x,y,ws,c,h=14,g=28)=>ws.map((w,i)=>`<rect x="${x}" y="${y+i*g}" width="${w}" height="${h}" rx="${h/2}" fill="${c}"/>`).join('');
+const star=(x,y,s,c)=>`<path d="M${x} ${y-s}Q${x+s*.18} ${y-s*.18} ${x+s} ${y}Q${x+s*.18} ${y+s*.18} ${x} ${y+s}Q${x-s*.18} ${y+s*.18} ${x-s} ${y}Q${x-s*.18} ${y-s*.18} ${x} ${y-s}Z" fill="${c}"/>`;
+const sv=b=>`<svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+const F='font-family="Urbanist,sans-serif"';
+const tx=(x,y,t,sz,c,w=400,ex='')=>`<text x="${x}" y="${y}" ${F} font-size="${sz}" font-weight="${w}" fill="${c}" ${ex}>${t}</text>`;
+const T={
+web:{a:'Web',b:'Design',dk:1,work:'img/c-tmg.jpg',layers:[
+ // 1 browser chrome
+ `<defs><linearGradient id="wg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0f3"/></linearGradient></defs><rect x="20" y="10" width="760" height="540" rx="18" fill="url(#wg0)"/><path d="M20 28a18 18 0 0 1 18-18h724a18 18 0 0 1 18 18v32H20z" fill="#dfe3e8"/>${['#ff5f57','#febc2e','#28c840'].map((c,i)=>`<circle cx="${46+i*22}" cy="35" r="7" fill="${c}"/>`).join('')}<rect x="200" y="22" width="400" height="26" rx="8" fill="#fff"/><path d="M214 30v10h8v-10zM216 30v-3a2 2 0 0 1 4 0v3" fill="none" stroke="#7a8595" stroke-width="1.6"/>${tx(232,40,'tmg-electrical.co.uk',13,'#3a4556')}<rect x="20" y="60" width="760" height="1" fill="#cfd4db"/>`,
+ // 2 page structure
+ `<rect x="40" y="76" width="720" height="44" fill="${N}"/>${tx(58,105,'TMG',20,W,700,'letter-spacing="3"')}${tx(108,105,'ELECTRICAL',11,'#aeb8c6',500,'letter-spacing="2"')}${['Services','Projects','About','Contact'].map((t,i)=>tx(420+i*72,103,t,12,'#d5dbe4',500)).join('')}<rect x="40" y="356" width="720" height="182" fill="#f6f5f3"/>${tx(60,384,'WHAT WE DO',11,'#d42a47',700,'letter-spacing="2"')}${tx(60,408,'Lighting, smart homes and full rewires',18,N,700)}${[0,1,2].map(i=>`<rect x="${60+i*234}" y="422" width="214" height="104" rx="6" fill="#fff" stroke="#e6e8ec"/>`).join('')}`,
+ // 3 hero photo
+ `<defs><clipPath id="wc3"><rect x="40" y="120" width="720" height="236"/></clipPath><linearGradient id="wg3" x1="0" x2="1"><stop offset="0" stop-color="#0d141f" stop-opacity=".85"/><stop offset=".6" stop-color="#0d141f" stop-opacity="0"/></linearGradient></defs><image href="img/tmg-photo.jpg" x="40" y="120" width="720" height="236" preserveAspectRatio="xMidYMid slice" clip-path="url(#wc3)"/><rect x="40" y="120" width="720" height="236" fill="url(#wg3)"/>`,
+ // 4 type + UI
+ `${tx(60,170,'NICEIC QUALIFIED · WHICH? TRUSTED TRADER',10,'#8fd6b0',600,'letter-spacing="1.5"')}${tx(60,212,'High end electrical',34,W,700)}${tx(60,250,'installations and',34,W,700)}${tx(326,250,'LED',34,'#f28c6b',700)}${tx(60,282,'Smart homes, bespoke lighting and rewires.',13,'#d5dbe4',400)}<rect x="60" y="300" width="150" height="34" rx="17" fill="#e2725b"/>${tx(80,322,'Get a quote',13,W,600)}<rect x="222" y="300" width="150" height="34" rx="17" fill="#2fbf8f"/>${tx(240,322,'Call 07742 694036',12,W,600)}${[['Lighting design','Scenes, dimming, LED'],['Smart home','Lutron, KNX, Control4'],['Rewires','Full and partial']].map(([h,d],i)=>`<rect x="${72+i*234}" y="434" width="44" height="44" rx="10" fill="${i==1?A:P}" opacity="${i==1?1:.85}"/>${tx(128+i*234,452,h,14,N,700)}${tx(128+i*234,472,d,11,'#5b6778')}${bars(72+i*234,494,[170,120],'#e6e8ec',7,14)}`).join('')}`,
+ // 5 interaction
+ `<g transform="translate(300 316)"><circle r="22" fill="${W}" opacity=".25"/><path d="M0 0 L0 46 L12 35 L21 55 L29 51 L20 32 L36 31Z" fill="${W}" stroke="${N}" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(560 380)"><rect width="196" height="58" rx="12" fill="${W}" stroke="#e6e8ec"/><circle cx="30" cy="29" r="16" fill="#2fbf8f"/><path d="M23 29 l5 5 l10 -11" stroke="${W}" stroke-width="3.5" fill="none" stroke-linecap="round"/>${tx(56,26,'Quote request sent',13,N,700)}${tx(56,44,'We’ll call you back today',11,'#5b6778')}</g><g transform="translate(628 138)"><rect width="116" height="40" rx="10" fill="${A}"/>${tx(16,26,'98 PageSpeed',13,W,700)}</g>`
+]},
+decks:{a:'Pitch',b:'Decks',dk:0,work:'img/c-olympic.jpg',layers:[
+ `<g transform="rotate(-5 400 280)"><rect x="70" y="50" width="660" height="440" rx="10" fill="#2a3647"/></g><g transform="rotate(3 400 280)"><rect x="70" y="50" width="660" height="440" rx="10" fill="#e9eaee"/></g>`,
+ `<defs><linearGradient id="dg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f3f4f6"/></linearGradient></defs><rect x="50" y="60" width="700" height="440" rx="10" fill="url(#dg1)" stroke="#dfe2e7"/><rect x="50" y="60" width="700" height="8" rx="4" fill="${A}"/>${tx(76,478,'Noah Media Group · Confidential',10,'#9aa4b2',500)}${tx(718,478,'07',11,'#9aa4b2',700,'text-anchor="end"')}<line x1="76" y1="460" x2="724" y2="460" stroke="#e6e8ec"/>`,
+ `<defs><clipPath id="dc2"><rect x="76" y="140" width="300" height="300" rx="6"/></clipPath><linearGradient id="dg2" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient></defs><image href="img/c-olympic.jpg" x="20" y="140" width="420" height="300" preserveAspectRatio="xMidYMid slice" clip-path="url(#dc2)"/><rect x="76" y="140" width="300" height="300" rx="6" fill="url(#dg2)"/>${tx(92,420,'Road to Paris 2024',13,W,600)}`,
+ `${tx(76,104,'CHASE THE FLAME',26,N,700,'letter-spacing="1"')}${tx(76,126,'Audience growth across the qualifying season',13,'#5b6778')}${[0,1,2,3].map(i=>`<line x1="410" y1="${190+i*56}" x2="724" y2="${190+i*56}" stroke="#e6e8ec"/>${tx(404,194+i*56,['3M','2M','1M','0'][i],10,'#9aa4b2',500,'text-anchor="end"')}`).join('')}${[[60,'#ffc2cb'],[92,P],[128,'#f7647b'],[170,A]].map(([h,c],i)=>`<rect x="${428+i*74}" y="${358-h}" width="46" height="${h}" rx="4" fill="${c}"/>${tx(451+i*74,378,['Q1','Q2','Q3','Q4'][i],11,'#5b6778',600,'text-anchor="middle"')}`).join('')}<path d="M451 300 C480 290 510 272 525 262 S580 228 599 216 S650 190 673 170" fill="none" stroke="${N}" stroke-width="3"/>${[[451,300],[525,262],[599,216],[673,170]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${W}" stroke="${N}" stroke-width="3"/>`).join('')}`,
+ `<g transform="translate(590 86)"><rect width="134" height="66" rx="10" fill="${N}"/>${tx(16,42,'+64%',28,A,700)}${tx(86,30,'views',10,'#aeb8c6',500)}${tx(86,46,'YoY',10,'#aeb8c6',500)}</g><g transform="translate(300 386)"><rect width="150" height="40" rx="20" fill="${A}"/>${tx(75,25,'Watch the reel ▶',12,W,700,'text-anchor="middle"')}</g>`
+]},
+poster:{a:'Posters',b:'& Print',dk:1,work:'img/o-wed1.jpg',layers:[
+ `<defs><linearGradient id="pg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c79a6b"/><stop offset="1" stop-color="#a87a4e"/></linearGradient><pattern id="pp0" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="none"/><path d="M0 6L6 0" stroke="#8f6743" stroke-opacity=".18"/></pattern></defs><rect x="196" y="16" width="408" height="528" rx="3" fill="url(#pg0)"/><rect x="196" y="16" width="408" height="528" fill="url(#pp0)"/><rect x="250" y="70" width="300" height="70" fill="#f3ede2" opacity=".85"/>${tx(400,98,'MATT MABIN · PRINT',11,'#6b4e33',700,'text-anchor="middle" letter-spacing="2"')}${tx(400,120,'Giclée on 310gsm matte · A2',10,'#6b4e33',500,'text-anchor="middle"')}<path d="M320 190 L400 160 L480 190" fill="none" stroke="#e9dcc5" stroke-width="3"/>${[320,480].map(x=>`<rect x="${x-10}" y="182" width="20" height="14" rx="3" fill="#7d7d84"/>`).join('')}${[[214,34],[586,34],[214,526],[586,526]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#6f6f76"/>`).join('')}`,
+ `<image href="img/print.jpg" x="236" y="58" width="328" height="444" preserveAspectRatio="xMidYMid slice"/>`,
+ `<defs><linearGradient id="pm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eceae6"/></linearGradient></defs><path fill-rule="evenodd" d="M206 26 H594 V534 H206Z M250 72 V488 H550 V72Z" fill="url(#pm2)"/><path d="M250 72 H550 L544 78 H256 V482 L250 488Z" fill="#d9d6d0"/><path d="M550 72 V488 H250 L256 482 H544 V78Z" fill="#fbfaf8"/>`,
+ `<defs><linearGradient id="pgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".06"/><stop offset=".6" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient></defs><rect x="200" y="20" width="400" height="520" fill="url(#pgl)" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><path d="M200 120 L300 20 H340 L200 160Z M200 210 L390 20 H404 L200 224Z" fill="#fff" opacity=".22"/>`,
+ `<defs><linearGradient id="pf4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f2f0"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#d8d8d4"/></linearGradient></defs><path fill-rule="evenodd" d="M180 0 H620 V560 H180Z M206 26 V534 H594 V26Z" fill="url(#pf4)"/><path fill-rule="evenodd" d="M188 8 H612 V552 H188Z M206 26 V534 H594 V26Z" fill="none" stroke="#c9c9c4" stroke-width="1.5"/><path d="M180 0 L206 26 M620 0 L594 26 M180 560 L206 534 M620 560 L594 534" stroke="#bdbdb8" stroke-width="2"/><path d="M206 26 H594 V534 H206Z" fill="none" stroke="#a9a9a4" stroke-width="2"/>`
+]}
+};
+T.motion={a:'Motion',b:'Graphics',dk:0,work:'img/c-shell.jpg',layers:[
+ `<rect x="40" y="16" width="720" height="430" rx="18" fill="#141c28"/><rect x="370" y="446" width="60" height="44" fill="#2a3647"/><rect x="290" y="488" width="220" height="14" rx="7" fill="#2a3647"/>`,
+ `<image href="img/shell-frame.jpg" x="66" y="40" width="668" height="376" preserveAspectRatio="xMidYMid slice"/>`,
+ `${[[86,60],[714,60],[86,396],[714,396]].map(([x,y],i)=>`<path d="M${x} ${y+(i<2?18:-18)} V${y} H${x+(i%2?-18:18)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>`).join('')}<circle cx="104" cy="82" r="6" fill="${A}"/>${tx(116,87,'REC  00:00:12:08',12,'#fff',600,'letter-spacing="1"')}<rect x="86" y="330" width="270" height="52" fill="${N}"/><rect x="86" y="330" width="6" height="52" fill="${A}"/>${tx(104,352,'Shell Energy',17,'#fff',700)}${tx(104,371,'New ident · 2023',12,'#aeb8c6',500)}`,
+ `<rect x="40" y="510" width="720" height="50" rx="8" fill="${N}"/>${[[60,160,P],[230,150,A],[390,120,'#2fbfa0'],[520,210,P]].map(([x,w,c])=>`<rect x="${x}" y="520" width="${w}" height="12" rx="4" fill="${c}"/>`).join('')}${[[100,180],[300,210],[480,170]].map(([x,w])=>`<rect x="${x}" y="538" width="${w}" height="12" rx="4" fill="#5b6778"/>`).join('')}<rect x="452" y="504" width="3" height="62" fill="${A}"/><path d="M445 498 h17 l-8.5 10z" fill="${A}"/>`,
+ `<g transform="translate(520 90)"><rect width="230" height="150" rx="14" fill="#fff" stroke="#e6e8ec"/>${tx(16,28,'Graph editor · Easy Ease',12,N,700)}<line x1="24" y1="128" x2="206" y2="128" stroke="#e6e8ec"/><path d="M28 124 C100 124 130 48 202 48" fill="none" stroke="${A}" stroke-width="3.5"/><path d="M28 124 L88 124 M202 48 L142 48" stroke="#9aa4b2" stroke-width="1.5"/>${[[28,124],[202,48]].map(([x,y])=>`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="${N}" transform="rotate(45 ${x} ${y})"/>`).join('')}${[[88,124],[142,48]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#fff" stroke="#9aa4b2" stroke-width="1.5"/>`).join('')}</g>`
+]};
+T.report={a:'Reports',b:'& Docs',dk:1,work:'img/c-report.jpg',layers:[
+ `<g transform="rotate(-4 400 280)"><rect x="80" y="30" width="640" height="500" rx="6" fill="#dcdfe6"/></g><g transform="rotate(3 400 280)"><rect x="80" y="30" width="640" height="500" rx="6" fill="#c5cbd6"/></g>`,
+ `<rect x="70" y="24" width="660" height="512" rx="6" fill="#fff"/><rect x="396" y="24" width="8" height="512" fill="#e9ebf0"/><image href="img/report-cover.jpg" x="70" y="24" width="326" height="512" preserveAspectRatio="xMidYMid slice"/>`,
+ `<rect x="424" y="50" width="282" height="6" fill="#7c3aed"/>${tx(424,84,'Defining success',20,'#24124f',700)}${tx(424,108,'in market access',20,'#24124f',700)}${bars(424,126,[270,250,262,200],'#cfd3db',7,15)}${tx(424,516,'Access Infinity · State of Market Access 2024',9,'#9aa4b2',500)}${tx(706,516,'12',9,'#9aa4b2',700,'text-anchor="end"')}`,
+ `${[[470,250,'#20c9a6',.75],[600,250,'#a855f7',.56]].map(([x,y,c,v])=>`<circle cx="${x}" cy="${y}" r="38" fill="none" stroke="#eceef3" stroke-width="14"/><circle cx="${x}" cy="${y}" r="38" fill="none" stroke="${c}" stroke-width="14" stroke-dasharray="${(239*v).toFixed(0)} 239" transform="rotate(-90 ${x} ${y})"/>${tx(x,y+6,Math.round(v*100)+'%',16,'#24124f',700,'text-anchor="middle"')}`).join('')}${[[150,'#20c9a6'],[118,'#a855f7'],[92,'#7c3aed'],[60,'#c4b5fd']].map(([w,c],i)=>`<rect x="430" y="${330+i*26}" width="${w*1.6}" height="16" rx="3" fill="${c}"/>`).join('')}${tx(424,470,'91%',44,'#20c9a6',700)}${bars(530,452,[150,120],'#cfd3db',7,15)}`,
+ `<g transform="translate(560 160) rotate(6)"><rect width="150" height="46" rx="23" fill="#7c3aed"/>${tx(75,29,'24-page report',13,'#fff',700,'text-anchor="middle"')}</g><g transform="translate(110 420)"><rect width="190" height="58" rx="10" fill="#fff" opacity=".95"/>${tx(16,25,'“The voice of',13,'#24124f',700)}${tx(16,44,'the payer”',13,'#24124f',700)}<path d="M150 18 h24 M150 30 h24 M150 42 h16" stroke="#20c9a6" stroke-width="4" stroke-linecap="round"/></g>`
+]};
+T.brand={a:'Brand',b:'& Identity',dk:0,work:'img/c-brand.jpg',layers:[
+ `<rect x="30" y="20" width="740" height="520" rx="10" fill="#1f2d4f"/><rect x="30" y="20" width="740" height="520" rx="10" fill="url(#none)"/>${[0,1,2,3,4,5,6].map(i=>`<line x1="30" y1="${90+i*70}" x2="770" y2="${90+i*70}" stroke="#fff" stroke-opacity=".05"/>`).join('')}`,
+ `<image href="img/bl-guide.jpg" x="60" y="48" width="460" height="269" preserveAspectRatio="xMidYMid slice"/><rect x="60" y="48" width="460" height="269" fill="none" stroke="#fff" stroke-opacity=".3"/>`,
+ `${[['#1f2d4f','Navy','#1F2D4F'],['#8a94a6','Slate','#8A94A6'],['#e8dcc4','Sand','#E8DCC4'],['#7fb3c8','Sea','#7FB3C8']].map(([c,n,h],i)=>`<rect x="${60+i*118}" y="352" width="104" height="104" rx="6" fill="${c}" stroke="#fff" stroke-opacity=".6"/>${tx(70+i*118,476,n,13,'#fff',700)}${tx(70+i*118,494,h,11,'#c5cbd6',500)}`).join('')}`,
+ `<rect x="548" y="48" width="196" height="269" rx="6" fill="#fff"/><image href="img/bl-logo.jpg" x="560" y="70" width="172" height="146" preserveAspectRatio="xMidYMid meet"/>${tx(646,258,'Primary logo',12,'#1f2d4f',700,'text-anchor="middle"')}${tx(646,278,'Clear space · 1B',10,'#8a94a6',500,'text-anchor="middle"')}<rect x="548" y="340" width="196" height="170" rx="6" fill="#f4f1ea"/>${tx(566,418,'Aa',64,'#1f2d4f',300)}${tx(566,448,'Display · Light',11,'#1f2d4f',700)}${tx(566,466,'Body · Regular',11,'#8a94a6',500)}`,
+ `<g transform="translate(470 250) rotate(-8)"><rect width="96" height="150" rx="6" fill="#fff" stroke="#e6e8ec"/><rect x="8" y="8" width="80" height="94" rx="3" fill="#7fb3c8"/>${tx(10,122,'PANTONE',10,'#1f2d4f',700)}${tx(10,138,'549 C',10,'#1f2d4f',500)}</g>`
+]};
+const order=['web','decks','report','motion','poster','brand'];
+const $=id=>document.getElementById(id);
+const stage=$('stage'),stack=$('stack'),flash=$('flash'),work=$('work'),wimg=$('workImg'),lab=$('lab'),shadow=$('shadow');
+const beats=[...$('beats').children];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let slow=+(new URLSearchParams(location.search).get('slow')||1),run=0,anims=[];
+const TILT='rotateX(56deg) rotateZ(-36deg) scale(.78)';
+const wait=ms=>new Promise(r=>setTimeout(r,ms*slow));
+const an=(el,kf,o)=>{const a=el.animate(kf,{fill:'forwards',easing:'cubic-bezier(.2,.7,.2,1)',...o,duration:o.duration*slow,delay:(o.delay||0)*slow});anims.push(a);return a};
+const beat=i=>beats.forEach((b,j)=>b.classList.toggle('on',j===i));
+async function playOne(k,id){
+ const t=T[k];
+ anims.forEach(a=>a.cancel());anims=[];
+ stage.classList.toggle('dk',!!t.dk);stage.classList.remove('wk');
+ $('la').textContent=t.a;$('lb').textContent=t.b;wimg.src=t.work;
+ const n=t.layers.length,gap=6.5;
+ stack.innerHTML=t.layers.map((s,i)=>`<div class="ly"><div class="plate"></div>${sv(s)}</div>`).join('');
+ const lys=[...stack.children];
+ const zOpen=i=>(i-(n-1)/2)*gap+'cqw';
+ // 1 already open: comes on as an exploded view, holds with a slow drift
+ beat(0);
+ an(stack,[{transform:TILT.replace('rotateZ(-36deg)','rotateZ(-40deg)')},{transform:TILT}],{duration:1300,easing:'cubic-bezier(.33,0,.67,1)'});
+ an(shadow,[{opacity:.9},{opacity:.9}],{duration:10});
+ lys.forEach((l,i)=>l.style.transform=`translateZ(${zOpen(i)})`);
+ an(stage,[{opacity:0},{opacity:1}],{duration:140});
+ an(lab,[{opacity:0},{opacity:0}],{duration:10});
+ await wait(1100);if(id!==run)return;
+ // 2 one motion: all layers snap together while the stack turns face on
+ beat(1);
+ const D=1600,E='cubic-bezier(.33,0,.67,1)'; // After Effects Easy Ease // After Effects Easy Ease (33% influence)
+ lys.forEach((l,i)=>{
+  an(l,[{transform:`translateZ(${zOpen(i)})`},{transform:`translateZ(${i*0.12}cqw)`}],{duration:D-40,delay:(n-1-i)*0+i*18,easing:E});
+  an(l.firstChild,[{opacity:1},{opacity:0}],{duration:D*.6});
+ });
+ an(stack,[{transform:TILT,easing:E},{transform:'rotateX(0) rotateZ(0) scale(1.035)',offset:.82,easing:'cubic-bezier(.3,0,.4,1)'},{transform:'rotateX(0) rotateZ(0) scale(1)'}],{duration:D+160});
+ setTimeout(()=>{if(id===run)beat(2)},D*.6*slow);
+ an(shadow,[{opacity:.9},{opacity:0}],{duration:D*.7});
+ an(flash,[{opacity:.9,transform:'scale(.35)'},{opacity:0,transform:'scale(1)'}],{duration:380,delay:D*.8,easing:'ease-out'});
+ an(lab,[{opacity:0,transform:'translateX(-6cqw)'},{opacity:1,transform:'none'}],{duration:340,delay:D*.55});
+ await wait(D+600);if(id!==run)return;
+ // 4 the work
+ beat(3);
+ an(stack,[{transform:'scale(1)',opacity:1},{transform:'scale(2.6)',opacity:0}],{duration:700,easing:'cubic-bezier(.7,0,.3,1)'});
+ an(work,[{opacity:1,clipPath:'inset(30% 33% round 2cqw)',transform:'scale(1.08)'},{opacity:1,clipPath:'inset(0% 0% round 0cqw)',transform:'scale(1)'}],{duration:800,delay:80,easing:'cubic-bezier(.33,0,.67,1)'});
+ setTimeout(()=>{if(id===run)stage.classList.add('wk')},260*slow);
+ an(work.firstChild,[{transform:'scale(1)'},{transform:'scale(1.06)'}],{duration:2400,delay:100,easing:'linear'});
+ await wait(2000);
+}
+async function go(list){
+ const id=++run;
+ do{for(const k of list){await playOne(k,id);if(id!==run)return}}while(list.length>1&&id===run);
+}
+function staticView(k){const t=T[k];stage.classList.toggle('dk',!!t.dk);$('la').textContent=t.a;$('lb').textContent=t.b;stack.innerHTML=t.layers.map(s=>`<div class="ly">${sv(s)}</div>`).join('');lab.style.opacity=1}
+$('ctrl').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='speed'){slow=slow===1?2.5:1;b.setAttribute('aria-pressed',slow>1);return}
+ if(rm){staticView(b.dataset.k||'web');return}
+ if(b.id==='play')go(order);else go([b.dataset.k]);
+});
+
+const EZ='cubic-bezier(.33,0,.67,1)',BO='cubic-bezier(.2,1.3,.45,1)';
+const show=(id,on=1)=>an($(id),[{opacity:on?0:1},{opacity:on?1:0}],{duration:on?120:160});
+async function film(){
+ const id=++run;
+ // 1 Hello there  (0 - 2.4)
+ show('s1');
+ [...$('s1').querySelectorAll('.hello span,.hello em')].forEach((e,i)=>an(e,[{transform:'translateY(-60cqw)',opacity:0},{transform:'none',opacity:1}],{duration:700,delay:100+i*170,easing:BO}));
+ an($('s1').querySelector('.mattc'),[{transform:'translateY(105%)'},{transform:'none'}],{duration:800,delay:350,easing:BO});
+ await wait(2000);
+ an($('s1'),[{transform:'none',opacity:1},{transform:'translateY(-100%)',opacity:1}],{duration:450,easing:'cubic-bezier(.76,0,.24,1)'});
+ // 2 Dive into my world (2.0 - 4.4)
+ show('s2');
+ $('s2').style.zIndex=9;
+ const dv=[...$('s2').querySelectorAll('.dive>*')];
+ dv.forEach((e,i)=>an(e,[{transform:`translateX(${i%2?'':'-'}40cqw)`,opacity:0},{transform:'none',opacity:1}],{duration:700,delay:200+i*130,easing:'cubic-bezier(.16,.8,.2,1)'}));
+ an($('s2').querySelector('.leap'),[{clipPath:'inset(50% 50% round 1cqw)'},{clipPath:'inset(0 0 round .4cqw)'}],{duration:700,delay:250,easing:EZ});
+ an($('s2').querySelector('.leap img'),[{transform:'scale(1.25)'},{transform:'scale(1.05)'}],{duration:2400,easing:'linear'});
+ await wait(2400);if(id!==run)return;
+ // 3 logos (4.4 - 6.6)
+ show('s3');$('s3').style.zIndex=11;
+ an($('s3').querySelector('.cap'),[{transform:'translateY(3cqw)',opacity:0},{transform:'none',opacity:1}],{duration:500,easing:EZ});
+ [...$('s3').querySelectorAll('.logos img')].forEach((e,i)=>an(e,[{transform:'scale(.3)',opacity:0,filter:'grayscale(1)'},{transform:'scale(1)',opacity:1,filter:'grayscale(1)',offset:.5},{transform:'scale(1)',opacity:1,filter:'grayscale(0)'}],{duration:900,delay:150+i*75,easing:BO}));
+ await wait(2000);if(id!==run)return;
+ // 4 What I do (6.6 - 7.8)
+ show('s4');$('s4').style.zIndex=12;
+ an($('s4').querySelector('.l'),[{transform:'translateX(-60cqw)'},{transform:'none'}],{duration:550,easing:'cubic-bezier(.16,.8,.2,1)'});
+ an($('s4').querySelector('.bb'),[{transform:'translateX(-60cqw)'},{transform:'none'}],{duration:550,delay:150,easing:'cubic-bezier(.16,.8,.2,1)'});
+ await wait(1200);if(id!==run)return;
+ ['s1','s2','s3','s4'].forEach(k=>$(k).style.display='none');
+ // 5-7 types (7.8 - 23.7)
+ for(const k of order){await playOne(k,id);if(id!==run)return}
+ // 8 end card (23.7 - 28)
+ show('s5');$('s5').style.zIndex=13;
+ const ln=[...$('s5').querySelectorAll('.end span')];
+ ln.forEach((e,i)=>an(e,[{transform:`translateX(${i?'':'-'}50cqw)`,opacity:0},{transform:'none',opacity:1}],{duration:750,delay:150+i*150,easing:'cubic-bezier(.16,.8,.2,1)'}));
+ an($('s5').querySelector('.pill'),[{transform:'scale(.2)',opacity:0},{transform:'none',opacity:1}],{duration:650,delay:900,easing:BO});
+ an($('s5').querySelector('.url'),[{opacity:0},{opacity:1}],{duration:500,delay:1300});
+ await wait(3800);if(id!==run)return;
+ // 9 sign-off (28 - 30)
+ show('s6');$('s6').style.zIndex=14;
+ an($('s6').querySelector('.sign'),[{transform:'translate(-50%,-50%) scale(.85)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:700,easing:EZ});
+ await wait(1700);
+ window.DONE=1;
+}
+film();
+}
+</script>
+</body>
+</html>
