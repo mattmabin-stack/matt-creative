@@ -47,19 +47,22 @@
 @property --wpgap{syntax:'<length>';inherits:true;initial-value:0px}
 @property --wpry{syntax:'<angle>';inherits:true;initial-value:0deg}
 @property --wprx{syntax:'<angle>';inherits:true;initial-value:0deg}
-@keyframes wpClose{0%{--wpgap:min(30px,2.6vw);--wpry:-30deg;--wprx:10deg}100%{--wpgap:0px;--wpry:0deg;--wprx:0deg}}
-.wp-run{position:relative;height:240vh;view-timeline-name:--wp}
-.wp-stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;gap:clamp(32px,8vw,160px);perspective:2000px;overflow:hidden}
-.wp-stack{position:relative;flex:none;width:min(24vw,56vh,460px);aspect-ratio:922/1214;transform-style:preserve-3d;transform:rotateX(var(--wprx)) rotateY(var(--wpry))}
+@keyframes wpCloseA{0%{--wpgap:min(44px,4vw);--wpry:-32deg;--wprx:10deg}100%{--wpgap:0px;--wpry:0deg;--wprx:0deg}}
+@keyframes wpCloseB{0%{--wpgap:min(44px,4vw);--wpry:32deg;--wprx:-8deg}100%{--wpgap:0px;--wpry:0deg;--wprx:0deg}}
+@keyframes wpCloseC{0%{--wpgap:min(44px,4vw);--wpry:-12deg;--wprx:38deg}100%{--wpgap:0px;--wpry:0deg;--wprx:0deg}}
+.wp-run{position:relative;height:190vh;view-timeline-name:--wp}
+.wp-stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;perspective:2200px;overflow:hidden}
+.wp-stack{position:relative;flex:none;width:min(60vh,84vw,700px);aspect-ratio:922/1214;transform-style:preserve-3d;transform:rotateX(var(--wprx)) rotateY(var(--wpry))}
 .wp-l{position:absolute;inset:0;transform:translateZ(calc(var(--wpgap) * var(--i)))}
 .wp-l svg{display:block;width:100%;height:100%}
 .wp-back{background:repeating-linear-gradient(0deg,#a3845e 0 3px,#9c7d58 3px 6px);border-radius:2px;box-shadow:0 30px 60px rgba(29,39,53,.22),0 6px 14px rgba(29,39,53,.12)}
 .wp-img{position:absolute;left:11.6%;top:8.81%;width:76.8%;height:82.38%;object-fit:cover;display:block}
 .wp-glass{inset:2.64% 3.47%!important;background:linear-gradient(115deg,rgba(255,255,255,.04) 38%,rgba(255,255,255,.32) 48%,rgba(255,255,255,.04) 58%);border:1px solid rgba(255,255,255,.55)}
-@media (max-width: 640px){.wp-run{height:240vh}.wp-stick{flex-direction:column;gap:5vh}.wp-stack{flex:none;max-width:none;height:27vh;width:auto}}
-.wp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;max-width:1160px;margin:0 auto}
+
 @media (prefers-reduced-motion: no-preference){@supports (animation-timeline: view()){
-.wp-stick{animation:wpClose linear both;animation-timeline:--wp;animation-range:contain 0% contain 80%}
+.wp-stick{animation:wpCloseA linear both;animation-timeline:--wp;animation-range:contain 0% contain 75%}
+.wp-b .wp-stick{animation-name:wpCloseB}
+.wp-c .wp-stick{animation-name:wpCloseC}
 }}
 body{margin:0}
 a{color:#d42a47}a:hover{color:#a81d36}
@@ -95,9 +98,9 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em">Wedding posters</h2>
 <span style="font-size: 18px; font-weight: 400; font-style: italic; color: #d42a47">Made to frame</span>
 </div>
-<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 18px; font-weight: 300; line-height: 1.7; color: #3a4556">Personal posters made as wedding gifts. Each one is built around the couple’s first-dance lyric, their own photos and the venue, with the date and a scannable Spotify code so the song is never far away. Designed at A2 for print, then framed.</p>
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 18px; font-weight: 300; line-height: 1.7; color: #3a4556">Personal posters made as wedding gifts. Each one is built around the couple’s first-dance lyric, their own photos and the venue, with the date and a scannable Spotify code so the song is never far away. Designed at A2 for print, then framed. Scroll to put each one together.</p>
 </div>
-<div class="wp-run" aria-label="Wedding posters coming together in their frames">
+<div class="wp-run wp-a">
 <div class="wp-stick">
 <div class="wp-stack" role="img" aria-label="Alin and Diogo wedding poster">
 <div class="wp-l wp-back" style="--i: 0"></div>
@@ -106,6 +109,10 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <div class="wp-l wp-glass" style="--i: 3"></div>
 <div class="wp-l" style="--i: 4"><svg viewBox="0 0 922 1214" preserveAspectRatio="none" aria-hidden="true"><path fill="#c49b6c" d="M0 0H922L890 32H32Z"></path><path fill="#b0885c" d="M0 0L32 32V1182L0 1214Z"></path><path fill="#8c6842" d="M922 0V1214L890 1182V32Z"></path><path fill="#8c6842" d="M0 1214H922L890 1182H32Z"></path></svg></div>
 </div>
+</div>
+</div>
+<div class="wp-run wp-b">
+<div class="wp-stick">
 <div class="wp-stack" role="img" aria-label="Rachael and Mike wedding poster">
 <div class="wp-l wp-back" style="--i: 0"></div>
 <div class="wp-l" style="--i: 1"><img class="wp-img" src="/_blob/6369e265d4a7300c0dfc21a09a8c99ed" alt="" loading="lazy"></div>
@@ -113,6 +120,10 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <div class="wp-l wp-glass" style="--i: 3"></div>
 <div class="wp-l" style="--i: 4"><svg viewBox="0 0 922 1214" preserveAspectRatio="none" aria-hidden="true"><path fill="#3a3a3e" d="M0 0H922L890 32H32Z"></path><path fill="#1c1c1e" d="M0 0L32 32V1182L0 1214Z"></path><path fill="#0e0e10" d="M922 0V1214L890 1182V32Z"></path><path fill="#0e0e10" d="M0 1214H922L890 1182H32Z"></path></svg></div>
 </div>
+</div>
+</div>
+<div class="wp-run wp-c">
+<div class="wp-stick">
 <div class="wp-stack" role="img" aria-label="William and Helen wedding poster">
 <div class="wp-l wp-back" style="--i: 0"></div>
 <div class="wp-l" style="--i: 1"><img class="wp-img" src="/_blob/640edf9d98b5ed3312c916fbc3b3a13f" alt="" loading="lazy"></div>
@@ -122,13 +133,7 @@ a{color:#d42a47}a:hover{color:#a81d36}
 </div>
 </div>
 </div>
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px 96px">
-<div class="wp-grid">
-<img class="rv-img" src="/_blob/dee68c6d14642281c47eceff3f33e85a" alt="Wedding poster, framed in oak" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 2000 / 1500; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
-<img class="rv-img" src="/_blob/76811106639bb45b36565b9995ecd4fe" alt="Black-and-white wedding poster, framed in black" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 2000 / 1500; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
-<img class="rv-img" src="/_blob/f1fa14244b7156907d5d4b5521eda7a6" alt="Pink wedding poster, framed in white" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 2000 / 1500; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
-</div>
-</div>
+<div style="height: 64px"></div>
 </section>
 
 <section id="gallery" style="background: #ffffff">
