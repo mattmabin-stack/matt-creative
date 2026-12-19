@@ -55,7 +55,7 @@ footer b{color:#fff;letter-spacing:.06em}
 <body>
 <header><div class="w">
 <h1><span>Exploded</span>icon test</h1>
-<p>A working test of the work-type move for the promo: the icon comes on already open as an exploded view, snaps shut in one move, then opens into the work. <i>Three types to start: Web, Pitch decks and Posters.</i></p>
+<p>A working test of the work-type move for the promo: the icon comes on already open as an exploded view, snaps shut in one move, then opens into the work. <i>Six types: Web, Pitch decks, Reports, Motion, Posters and Brand.</i></p>
 </div></header>
 <main class="w">
 <div class="stage" id="stage">
@@ -71,7 +71,10 @@ footer b{color:#fff;letter-spacing:.06em}
 <button class="go" id="play" type="button">Play all</button>
 <button type="button" data-k="web">Web</button>
 <button type="button" data-k="decks">Pitch decks</button>
+<button type="button" data-k="report">Reports</button>
+<button type="button" data-k="motion">Motion</button>
 <button type="button" data-k="poster">Posters</button>
+<button type="button" data-k="brand">Brand</button>
 <button type="button" class="sp" id="speed" aria-pressed="false">Slow motion</button>
 </div>
 <div class="beats" id="beats">
@@ -119,7 +122,28 @@ poster:{a:'Posters',b:'& Print',dk:1,work:'img/o-wed1.jpg',layers:[
  `<defs><linearGradient id="pf4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f2f0"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#d8d8d4"/></linearGradient></defs><path fill-rule="evenodd" d="M180 0 H620 V560 H180Z M206 26 V534 H594 V26Z" fill="url(#pf4)"/><path fill-rule="evenodd" d="M188 8 H612 V552 H188Z M206 26 V534 H594 V26Z" fill="none" stroke="#c9c9c4" stroke-width="1.5"/><path d="M180 0 L206 26 M620 0 L594 26 M180 560 L206 534 M620 560 L594 534" stroke="#bdbdb8" stroke-width="2"/><path d="M206 26 H594 V534 H206Z" fill="none" stroke="#a9a9a4" stroke-width="2"/>`
 ]}
 };
-const order=['web','decks','poster'];
+T.motion={a:'Motion',b:'Graphics',dk:0,work:'img/c-shell.jpg',layers:[
+ `<rect x="40" y="16" width="720" height="430" rx="18" fill="#141c28"/><rect x="370" y="446" width="60" height="44" fill="#2a3647"/><rect x="290" y="488" width="220" height="14" rx="7" fill="#2a3647"/>`,
+ `<image href="img/shell-frame.jpg" x="66" y="40" width="668" height="376" preserveAspectRatio="xMidYMid slice"/>`,
+ `${[[86,60],[714,60],[86,396],[714,396]].map(([x,y],i)=>`<path d="M${x} ${y+(i<2?18:-18)} V${y} H${x+(i%2?-18:18)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>`).join('')}<circle cx="104" cy="82" r="6" fill="${A}"/>${tx(116,87,'REC  00:00:12:08',12,'#fff',600,'letter-spacing="1"')}<rect x="86" y="330" width="270" height="52" fill="${N}"/><rect x="86" y="330" width="6" height="52" fill="${A}"/>${tx(104,352,'Shell Energy',17,'#fff',700)}${tx(104,371,'New ident · 2023',12,'#aeb8c6',500)}`,
+ `<rect x="40" y="510" width="720" height="50" rx="8" fill="${N}"/>${[[60,160,P],[230,150,A],[390,120,'#2fbfa0'],[520,210,P]].map(([x,w,c])=>`<rect x="${x}" y="520" width="${w}" height="12" rx="4" fill="${c}"/>`).join('')}${[[100,180],[300,210],[480,170]].map(([x,w])=>`<rect x="${x}" y="538" width="${w}" height="12" rx="4" fill="#5b6778"/>`).join('')}<rect x="452" y="504" width="3" height="62" fill="${A}"/><path d="M445 498 h17 l-8.5 10z" fill="${A}"/>`,
+ `<g transform="translate(520 90)"><rect width="230" height="150" rx="14" fill="#fff" stroke="#e6e8ec"/>${tx(16,28,'Graph editor · Easy Ease',12,N,700)}<line x1="24" y1="128" x2="206" y2="128" stroke="#e6e8ec"/><path d="M28 124 C100 124 130 48 202 48" fill="none" stroke="${A}" stroke-width="3.5"/><path d="M28 124 L88 124 M202 48 L142 48" stroke="#9aa4b2" stroke-width="1.5"/>${[[28,124],[202,48]].map(([x,y])=>`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="${N}" transform="rotate(45 ${x} ${y})"/>`).join('')}${[[88,124],[142,48]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#fff" stroke="#9aa4b2" stroke-width="1.5"/>`).join('')}</g>`
+]};
+T.report={a:'Reports',b:'& Docs',dk:1,work:'img/c-report.jpg',layers:[
+ `<g transform="rotate(-4 400 280)"><rect x="80" y="30" width="640" height="500" rx="6" fill="#dcdfe6"/></g><g transform="rotate(3 400 280)"><rect x="80" y="30" width="640" height="500" rx="6" fill="#c5cbd6"/></g>`,
+ `<rect x="70" y="24" width="660" height="512" rx="6" fill="#fff"/><rect x="396" y="24" width="8" height="512" fill="#e9ebf0"/><image href="img/report-cover.jpg" x="70" y="24" width="326" height="512" preserveAspectRatio="xMidYMid slice"/>`,
+ `<rect x="424" y="50" width="282" height="6" fill="#7c3aed"/>${tx(424,84,'Defining success',20,'#24124f',700)}${tx(424,108,'in market access',20,'#24124f',700)}${bars(424,126,[270,250,262,200],'#cfd3db',7,15)}${tx(424,516,'Access Infinity · State of Market Access 2024',9,'#9aa4b2',500)}${tx(706,516,'12',9,'#9aa4b2',700,'text-anchor="end"')}`,
+ `${[[470,250,'#20c9a6',.75],[600,250,'#a855f7',.56]].map(([x,y,c,v])=>`<circle cx="${x}" cy="${y}" r="38" fill="none" stroke="#eceef3" stroke-width="14"/><circle cx="${x}" cy="${y}" r="38" fill="none" stroke="${c}" stroke-width="14" stroke-dasharray="${(239*v).toFixed(0)} 239" transform="rotate(-90 ${x} ${y})"/>${tx(x,y+6,Math.round(v*100)+'%',16,'#24124f',700,'text-anchor="middle"')}`).join('')}${[[150,'#20c9a6'],[118,'#a855f7'],[92,'#7c3aed'],[60,'#c4b5fd']].map(([w,c],i)=>`<rect x="430" y="${330+i*26}" width="${w*1.6}" height="16" rx="3" fill="${c}"/>`).join('')}${tx(424,470,'91%',44,'#20c9a6',700)}${bars(530,452,[150,120],'#cfd3db',7,15)}`,
+ `<g transform="translate(560 160) rotate(6)"><rect width="150" height="46" rx="23" fill="#7c3aed"/>${tx(75,29,'24-page report',13,'#fff',700,'text-anchor="middle"')}</g><g transform="translate(110 420)"><rect width="190" height="58" rx="10" fill="#fff" opacity=".95"/>${tx(16,25,'“The voice of',13,'#24124f',700)}${tx(16,44,'the payer”',13,'#24124f',700)}<path d="M150 18 h24 M150 30 h24 M150 42 h16" stroke="#20c9a6" stroke-width="4" stroke-linecap="round"/></g>`
+]};
+T.brand={a:'Brand',b:'& Identity',dk:0,work:'img/c-brand.jpg',layers:[
+ `<rect x="30" y="20" width="740" height="520" rx="10" fill="#1f2d4f"/><rect x="30" y="20" width="740" height="520" rx="10" fill="url(#none)"/>${[0,1,2,3,4,5,6].map(i=>`<line x1="30" y1="${90+i*70}" x2="770" y2="${90+i*70}" stroke="#fff" stroke-opacity=".05"/>`).join('')}`,
+ `<image href="img/bl-guide.jpg" x="60" y="48" width="460" height="269" preserveAspectRatio="xMidYMid slice"/><rect x="60" y="48" width="460" height="269" fill="none" stroke="#fff" stroke-opacity=".3"/>`,
+ `${[['#1f2d4f','Navy','#1F2D4F'],['#8a94a6','Slate','#8A94A6'],['#e8dcc4','Sand','#E8DCC4'],['#7fb3c8','Sea','#7FB3C8']].map(([c,n,h],i)=>`<rect x="${60+i*118}" y="352" width="104" height="104" rx="6" fill="${c}" stroke="#fff" stroke-opacity=".6"/>${tx(70+i*118,476,n,13,'#fff',700)}${tx(70+i*118,494,h,11,'#c5cbd6',500)}`).join('')}`,
+ `<rect x="548" y="48" width="196" height="269" rx="6" fill="#fff"/><image href="img/bl-logo.jpg" x="560" y="70" width="172" height="146" preserveAspectRatio="xMidYMid meet"/>${tx(646,258,'Primary logo',12,'#1f2d4f',700,'text-anchor="middle"')}${tx(646,278,'Clear space · 1B',10,'#8a94a6',500,'text-anchor="middle"')}<rect x="548" y="340" width="196" height="170" rx="6" fill="#f4f1ea"/>${tx(566,418,'Aa',64,'#1f2d4f',300)}${tx(566,448,'Display · Light',11,'#1f2d4f',700)}${tx(566,466,'Body · Regular',11,'#8a94a6',500)}`,
+ `<g transform="translate(470 250) rotate(-8)"><rect width="96" height="150" rx="6" fill="#fff" stroke="#e6e8ec"/><rect x="8" y="8" width="80" height="94" rx="3" fill="#7fb3c8"/>${tx(10,122,'PANTONE',10,'#1f2d4f',700)}${tx(10,138,'549 C',10,'#1f2d4f',500)}</g>`
+]};
+const order=['web','decks','report','motion','poster','brand'];
 const $=id=>document.getElementById(id);
 const stage=$('stage'),stack=$('stack'),flash=$('flash'),work=$('work'),wimg=$('workImg'),lab=$('lab'),shadow=$('shadow');
 const beats=[...$('beats').children];
