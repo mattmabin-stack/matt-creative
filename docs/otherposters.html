@@ -40,6 +40,23 @@
 .px-fg{animation:pxFg linear both;animation-timeline:scroll(root);animation-range:0 80vh}
 }}
 .px-bg{position:absolute;left:0;right:0;top:-15%;bottom:-15%;background:url(assets/4d0953d03e58bb005af6ee09cee39601.webp) center/cover no-repeat;opacity:.9;pointer-events:none}
+@property --wpgap{syntax:'<length>';inherits:true;initial-value:0px}
+@property --wpry{syntax:'<angle>';inherits:true;initial-value:0deg}
+@property --wprx{syntax:'<angle>';inherits:true;initial-value:0deg}
+@keyframes wpClose{0%{--wpgap:min(30px,2.6vw);--wpry:-30deg;--wprx:10deg}100%{--wpgap:0px;--wpry:0deg;--wprx:0deg}}
+.wp-run{position:relative;height:220vh;view-timeline-name:--wp}
+.wp-stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,64px);perspective:1600px;overflow:hidden}
+.wp-stack{position:relative;flex:0 1 380px;max-width:29vw;aspect-ratio:922/1214;transform-style:preserve-3d;transform:rotateX(var(--wprx)) rotateY(var(--wpry))}
+.wp-l{position:absolute;inset:0;transform:translateZ(calc(var(--wpgap) * var(--i)))}
+.wp-l svg{display:block;width:100%;height:100%}
+.wp-back{background:repeating-linear-gradient(0deg,#a3845e 0 3px,#9c7d58 3px 6px);border-radius:2px;box-shadow:0 30px 60px rgba(29,39,53,.22),0 6px 14px rgba(29,39,53,.12)}
+.wp-img{position:absolute;left:11.6%;top:8.81%;width:76.8%;height:82.38%;object-fit:cover;display:block}
+.wp-glass{inset:2.64% 3.47%!important;background:linear-gradient(115deg,rgba(255,255,255,.04) 38%,rgba(255,255,255,.32) 48%,rgba(255,255,255,.04) 58%);border:1px solid rgba(255,255,255,.55)}
+@media (max-width: 640px){.wp-run{height:240vh}.wp-stick{flex-direction:column;gap:3vh}.wp-stack{flex:none;max-width:none;height:27vh;width:auto}}
+.wp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;max-width:1160px;margin:0 auto}
+@media (prefers-reduced-motion: no-preference){@supports (animation-timeline: view()){
+.wp-stick{animation:wpClose linear both;animation-timeline:--wp;animation-range:contain 0% contain 80%}
+}}
 body{margin:0}
 a{color:#d42a47}a:hover{color:#a81d36}
 </style>
@@ -63,12 +80,54 @@ a{color:#d42a47}a:hover{color:#a81d36}
 <h1 style="margin: 0; font-size: clamp(56px, 8.5vw, 132px); line-height: 0.88; text-transform: uppercase; letter-spacing: -0.02em"><span class="hlL hl2" style="display: block; font-weight: 300; color: {{accent}}">Posters</span><span class="hlL hl3" style="display: block; font-weight: 700">& infographics</span></h1>
 <p class="hl hl3" style="margin: 0; max-width: 560px; font-size: 19px; font-weight: 300; line-height: 1.6; color: #d5dbe4">Big, printable pieces: framed wedding lyric posters, wedding-day stationery and a data-led infographic.</p>
 <div class="hl hl4" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<a href="#gallery" style="background: {{accent}}; color: #ffffff; text-decoration: none; font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 999px">See all 6 pieces ↓</a>
+<a href="#weddings" style="background: {{accent}}; color: #ffffff; text-decoration: none; font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 999px">See all 4 pieces ↓</a>
 
 </div>
 </div>
 </section>
 </header>
+
+<section id="weddings" style="background: #efece7">
+<div class="rv" style="max-width: 1240px; margin: 0 auto; padding: 96px 40px 0; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em">Wedding posters</h2>
+<span style="font-size: 18px; font-weight: 400; font-style: italic; color: #d42a47">Made to frame</span>
+</div>
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 18px; font-weight: 300; line-height: 1.7; color: #3a4556">Personal posters made as wedding gifts. Each one is built around the couple’s first-dance lyric, their own photos and the venue, with the date and a scannable Spotify code so the song is never far away. Designed at A2 for print, then framed.</p>
+</div>
+<div class="wp-run" aria-label="Wedding posters coming together in their frames">
+<div class="wp-stick">
+<div class="wp-stack" role="img" aria-label="Alin and Diogo wedding poster">
+<div class="wp-l wp-back" style="--i: 0"></div>
+<div class="wp-l" style="--i: 1"><img class="wp-img" src="assets/908fcc66b0f7ac234e360a8af13bff93.jpg" alt="" loading="lazy"></div>
+<div class="wp-l" style="--i: 2"><svg viewBox="0 0 922 1214" preserveAspectRatio="none" aria-hidden="true"><path fill="#faf9f6" fill-rule="evenodd" d="M32 32H890V1182H32Z M104 104V1110H818V104Z"></path><path fill="none" stroke="#e4e0d8" stroke-width="5" d="M104 104V1110H818V104Z"></path></svg></div>
+<div class="wp-l wp-glass" style="--i: 3"></div>
+<div class="wp-l" style="--i: 4"><svg viewBox="0 0 922 1214" preserveAspectRatio="none" aria-hidden="true"><path fill="#c49b6c" d="M0 0H922L890 32H32Z"></path><path fill="#b0885c" d="M0 0L32 32V1182L0 1214Z"></path><path fill="#8c6842" d="M922 0V1214L890 1182V32Z"></path><path fill="#8c6842" d="M0 1214H922L890 1182H32Z"></path></svg></div>
+</div>
+<div class="wp-stack" role="img" aria-label="Rachael and Mike wedding poster">
+<div class="wp-l wp-back" style="--i: 0"></div>
+<div class="wp-l" style="--i: 1"><img class="wp-img" src="assets/6369e265d4a7300c0dfc21a09a8c99ed.jpg" alt="" loading="lazy"></div>
+<div class="wp-l" style="--i: 2"><svg viewBox="0 0 922 1214" preserveAspectRatio="none" aria-hidden="true"><path fill="#faf9f6" fill-rule="evenodd" d="M32 32H890V1182H32Z M104 104V1110H818V104Z"></path><path fill="none" stroke="#e4e0d8" stroke-width="5" d="M104 104V1110H818V104Z"></path></svg></div>
+<div class="wp-l wp-glass" style="--i: 3"></div>
+<div class="wp-l" style="--i: 4"><svg viewBox="0 0 922 1214" preserveAspectRatio="none" aria-hidden="true"><path fill="#3a3a3e" d="M0 0H922L890 32H32Z"></path><path fill="#1c1c1e" d="M0 0L32 32V1182L0 1214Z"></path><path fill="#0e0e10" d="M922 0V1214L890 1182V32Z"></path><path fill="#0e0e10" d="M0 1214H922L890 1182H32Z"></path></svg></div>
+</div>
+<div class="wp-stack" role="img" aria-label="William and Helen wedding poster">
+<div class="wp-l wp-back" style="--i: 0"></div>
+<div class="wp-l" style="--i: 1"><img class="wp-img" src="assets/640edf9d98b5ed3312c916fbc3b3a13f.jpg" alt="" loading="lazy"></div>
+<div class="wp-l" style="--i: 2"><svg viewBox="0 0 922 1214" preserveAspectRatio="none" aria-hidden="true"><path fill="#faf9f6" fill-rule="evenodd" d="M32 32H890V1182H32Z M104 104V1110H818V104Z"></path><path fill="none" stroke="#e4e0d8" stroke-width="5" d="M104 104V1110H818V104Z"></path></svg></div>
+<div class="wp-l wp-glass" style="--i: 3"></div>
+<div class="wp-l" style="--i: 4"><svg viewBox="0 0 922 1214" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffffff" d="M0 0H922L890 32H32Z"></path><path fill="#f3f3f1" d="M0 0L32 32V1182L0 1214Z"></path><path fill="#d6d6d2" d="M922 0V1214L890 1182V32Z"></path><path fill="#d6d6d2" d="M0 1214H922L890 1182H32Z"></path></svg></div>
+</div>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px 96px">
+<div class="wp-grid">
+<img class="rv-img" src="assets/dee68c6d14642281c47eceff3f33e85a.jpg" alt="Wedding poster, framed in oak" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 2000 / 1500; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
+<img class="rv-img" src="assets/76811106639bb45b36565b9995ecd4fe.jpg" alt="Black-and-white wedding poster, framed in black" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 2000 / 1500; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
+<img class="rv-img" src="assets/f1fa14244b7156907d5d4b5521eda7a6.jpg" alt="Pink wedding poster, framed in white" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 2000 / 1500; border-radius: 8px; box-shadow: 0 2px 4px rgba(29,39,53,0.06), 0 24px 56px rgba(29,39,53,0.12)">
+</div>
+</div>
+</section>
 
 <section id="gallery" style="background: #ffffff">
 <sc-for list="{{items}}" as="it" hint-placeholder-count="2">
@@ -140,7 +199,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const accent = this.props.accent ?? '#f0405a';
-    const D = {"items": [{"img": "assets/dee68c6d14642281c47eceff3f33e85a.jpg", "client": "Alin & Diogo", "title": "Wedding lyric poster", "via": "", "desc": "A lyric poster for Alin and Diogo’s wedding at Danson House, Bexleyheath (10.09.26): “How wonderful life is while you’re in the world” in script, the couple as angels on a cloud with a scannable Spotify code, and the venue below. Shown framed, plus an exploded view of the frame build.", "maxw": 1160, "ratio": "2000 / 1500", "alt": "Alin & Diogo: Wedding lyric poster, framed", "more": [{"img": "assets/3c292373356ca2d22acd2c5a46b35591.jpg", "ratio": "2400 / 1500", "alt": "Exploded view: backing board, poster, mount, glass and frame"}]}, {"img": "assets/d2c1f9a487e29b49c3ec9b95c901c3b8.jpg", "client": "Alin & Diogo", "title": "Wedding stationery", "via": "", "desc": "A full set of wedding-day print for Alin and Diogo at Gosfield Hall: an A1 welcome sign, order of events and table plan, plus menus, table names and photo-sharing QR cards, all in gold script with ornate corners.", "maxw": 1160, "ratio": "2000 / 1413", "alt": "Alin & Diogo: Wedding stationery", "more": [{"img": "assets/96adb4099af6b5acfc10d04d6d834c8c.jpg", "ratio": "2000 / 1413", "alt": "Find your seat table plan"}, {"img": "assets/609b7c1e44e951e6468f9eecd29314f6.jpg", "ratio": "1400 / 1983", "alt": "Order of events sign"}, {"img": "assets/cf2e901f04e04a4a30817d50cb7a6d27.jpg", "ratio": "1400 / 1980", "alt": "Wedding menu cards"}, {"img": "assets/ebed8aa3335b1e33bd79984cd2cda695.jpg", "ratio": "1400 / 1980", "alt": "Table name card"}, {"img": "assets/0427a953fe90ea377b9c5034c3d555a6.jpg", "ratio": "1400 / 1980", "alt": "Capture the love photo-sharing QR cards"}]}, {"img": "assets/76811106639bb45b36565b9995ecd4fe.jpg", "client": "Rachael & Mike Warren", "title": "Wedding lyric poster", "via": "", "desc": "A black-and-white first-dance poster for Rachael and Mike’s wedding at The Grand Hotel, Eastbourne (5 July 2025): their first dance framed in a gold wreath with “I wanna give you wild love”, a Spotify code, and the hotel rising out of the clouds. Two layouts, shown framed.", "maxw": 1160, "ratio": "2000 / 1500", "alt": "Rachael & Mike Warren: Wedding lyric poster, framed", "more": [{"img": "assets/d2a46de3d01c496e025af2129d59c482.jpg", "ratio": "2400 / 1500", "alt": "Exploded view: backing board, poster, mount, glass and frame"}, {"img": "assets/6667a53506c6d055c162c7a80a6d086d.jpg", "ratio": "2000 / 1500", "alt": "Second layout, framed"}]}, {"img": "assets/f1fa14244b7156907d5d4b5521eda7a6.jpg", "client": "William & Helen Gunn", "title": "Wedding present poster", "via": "", "desc": "A wedding-present poster for William and Helen Gunn, married at La Baronia, Spain (3 June 2023): soft pink gradient, geometric circles holding photos from the day, the lyric running down the centre and a Spotify code. Two photo versions, shown framed.", "maxw": 1160, "ratio": "2000 / 1500", "alt": "William & Helen Gunn: Wedding present poster, framed", "more": [{"img": "assets/51ea1d8496dbc26974f3ff935a26c070.jpg", "ratio": "2400 / 1500", "alt": "Exploded view: backing board, poster, mount, glass and frame"}, {"img": "assets/6fc37185098a64c00f80423027dec586.jpg", "ratio": "2000 / 1500", "alt": "Second photo version, framed"}]}, {"img": "assets/880081a27af303c0c698ecd9d47881d7.jpg", "client": "MyProtein", "title": "“Which states are the best at golf?” infographic", "via": "", "desc": "A long-form infographic for MyProtein ranking which US states are the best at golf, with tables and a colour-coded map.", "maxw": 440, "ratio": "1600 / 4707", "alt": "MyProtein: “Which states are the best at golf?” infographic", "more": []}, {"img": "assets/fda7db2d5548e3ad4c033f0309de147d.jpg", "client": "Wedding first dance", "title": "Lyrical poster", "via": "", "desc": "A framed lyric poster of a couple’s first dance song, with their photo set into a geometric layout.", "maxw": 1070, "ratio": "764 / 824", "alt": "Wedding first dance: Lyrical poster"}], "cats": [{"label": "Motion", "href": "othermotion.html", "cur": false}, {"label": "Websites", "href": "otherweb.html", "cur": false}, {"label": "PowerPoints", "href": "otherpowerpoint.html", "cur": false}, {"label": "Interactive PDFs", "href": "otheripdf.html", "cur": false}, {"label": "Socials", "href": "othersocial.html", "cur": false}, {"label": "Emails", "href": "otheremail.html", "cur": false}, {"label": "Posters", "href": "otherposters.html", "cur": true}, {"label": "Logo & artwork", "href": "otherlogos.html", "cur": false}, {"label": "Book covers", "href": "otherbooks.html", "cur": false}], "clients": ["MyProtein", "Wedding first dance"], "next": {"label": "Logo & artwork", "href": "otherlogos.html"}};
+    const D = {"items": [{"img": "assets/d2c1f9a487e29b49c3ec9b95c901c3b8.jpg", "client": "Alin & Diogo", "title": "Wedding stationery", "via": "", "desc": "A full set of wedding-day print for Alin and Diogo at Gosfield Hall: an A1 welcome sign, order of events and table plan, plus menus, table names and photo-sharing QR cards, all in gold script with ornate corners.", "maxw": 1160, "ratio": "2000 / 1413", "alt": "Alin & Diogo: Wedding stationery", "more": [{"img": "assets/96adb4099af6b5acfc10d04d6d834c8c.jpg", "ratio": "2000 / 1413", "alt": "Find your seat table plan"}, {"img": "assets/609b7c1e44e951e6468f9eecd29314f6.jpg", "ratio": "1400 / 1983", "alt": "Order of events sign"}, {"img": "assets/cf2e901f04e04a4a30817d50cb7a6d27.jpg", "ratio": "1400 / 1980", "alt": "Wedding menu cards"}, {"img": "assets/ebed8aa3335b1e33bd79984cd2cda695.jpg", "ratio": "1400 / 1980", "alt": "Table name card"}, {"img": "assets/0427a953fe90ea377b9c5034c3d555a6.jpg", "ratio": "1400 / 1980", "alt": "Capture the love photo-sharing QR cards"}]}, {"img": "assets/880081a27af303c0c698ecd9d47881d7.jpg", "client": "MyProtein", "title": "“Which states are the best at golf?” infographic", "via": "", "desc": "A long-form infographic for MyProtein ranking which US states are the best at golf, with tables and a colour-coded map.", "maxw": 440, "ratio": "1600 / 4707", "alt": "MyProtein: “Which states are the best at golf?” infographic", "more": []}, {"img": "assets/fda7db2d5548e3ad4c033f0309de147d.jpg", "client": "Wedding first dance", "title": "Lyrical poster", "via": "", "desc": "A framed lyric poster of a couple’s first dance song, with their photo set into a geometric layout.", "maxw": 1070, "ratio": "764 / 824", "alt": "Wedding first dance: Lyrical poster"}], "cats": [{"label": "Motion", "href": "othermotion.html", "cur": false}, {"label": "Websites", "href": "otherweb.html", "cur": false}, {"label": "PowerPoints", "href": "otherpowerpoint.html", "cur": false}, {"label": "Interactive PDFs", "href": "otheripdf.html", "cur": false}, {"label": "Socials", "href": "othersocial.html", "cur": false}, {"label": "Emails", "href": "otheremail.html", "cur": false}, {"label": "Posters", "href": "otherposters.html", "cur": true}, {"label": "Logo & artwork", "href": "otherlogos.html", "cur": false}, {"label": "Book covers", "href": "otherbooks.html", "cur": false}], "clients": ["MyProtein", "Wedding first dance"], "next": {"label": "Logo & artwork", "href": "otherlogos.html"}};
     const n = D.items.length;
     const items = D.items.map((it, i) => ({ ...it, hasVia: !!it.via, more: it.more || [], hasMore: !!(it.more && it.more.length), bg: 'background: ' + (i % 2 ? '#f6f5f3' : '#ffffff') }));
     const base = 'font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px; ';
