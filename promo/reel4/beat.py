@@ -1,4 +1,4 @@
-"""Sub-heavy electronic beat for showreel v4, 115 BPM, synthesized with numpy.
+"""Chill hop beat for showreel v4, 115 BPM, synthesized with numpy.
 Shape follows the reference: quiet intro, drop on beat 4, breakdown under the
 typed "I do..." lines (beats 32-38), re-drop on the wordmark, sparse outro.
 python3 beat.py out.wav"""
@@ -85,65 +85,91 @@ def impact(v=1.0):
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.5) * .8 + hp(rng.standard_normal(len(t))) * .1 * np.exp(-t * 4)) * v
 
 def hz(n): return 440 * 2 ** ((n - 69) / 12)
-# F minor: F1=29, Ab1=32, C2=36, Db2=37, Eb2=39
-ROOTS = [29, 29, 32, 27]  # F, F, Ab, Eb per bar
-CHORD = {29: [65, 68, 72], 32: [68, 72, 75], 27: [63, 67, 70]}
 
-# --- intro (0-4): pad, ticks as the letters pop, riser into the drop
-putm(pad([hz(n) for n in CHORD[29]], at(4) + .2, .45), 0, .8, .9)
-for i in range(15):
-    put(tick(.7), .06 + i * .115 * 1.0 + .12, .5 + .5 * (i % 2), 1 - .5 * (i % 2))
-put(riser(at(4), .8), 0)
-for b in (2, 3):
-    for p in range(4): put(hat(.25 + .15 * (p % 2 == 0)), at(b + p / 4), .6, .9)
+# ---- chill hop kit ----
+SW = 0.06  # heavy swing on the off 16ths
+def t16(b, p): return at(b + p / 4) + (SW if p % 2 else 0)
+def lpf(x, k): return np.convolve(x, np.ones(k) / k, 'same')
+def dkick(v=1.0):
+    t = tt(.35); f = 50 + 70 * np.exp(-t * 25)
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9)
+    return np.tanh(s * 1.5) * v * .8
+def dsnare(v=1.0):
+    t = tt(.3); n = lpf(rng.standard_normal(len(t)), 4) * .5
+    return (n * np.exp(-t * 16) + np.sin(2 * np.pi * 210 * t) * np.exp(-t * 28) * .5) * v * .6
+def dhat(v=1.0):
+    t = tt(.06); return lpf(hp(rng.standard_normal(len(t)), 2), 2) * .18 * np.exp(-t * 55) * v
+def rhodes(fs, d, v=1.0):
+    t = tt(d); s = np.zeros(len(t))
+    for f in fs:
+        s += np.sin(2 * np.pi * f * t + .6 * np.sin(2 * np.pi * f * t) * np.exp(-t * 5))  # bell-ish FM
+        s += .2 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 4)
+    env = np.minimum(1, t / .006) * np.exp(-t * 1.6) * np.minimum(1, (d - t) / .15)
+    return s / len(fs) * env * (1 + .2 * np.sin(2 * np.pi * 4.5 * t)) * v * .5
+def bassn(f, d, v=1.0):
+    t = tt(d); env = np.minimum(1, t / .01) * np.exp(-t * 2.2) * np.minimum(1, (d - t) / .04)
+    return (np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t)) * env * v * .55
+def pluck(f, v=1.0):
+    t = tt(.5); return np.sin(2 * np.pi * f * t) * np.exp(-t * 7) * .18 * v
 
-def groove(b0, b1, sparse=False):
+# jazzy progression, 2 beats each... one chord per bar: Fmaj9, Em7, Dm9, G13 (C major / D dorian feel)
+PROG = [([53, 57, 60, 64, 67], 41), ([52, 55, 59, 62, 66], 40), ([50, 53, 57, 60, 64], 38), ([55, 59, 62, 64, 69], 43)]
+
+def bar_chord(b): return PROG[(b // 4) % 4]
+
+def drums(b0, b1, full=True):
     for b in range(b0, b1):
-        bar = (b - b0) // 4; root = ROOTS[bar % 4]
-        if not sparse or b % 2 == 0:
-            put(kick(), at(b)); duck(at(b))
-        if b % 2 == 1: put(clap(.9), at(b), .95, 1)
+        bb = b % 4
+        put(dkick(), t16(b, 0)); duck(t16(b, 0), .5, .25) if bb in (0, 2) else None
+        if bb == 2 and full: put(dkick(.7), t16(b, 2))
+        if bb == 3 and full: put(dkick(.6), t16(b, 3))
+        if bb in (1, 3): put(dsnare(), t16(b, 0), .95, 1)
         for p in range(4):
-            if not sparse or p == 2:
-                put(hat(.65 if p == 2 else .35), at(b + p / 4) + (.012 if p % 2 else 0), .7, 1)
-        if b % 4 == 3: put(hat(.5, True), at(b + .5), .8, 1)
-        # sub: off-beat rolling pattern
-        for p, ln in ((0, .45), (.5, .2), (.75, .2)):
-            if sparse and p: continue
-            putm(sub(hz(root + 12), BEAT * ln, .9 if p == 0 else .7), at(b + p))
-        if b % 4 in (0, 2) and not sparse:
-            putm(stab([hz(n) for n in CHORD[root]], .25, .9), at(b + .5), .9, .6)
-            putm(stab([hz(n) for n in CHORD[root]], .25, .35), at(b + .5) + .25, .4, .9)
+            if full or p % 2 == 0: put(dhat(.8 if p == 0 else .5), t16(b, p), .7, 1)
+        if bb == 3 and full: put(dsnare(.2), t16(b, 3), .9, .9)
 
-# --- drop 4-32: strip, giant type, pixel m, 16 fast cuts, grid
-put(impact(1), at(4)); duck(at(4), .9, .4)
-groove(4, 32)
-for b in range(12, 28):  # a glitch blip on every cut
-    put(blip(hz(84 + (b * 5) % 12), 1), at(b), .7 if b % 2 else 1, 1 if b % 2 else .7)
-put(riser(at(2), .6), at(10))  # into the pixel m
-put(riser(at(1), .5), at(27))
-for i in range(24):  # grid tiles popping
-    put(tick(.5), at(28) + i * .038, .6 + .4 * (i % 2), 1 - .4 * (i % 2))
+def music(b0, b1, bass=True):
+    for b in range(b0, b1):
+        ch, root = bar_chord(b)
+        if b % 4 == 0:
+            putm(rhodes([hz(n) for n in ch], BEAT * 3.6, .9), t16(b, 0) + .02, 1, .75)
+        if b % 4 == 2:
+            putm(rhodes([hz(n) for n in ch[1:4]], BEAT * 1.4, .45), t16(b, 1), .7, 1)
+        if bass:
+            for p, ln in ((0, 1.2), (3, .6)):
+                putm(bassn(hz(root - 12 + (7 if p == 3 and b % 2 else 0)), BEAT * ln / (1 if p == 0 else 2), .9), t16(b, p))
 
-# --- breakdown 32-38: sub + ticks under the typing
-putm(pad([hz(n) for n in CHORD[32]], at(6), .5), at(32), .9, .8)
-groove(32, 38, sparse=True)
+# intro (0-4): filtered keys + crackle, ticks with the letters
+music(0, 4, bass=False)
+for i in range(15): put(tick(.45), .18 + i * .115, .5 + .5 * (i % 2), 1 - .5 * (i % 2))
+for b in (2, 3):
+    for p in range(4): put(dhat(.4), t16(b, p), .6, .9)
+# drums in at the drop
+drums(4, 32); music(4, 32)
+for b in range(12, 28):  # soft pluck on each fast cut, walking up the chord
+    ch, _ = bar_chord(b); putm(pluck(hz(ch[(b % 5)] + 12), .9), at(b), .7 if b % 2 else 1, 1 if b % 2 else .7)
+for i in range(24): put(tick(.35), at(28) + i * .038, .6 + .4 * (i % 2), 1 - .4 * (i % 2))
+# breakdown under the typing (32-38): keys + kick only
+drums(32, 38, full=False); music(32, 38)
 for b in range(33, 38):
-    for k in range(5): put(tick(.6), at(b) + k * .05, .7, .9)
-put(riser(at(2), .9), at(36))
+    for k in range(5): put(tick(.45), at(b) + k * .05, .7, .9)
+# back in on the wordmark (38-42)
+drums(38, 42); music(38, 42)
+# outro (42-48): keys ring out
+putm(rhodes([hz(n) for n in PROG[0][0]], BEAT * 6, .9), at(42), 1, .8)
+putm(bassn(hz(41 - 12), BEAT * 3, .8), at(42))
+for k in range(36): put(tick(.3), at(42) + k * .06, .7, .9)
 
-# --- re-drop on the wordmark 38-42
-put(impact(1.1), at(38)); duck(at(38), .9, .4)
-groove(38, 42)
-
-# --- outro 42-48: typed email, sparse, then out
-putm(pad([hz(n) for n in CHORD[29]], at(6), .45), at(42), .8, .9)
-put(kick(.8), at(42)); putm(sub(hz(29 + 12), at(1.5), .4), at(42))
-for k in range(36): put(tick(.45), at(42) + k * .06, .7, .9)
-putm(stab([hz(n) for n in CHORD[29]], .6, .8), at(44), .8, .8)
+# vinyl crackle + hiss over everything
+n = int(SR * TOTAL * BEAT)
+crk = np.zeros(N)
+idx = rng.integers(0, n, 900); crk[idx] = rng.uniform(-.25, .25, 900)
+crk = lpf(crk, 3) + lpf(rng.standard_normal(N), 6) * .006
+L += crk; R += np.roll(crk, 37)
 
 mix = np.stack([L + LM * SC, R + RM * SC], 1)
 mix = mix[: int(SR * TOTAL * BEAT)]
+mix = np.stack([lpf(mix[:, 0], 3), lpf(mix[:, 1], 3)], 1)
 f = int(SR * 1.5); mix[-f:] *= np.linspace(1, 0, f)[:, None]
 mix = np.tanh(mix / np.abs(mix).max() * 1.8) / np.tanh(1.8) * .89
 with wave.open(sys.argv[1], 'wb') as w:
