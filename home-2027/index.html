@@ -822,7 +822,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   }
   function liftPlay(now){
     if (!liftT0) liftT0 = now;
-    const t = rm.matches ? 1 : Math.min(1, (now - liftT0)/(1500*Math.max(.35, Math.abs(liftGoal - liftFromPos))));
+    const t = rm.matches ? 1 : Math.min(1, (now - liftT0)/((liftGoal ? 1500 : 1700)*Math.max(.35, Math.abs(liftGoal - liftFromPos))));
     liftPos = t === 1 ? liftGoal : liftFromPos + (liftGoal - liftFromPos)*(t*t*(3 - 2*t));
     liftDraw();
     liftRaf = t === 1 ? 0 : requestAnimationFrame(liftPlay);
@@ -877,16 +877,30 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
     fly = {el, lt:el.lastChild, an};
     flyClip(); flyRest(); if (!quiet) nameAuto();
   }
+  // Going down it leaves at once. Coming back it waits until the page has stopped at the very top (no finger down, no bounce), then comes down slowly.
+  let backT = 0, fingers = 0;
+  if (AUTO) for (const t of ['touchstart', 'touchend', 'touchcancel']) addEventListener(t, e => { fingers = e.touches.length; nameAuto(); }, {passive:true});
   function nameAuto(){
     if (!fly) return;
     flyClip();
-    const on = moved ? scrollY > 2 : scrollY > 6;
-    if (on === moved) return;
-    if (on && fly.an[0].playState !== 'running') nameFlyInit(true); // the logo may have changed size since, once its font loaded
+    clearTimeout(backT);
+    if (!moved) { if (scrollY > 8) nameGo(true); }
+    else if (scrollY <= 1) backT = setTimeout(nameBack, 160);
+  }
+  function nameBack(){
+    if (!moved || fingers || Math.abs(scrollY) > 1) return; // the next scroll or touch asks again
+    if (fly.an[0].playState === 'running') { backT = setTimeout(nameBack, 120); return; }
+    nameGo(false);
+  }
+  function nameGo(on){
+    const idle = fly.an[0].playState !== 'running';
+    if (on && idle) nameFlyInit(true); // the logo may have changed size since, once its font loaded
     moved = on; liftAuto(on ? 1 : 0);
+    // played backwards, this curve starts gently and lands softly
+    if (idle) for (const a of fly.an) a.effect.updateTiming({easing: on ? 'cubic-bezier(.55,0,.15,1)' : 'cubic-bezier(.8,0,.6,1)'});
     for (const n of cxNames) n.style.visibility = 'hidden';
     root.style.setProperty('--lo', 0); fly.el.style.visibility = 'visible';
-    fly.an.forEach(a => { a.playbackRate = on ? 1 : -1; a.play(); });
+    fly.an.forEach(a => { a.updatePlaybackRate(on ? 1 : -.55); a.play(); });
   }
   function nameFrame(){
     if (!NM) return;
