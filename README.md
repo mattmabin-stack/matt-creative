@@ -29,3 +29,7 @@ python3 tools/build.py
 ```
 
 `tools/dc-lite.js` is a small runtime that lets the pages run outside the canvas (the work filter, the other-work galleries and the TMG before/after slider).
+
+## The 2027 home page
+
+`home-2027/` is the new home page: plain HTML, no build step needed to edit it. `index.html` is the page, `content.js` holds the case studies and Other work, `img/` holds the pictures, videos and head-lift frames, and the CV is the PDF beside them. `tools/build.py` copies it to `docs/2027/`, so it sits at `/2027/` on the site and leaves the current home page as it is.
