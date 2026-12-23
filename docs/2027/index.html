@@ -497,8 +497,8 @@ html.csx .cs article.on>:nth-child(n+6){transition-delay:.94s}
 @media(prefers-reduced-motion:reduce){.cs,.cs article>*{transition:none!important}}
 @media(max-width:940px){.links{gap:16px;font-size:14px}}
 .links a{white-space:nowrap}
-/* About me: words and jobs on the left, the CV itself on the right */
-.me{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,7vw,112px);align-items:center}
+/* About me: words on the left, jobs and the CV link on the right */
+.me{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,7vw,112px);align-items:end}
 .me h2{margin-bottom:clamp(24px,3vw,36px)}
 .me p{margin:0 0 16px;max-width:34em;color:var(--soft);transition:color .9s}
 .me p.big{font:500 clamp(20px,2vw,25px)/1.35 Inter,sans-serif;letter-spacing:-.017em;color:var(--ink);margin-bottom:22px}
@@ -508,13 +508,49 @@ html.csx .cs article.on>:nth-child(n+6){transition-delay:.94s}
 .me-x dd{margin:0;font-size:15px;color:var(--soft);text-align:right}
 .me-b{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .me-b span{font-size:14px;color:var(--soft)}
-.me-cv{display:block;justify-self:center;width:min(100%,440px)}
-.me-cv img{width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px rgba(20,10,0,.07),0 30px 60px -12px rgba(20,10,0,.28);transform:rotate(2.5deg);transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s}
-.me-cv:hover img,.me-cv:focus-visible img{transform:translateY(-8px)}
-html.dark .me-cv img{box-shadow:0 30px 70px rgba(0,0,0,.6)}
-.me-cv:focus-visible{outline:3px solid var(--or);outline-offset:12px;border-radius:6px}
-@media(max-width:860px){.me{grid-template-columns:minmax(0,1fr)}.me-cv{width:min(86%,380px)}}
-@media(prefers-reduced-motion:reduce){.me-cv img{transition:none}}
+@media(max-width:860px){.me{grid-template-columns:minmax(0,1fr);gap:8px}}
+/* orange touches */
+:root{--ort:#C2440E}html.dark{--ort:#FF8A4C}
+::selection{background:var(--or);color:#0B0A0F}
+.ol{display:block;width:28px;height:28px;fill:none;stroke:var(--or);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.does .ol{width:34px;height:34px;stroke-width:1.5;margin-bottom:clamp(18px,2.2vw,30px)}
+.does div:hover .ol,.cvl:hover .ol{stroke:#FF4D7E}
+.card .go{position:absolute;right:18px;top:18px;width:24px;height:24px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.card:hover .go{transform:translate(3px,-3px)}
+#grid .txt{padding-right:52px}
+.hl{background:linear-gradient(var(--or),var(--or)) 0 100%/100% 2px no-repeat;padding-bottom:1px}
+.me-x em{font-style:normal;color:var(--ort)}
+.me-r .me-x{margin:0 0 20px}
+.cvl{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
+.cvl b{font:500 17px Inter,sans-serif;background:linear-gradient(var(--or),var(--or)) 0 100%/100% 2px no-repeat;padding-bottom:3px}
+.cvl:focus-visible{outline:3px solid var(--or);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.card .go{transition:none}}
+/* phone menu: slides in from the right and fills the screen */
+.brg{display:none;flex-direction:column;justify-content:center;align-items:flex-end;gap:7px;width:44px;height:44px;padding:0 10px 0 0;margin-right:-10px;border:0;background:none;color:var(--ink);cursor:pointer}
+.brg i{display:block;height:2px;width:26px;border-radius:2px;background:currentColor}
+.brg i:last-child{width:17px;background:var(--or)}
+.mn{position:fixed;inset:0;z-index:39;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);visibility:hidden;clip-path:inset(0 0 0 100%);transition:clip-path .55s cubic-bezier(.7,0,.3,1),visibility 0s .55s}
+html.mnx .mn{visibility:visible;clip-path:inset(0);transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s}
+html.mnx body{overflow:hidden}
+.mn>*{position:relative;padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}
+.mn-t{flex:none;display:flex;align-items:center;justify-content:space-between;height:72px}
+.mn-x{position:relative;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--ink);cursor:pointer}
+.mn-x i{position:absolute;left:8px;top:21px;width:28px;height:2px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+.mn-x i:last-child{background:var(--or);transform:rotate(-45deg)}
+.mn-l{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding-top:16px;padding-bottom:16px}
+.mn-l a{display:block;padding:.13em 0;font:800 clamp(38px,min(13vw,8.4svh),76px)/1 "Inter Tight",sans-serif;letter-spacing:-.045em;text-decoration:none}
+.mn-l a:hover,.mn-l a:active{color:var(--or)}
+.mn-f{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding-top:12px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.mn-f a,.mn-f button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:500 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.mn .mn-g{position:absolute;inset:0;padding:0;overflow:hidden;pointer-events:none;background:radial-gradient(90% 34% at 78% 100%,rgba(255,107,44,.42),rgba(255,77,126,.16) 55%,transparent)}
+.mn-g i{position:absolute;top:0;width:2px;height:var(--h);left:var(--x);background:linear-gradient(to bottom,rgba(255,107,44,0),#FF6B2C);box-shadow:0 0 14px rgba(255,107,44,.55);transform:scaleY(0);transform-origin:top}
+html.mnx .mn-g i{transform:none;transition:transform 1s cubic-bezier(.2,.7,.2,1) var(--d)}
+.mn-l a,.mn-f{opacity:0;transform:translateX(36px)}
+html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s ease var(--d,.55s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,.55s),color .2s}
+.brg:focus-visible,.mn a:focus-visible,.mn button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media(max-width:760px){.nav .wrap{grid-template-columns:1fr auto auto;gap:14px}.brg{display:flex}.nav #mode{width:44px;padding:0;justify-content:center}.nav #modeLbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.nav .brg{opacity:0;transition:opacity .7s ease .1s}html.ld2 .nav .brg{opacity:1}
+@media(prefers-reduced-motion:reduce){.nav .brg{opacity:1;transition:none}.mn,.mn *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -523,8 +559,15 @@ html.dark .me-cv img{box-shadow:0 30px 70px rgba(0,0,0,.6)}
     <nav class="links" aria-label="Main"><a href="#me">About</a><a href="#work">Work</a><a href="#about">What I do</a><a href="#contact">Contact</a></nav>
     <a class="logo" id="logo" href="#top" aria-label="mattmabin."><b>m</b><b class="att">att</b><span class="mb">mabin</span><span class="dot"></span></a>
     <button id="mode" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"><i></i><i></i><i></i></span><span id="modeLbl">Dark mode</span></button>
+    <button class="brg" id="brg" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="mn"><i></i><i></i></button>
   </div>
 </header>
+<div class="mn" id="mn" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mn-g" aria-hidden="true"><i style="--x:66%;--h:30%;--d:.35s"></i><i style="--x:74%;--h:62%;--d:.45s"></i><i style="--x:82%;--h:44%;--d:.55s"></i></div>
+  <div class="mn-t"><a class="logo open" href="#top" aria-label="mattmabin."><b>m</b><b class="att">att</b><span class="mb">mabin</span><span class="dot"></span></a><button class="mn-x" id="mnX" type="button" aria-label="Close menu"><i></i><i></i></button></div>
+  <nav class="mn-l" aria-label="Menu"><a href="#me" style="--d:.25s">About</a><a href="#work" style="--d:.31s">Work</a><a href="#other" style="--d:.37s">Other work</a><a href="#about" style="--d:.43s">What I do</a><a href="#contact" style="--d:.49s">Contact</a></nav>
+  <div class="mn-f"><a href="mailto:matt.mabin@gmail.com">matt.mabin@gmail.com</a><button id="mnM" type="button"><span class="ico" aria-hidden="true"><i></i><i></i><i></i></span><span id="mnMl">Dark mode</span></button></div>
+</div>
 
 <main id="top">
 <section class="hero" id="hero">
@@ -575,17 +618,18 @@ html.dark .me-cv img{box-shadow:0 30px 70px rgba(0,0,0,.6)}
   <div class="wrap me">
     <div class="me-t rv">
       <h2>About me</h2>
-      <p class="big">I’m Matt, an easy-going senior graphic designer from Caterham. I’ve been in the design industry for more than ten years.</p>
+      <p class="big">I’m Matt, an easy-going senior graphic designer from Caterham. I’ve been in the design industry for <span class="hl">more than ten years</span>.</p>
       <p>I’ve handled every kind of project, from crafting motion graphics to perfecting PowerPoint decks. I love the challenge in every corner of design.</p>
       <p>Outside design I’ve played hockey for a good 25 years (astro, not ice, I can’t skate well). When it’s time to chill I’m a bit of a gaming nerd, a fascination from childhood that ultimately led me into design.</p>
+    </div>
+    <div class="me-r rv">
       <dl class="me-x">
-        <div><dt>Wizzard</dt><dd>May 2024 – Present</dd></div>
-        <div><dt>Freelance</dt><dd>Jan 2021 – Present</dd></div>
+        <div><dt>Wizzard</dt><dd>May 2024 – <em>Present</em></dd></div>
+        <div><dt>Freelance</dt><dd>Jan 2021 – <em>Present</em></dd></div>
         <div><dt>Fourleaf</dt><dd>May 2014 – Dec 2020</dd></div>
       </dl>
-      <div class="me-b"><a class="btn p cvdl" href="Matt-Mabin-CV-2027.pdf" download="Matt-Mabin-CV-2027.pdf">Download my CV</a><span id="cvMsg" role="status">PDF, one page</span></div>
+      <div class="me-b"><a class="cvl cvdl" href="Matt-Mabin-CV-2027.pdf" download="Matt-Mabin-CV-2027.pdf"><svg class="ol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg><b>Download my CV</b></a><span id="cvMsg" role="status">PDF, one page</span></div>
     </div>
-    <a class="me-cv rv cvdl" href="Matt-Mabin-CV-2027.pdf" download="Matt-Mabin-CV-2027.pdf" aria-label="Download my CV"><img src="img/cv-2027.webp" width="1000" height="1414" alt="" loading="lazy"></a>
   </div>
 </section>
 
@@ -650,17 +694,18 @@ html.dark .me-cv img{box-shadow:0 30px 70px rgba(0,0,0,.6)}
     ['lodresso','Motion','Ergonomic Solutions × Lodresso','ISE 2026 kiosk screens']
   ];
   const does = [['Pitch decks','PowerPoint and Keynote'],['Motion','Explainers and event video'],['Websites','Design and build'],['Brand','Logos and guidelines'],['Reports','Print and interactive PDF'],['Campaigns','Ads and social']];
+  const doesI = ['M3 4h18v12H3zM12 16v4M8 20h8M8 12V9M12 12V7M16 12v-2','M3 5h18v14H3zM10 9v6l5-3z','M3 4h18v16H3zM3 9h18M6 6.5h2','M4 20l1-5L16 4l4 4L9 19zM13 7l4 4','M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6','M4 10v4h3l9 5V5L7 10zM19.5 9.5v5M8 14.5V20h3v-4'];
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const bx = f => 28 + (f.split('').reduce((a,c) => a + c.charCodeAt(0), 0) * 37) % 44;
   const beamLines = () => Array.from({length:7}, () => `<i style="left:${(Math.random()*94).toFixed(1)}%;width:${[1.5,2,2,2.5,3][Math.floor(Math.random()*5)]}px;--dl:${(Math.random()*.25).toFixed(2)}s;--d:${(1.8+Math.random()*2).toFixed(2)}s"></i>`).join('');
   document.getElementById('grid').innerHTML = work.map(([f,t,h,s,x]) =>
-    `<a class="card rv" href="#work" data-k="${f}" style="--bx:${bx(f)}%"><span class="halo"></span><span class="fr"><i></i><i></i><i></i><i></i></span><div class="pic"><img src="img/${f}.${x||'jpg'}" alt="${esc(h)}: ${esc(s)}" loading="lazy"></div><div class="txt"><div class="tag">${esc(t)}</div><h3>${esc(h)}</h3><div class="sub">${esc(s)}</div></div></a>`).join('');
+    `<a class="card rv" href="#work" data-k="${f}" style="--bx:${bx(f)}%"><span class="halo"></span><span class="fr"><i></i><i></i><i></i><i></i></span><div class="pic"><img src="img/${f}.${x||'jpg'}" alt="${esc(h)}: ${esc(s)}" loading="lazy"></div><div class="txt"><svg class="ol go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><div class="tag">${esc(t)}</div><h3>${esc(h)}</h3><div class="sub">${esc(s)}</div></div></a>`).join('');
   document.querySelectorAll('#grid .card').forEach((c,i) => c.style.setProperty('--fd', (i%3*0.14)+'s'));
   const OTHER = window.OTHER || [], CASES = window.CASES || {};
   document.getElementById('ogrid').innerHTML = OTHER.map(o =>
     `<a class="card rv" href="#other" data-o="${o.k}" style="--bx:${bx(o.k)}%"><span class="halo"></span><span class="fr"><i></i><i></i><i></i><i></i></span><div class="pic"><img src="${o.cover}" alt="${esc(o.cat)}: ${esc(o.sub)}" loading="lazy"></div><div class="txt"><span class="cnt">${o.items.length} ${o.items.length === 1 ? 'piece' : 'pieces'}</span><div class="tag">Other work</div><h3>${esc(o.cat)}</h3><div class="sub">${esc(o.sub)}</div></div></a>`).join('');
   document.querySelectorAll('#ogrid .card').forEach((c,i) => c.style.setProperty('--fd', (i%4*0.1)+'s'));
-  document.getElementById('does').innerHTML = does.map(([a,b], i) => `<div><em>${String(i+1).padStart(2,'0')}</em>${esc(a)}<span>${esc(b)}</span></div>`).join('');
+  document.getElementById('does').innerHTML = does.map(([a,b], i) => `<div><svg class="ol" viewBox="0 0 24 24" aria-hidden="true"><path d="${doesI[i]}"/></svg>${esc(a)}<span>${esc(b)}</span></div>`).join('');
 
   const root = document.documentElement, hero = document.getElementById('hero'), mtn = document.getElementById('mtn'), mtnbw = document.getElementById('mtnbw');
   const beams = document.getElementById('beams'), canvas = document.getElementById('smoke'), ctx = canvas.getContext('2d');
@@ -773,15 +818,31 @@ html.dark .me-cv img{box-shadow:0 30px 70px rgba(0,0,0,.6)}
   // parallax: layers drift with the mouse and scroll, nearer layers more
   const ptm = document.getElementById('ptm'), cxNames = [...document.querySelectorAll('.cx-name')], cxTop = document.querySelector('.cx-top'), cxRule = document.querySelector('.cx-rule'), logoEl = document.getElementById('logo'), cxFacts = document.querySelector('.cx-facts');
   let NM = null;
-  // head lift: the frames of the Gemini video (img/lift2/00-38.webp, upscaled 1.5x), moved by the scroll. The playhead glides to its target. Head down to head up. He blinked in 01-15 of the video, so those frames carry his open eyes from frames 00 and 20.
+  // head lift: the frames of the Gemini video (img/lift2/00-38.webp, upscaled 1.5x), moved by the scroll. On phones and tablets (AUTO) it plays by itself once the page moves, from smaller frames (img/lift-s), and nothing is pinned with scripts there because that jitters on touch screens. Head down to head up. He blinked in 01-15 of the video, so those frames carry his open eyes from frames 00 and 20.
   const liftC = document.getElementById('ptLift'), liftX = liftC.getContext('2d'), liftFrom = 0, liftN = 39, liftF = [];
-  let liftGoal = 0, liftPos = 0, liftShown = -1, liftRaf = 0;
+  const AUTO = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
+  if (AUTO) { liftC.width = 716; liftC.height = 1070; root.classList.add('auto'); }
+  let liftGoal = 0, liftPos = 0, liftShown = -1, liftRaf = 0, liftFromPos = 0, liftT0 = 0, liftReady = !AUTO, moved = false;
   function liftDraw(){
-    let i = Math.round(liftPos*(liftN - 1));
-    while (i > 0 && !liftF[i]) i--;
-    if (i !== liftShown && liftF[i]) { liftX.drawImage(liftF[i], 0, 0); liftShown = i; }
-    ptm.style.filter = liftPos > 0.005 ? `brightness(${(1 + liftPos*0.08).toFixed(3)})` : '';
+    const x = liftPos === liftGoal ? Math.round(liftPos*(liftN - 1)) : liftPos*(liftN - 1);
+    let i = Math.floor(x), f = Math.round((x - i)*20)/20;
+    while (i > 0 && !liftF[i]) { i--; f = 0; }
+    if (i + f !== liftShown && liftF[i]) {
+      liftX.drawImage(liftF[i], 0, 0, liftC.width, liftC.height);
+      // blend towards the next frame, so 39 frames move smoothly on a 60 or 120 Hz screen
+      if (f && liftF[i+1]) { liftX.globalAlpha = f; liftX.drawImage(liftF[i+1], 0, 0, liftC.width, liftC.height); liftX.globalAlpha = 1; }
+      liftShown = i + f;
+    }
+    if (!AUTO) ptm.style.filter = liftPos > 0.005 ? `brightness(${(1 + liftPos*0.08).toFixed(3)})` : '';
   }
+  function liftPlay(now){
+    if (!liftT0) liftT0 = now;
+    const t = rm.matches ? 1 : Math.min(1, (now - liftT0)/(1500*Math.max(.35, Math.abs(liftGoal - liftFromPos))));
+    liftPos = t === 1 ? liftGoal : liftFromPos + (liftGoal - liftFromPos)*(t*t*(3 - 2*t));
+    liftDraw();
+    liftRaf = t === 1 ? 0 : requestAnimationFrame(liftPlay);
+  }
+  function liftAuto(v){ liftGoal = v; if (!liftReady) return; cancelAnimationFrame(liftRaf); liftFromPos = liftPos; liftT0 = 0; liftRaf = requestAnimationFrame(liftPlay); }
   function liftStep(){
     const d = liftGoal - liftPos;
     liftPos = Math.abs(d) < 0.002 || rm.matches ? liftGoal : liftPos + d*0.16;
@@ -789,7 +850,8 @@ html.dark .me-cv img{box-shadow:0 30px 70px rgba(0,0,0,.6)}
     liftRaf = liftPos === liftGoal ? 0 : requestAnimationFrame(liftStep);
   }
   function liftTo(v){ liftGoal = v; if (!liftRaf && v !== liftPos) liftRaf = requestAnimationFrame(liftStep); }
-  for (let i = 0; i < liftN; i++) { const m = new Image(); m.src = `img/lift2/${String(i + liftFrom).padStart(2,'0')}.webp`; m.decode().then(() => { liftF[i] = m; liftDraw(); }, () => {}); }
+  Promise.all(Array.from({length:liftN}, (_, i) => { const m = new Image(); m.src = `img/${AUTO ? 'lift-s' : 'lift2'}/${String(i + liftFrom).padStart(2,'0')}.webp`; return m.decode().then(() => { liftF[i] = m; if (!AUTO || !i) liftDraw(); }, () => {}); }))
+    .then(() => { if (!AUTO) return; liftReady = true; if (liftGoal !== liftPos) liftAuto(liftGoal); });
   const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
   const clamp01 = v => Math.max(0, Math.min(1, v));
   function nameMeasure(){
@@ -798,10 +860,27 @@ html.dark .me-cv img{box-shadow:0 30px 70px rgba(0,0,0,.6)}
     root.style.setProperty('--nf', (narrow ? W*0.17 : W*0.125)+'px');
     const n = cxNames[0];
     NM = { w:n.offsetWidth, h:n.offsetHeight, top:n.offsetTop, g:narrow ? 0 : Math.max(0, (W - Math.max(24, W*0.03)*2 - n.offsetWidth)/2) };
+    // on phones the name glides down to just above the facts, clear of his face
+    if (AUTO) { NM.dy = Math.max(0, narrow ? cxFacts.offsetTop - NM.top - NM.h - 6 : Math.min(H*0.27, cxFacts.offsetTop - NM.top - NM.h - 24)); NM.x = (W - NM.w)/2; for (const n of cxNames) n.style.transition = 'none'; nameAuto(true); return; }
     nameFrame();
+  }
+  function nameAuto(force){
+    if (!NM) return;
+    const sy = scrollY, on = moved ? sy > 1 : sy > 6;
+    root.style.setProperty('--lo', sy > NM.top + (moved ? NM.dy : 0) + 6 ? 1 : 0);
+    if (on === moved && !force) return;
+    if (on !== moved) { moved = on; liftAuto(on ? 1 : 0); }
+    for (const n of cxNames) {
+      if (!force) n.style.transition = 'transform 1.1s cubic-bezier(.45,0,.15,1), color .9s';
+      n.style.transform = `translate3d(${NM.x.toFixed(1)}px,${on ? NM.dy.toFixed(1) : 0}px,0)`;
+      const g = on ? 0 : NM.g, [a,b] = n.children;
+      a.style.transition = b.style.transition = force ? 'none' : 'transform 1.1s cubic-bezier(.45,0,.15,1)';
+      a.style.transform = `translateX(${-g}px)`; b.style.transform = `translateX(${g}px)`;
+    }
   }
   function nameFrame(){
     if (!NM) return;
+    if (AUTO) return nameAuto();
     const sy = scrollY, P1 = H*0.22, P2 = H*0.6;
     const e1 = ease(clamp01(sy/P1)), q = clamp01((sy - P1)/(P2 - P1)), e2 = ease(q);
     const lr = logoEl.getBoundingClientRect();
@@ -830,7 +909,7 @@ html.dark .me-cv img{box-shadow:0 30px 70px rgba(0,0,0,.6)}
   }
   function kick(){ if (!praf && !rm.matches) praf = requestAnimationFrame(para); }
   addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; tx = e.clientX/innerWidth*2 - 1; ty = e.clientY/innerHeight*2 - 1; kick(); }, {passive:true});
-  addEventListener('scroll', () => { if (!rm.matches && scrollY < H*1.2) para(); }, {passive:true});
+  if (!AUTO) addEventListener('scroll', () => { if (!rm.matches && scrollY < H*1.2) para(); }, {passive:true});
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= .1){ e.target.classList.add('seen'); if (!e.target.classList.contains('card')) io.unobserve(e.target); } else if (!e.isIntersecting && e.target.classList.contains('card')) e.target.classList.remove('seen'); }), {threshold:[0,.12]});
   document.querySelectorAll('.burst').forEach(b => {
@@ -987,6 +1066,28 @@ html.dark .me-cv img{box-shadow:0 30px 70px rgba(0,0,0,.6)}
   if (saved === 'dark') setMode(true);
   setTimeout(() => beams.classList.add('on'), 1000);
 }
+</script>
+<script>
+(() => {
+  // phone menu
+  const root = document.documentElement, mn = document.getElementById('mn'), brg = document.getElementById('brg');
+  const mode = document.getElementById('mode'), lbl = document.getElementById('modeLbl'), lbl2 = document.getElementById('mnMl');
+  const rest = ['nav', 'top', 'contact'].map(i => document.getElementById(i));
+  const set = (on, focus = true) => {
+    root.classList.toggle('mnx', on);
+    brg.setAttribute('aria-expanded', on);
+    rest.forEach(e => { e.inert = on; });
+    if (on) document.getElementById('mnX').focus({preventScroll:true}); else if (focus) brg.focus({preventScroll:true});
+  };
+  brg.addEventListener('click', () => set(true));
+  document.getElementById('mnX').addEventListener('click', () => set(false));
+  mn.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) set(false, false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('mnx')) set(false); });
+  matchMedia('(min-width:761px)').addEventListener('change', e => { if (e.matches && root.classList.contains('mnx')) set(false, false); });
+  document.getElementById('mnM').addEventListener('click', () => mode.click());
+  const same = () => { lbl2.textContent = lbl.textContent; };
+  new MutationObserver(same).observe(lbl, {childList:true, characterData:true, subtree:true}); same();
+})();
 </script>
 </body>
 </html>
