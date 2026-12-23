@@ -189,33 +189,7 @@ html:not([data-idea="4"]) .burst{display:none}
 .card:hover{transform:translateY(-6px)}
 /* project view */
 main,footer{transition:transform .7s cubic-bezier(.7,0,.3,1),filter .7s ease,opacity .7s ease}
-html.pv main,html.pv footer{transform:translateY(-40px);filter:blur(10px);opacity:.25;pointer-events:none}
-.pv-o{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:clamp(16px,5vw,72px);visibility:hidden;}
-html.pv .pv-o{visibility:visible;transition:none}
-.pv-o .bd{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 70%,transparent);opacity:0;transition:opacity .6s ease .3s}
-html.pv .pv-o .bd{opacity:1;transition-delay:0s}
-.pv-b{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(16px,2.4vw,32px);width:min(1180px,100%);max-height:100%}
-.pv-b .im{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;clip-path:inset(49.6% 0 49.6% 0 round 16px);transform:scaleX(.4);transition:clip-path .55s cubic-bezier(.7,0,.3,1),transform .45s cubic-bezier(.7,0,.3,1) .45s}
-.pv-b .im img{display:block;width:100%;height:100%;object-fit:cover}
-html.pv.pvin .pv-b .im{transform:none;clip-path:inset(0 0 0 0 round 16px);transition:transform .45s cubic-bezier(.7,0,.3,1) .35s,clip-path .8s cubic-bezier(.7,0,.3,1) .75s}
-.pv-b .pn{position:relative;border-radius:16px;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);clip-path:inset(0 100% 0 0 round 16px);opacity:0;transition:clip-path .5s cubic-bezier(.7,0,.3,1),opacity .2s ease .3s}
-html.pv.pvin .pv-b .pn{clip-path:inset(0 0 0 0 round 16px);opacity:1;transition:clip-path .8s cubic-bezier(.7,0,.3,1) 1.2s,opacity 0s 1.2s}
-.pv-b .pn .fr{position:absolute;inset:0;border:1px solid var(--line);border-radius:16px;pointer-events:none}
-.pv-b .pn .gd{position:absolute;right:-12%;top:50%;width:70%;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;transform:translateY(-50%) scale(.6);opacity:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .6s}
-html.pv.pvin .pv-b .pn .gd{transform:translateY(-50%);opacity:1;transition-delay:1.5s}
-.pv-b .pn>:not(.fr):not(.gd){position:relative;opacity:0;transform:translateY(18px);transition:opacity .3s,transform .3s}
-html.pv.pvin .pv-b .pn>:not(.fr):not(.gd){opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-html.pv.pvin .pv-b .pn>:nth-child(3){transition-delay:1.65s}
-html.pv.pvin .pv-b .pn>:nth-child(4){transition-delay:1.75s}
-html.pv.pvin .pv-b .pn>:nth-child(5){transition-delay:1.85s}
-html.pv.pvin .pv-b .pn>:nth-child(6){transition-delay:1.95s}
-.pv-b h3{font:800 clamp(32px,4vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:10px 0 12px}
-.pv-b .sub{color:var(--soft);font-size:17px;margin:0 0 28px}
-.pv-x{position:absolute;top:-14px;right:-14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 22px/1 Inter,sans-serif;cursor:pointer;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s}
-html.pv.pvin .pv-x{opacity:1;transform:none;transition:opacity .4s ease 1.9s,transform .5s cubic-bezier(.2,.7,.2,1) 1.9s}
-.pv-x:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-@media(max-width:760px){.pv-b{grid-template-columns:1fr}.pv-b .pn{clip-path:inset(0 0 100% 0 round 16px)}}
-@media(prefers-reduced-motion:reduce){.card .pic,.card .txt>*,.card .fr i,.pv-b *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.card .pic,.card .txt>*,.card .fr i{transition:none!important}}
 
 /* centred home layout + staged load-in (ref: object first, then logo, nav, title) */
 .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr}
@@ -431,8 +405,11 @@ html.dark .fx-w{opacity:.17}
 .ogrid .card .cnt{position:absolute;right:18px;top:20px;font:500 11px "IBM Plex Mono",monospace;color:var(--soft)}
 .card .txt{position:relative}
 /* case study / category view */
-.cs{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .8s cubic-bezier(.7,0,.3,1),visibility 0s .8s}
-html.csx .cs{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.7,0,.3,1),visibility 0s}
+.cs{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transition:opacity .38s ease,visibility 0s .4s}
+html.csx .cs{visibility:visible;opacity:1;transition:opacity .4s ease,visibility 0s}
+footer.fxs{overflow-x:clip}/* its wide glow made the page wider than a phone screen */
+.cs-fly{position:fixed;z-index:61;border-radius:16px;overflow:hidden;transform-origin:0 0;will-change:transform;pointer-events:none}
+.cs-fly img{display:block;width:100%;height:100%;object-fit:cover}
 html.csx body{overflow:hidden}
 .cs::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
 .cs-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:16px;height:72px;padding:0 clamp(16px,4vw,40px);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -450,14 +427,18 @@ html.csx body{overflow:hidden}
 .cs .facts span{display:block;font:500 11px "IBM Plex Mono",monospace;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
 .cs .facts b{font-weight:500;font-size:15px;line-height:1.4}
 .cs figure{margin:0}
-.cs .hero{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.cs .hero img{display:block;width:100%;height:auto}
+.cs .ch{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.cs .ch h1{font-size:clamp(40px,4.8vw,72px)}
+.cs .lead-im{border-radius:16px;overflow:hidden;background:var(--card)}
+.cs .lead-im img{display:block;width:100%;height:auto}
+.cs article{padding-top:clamp(16px,4vw,56px)}
+@media(max-width:760px){.cs .ch{grid-template-columns:1fr}}
 .cs .blk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(24px,5vw,80px);padding:clamp(56px,8vw,112px) 0 0}
 .cs .blk h2{font-size:clamp(28px,3.4vw,44px)}
 .cs .blk h2::first-letter{color:inherit}
 .cs .blk .tx p{font-size:17px;line-height:1.65;margin:0 0 1em;max-width:40em}
 .cs .blk .tx h3{font:700 20px/1.2 "Inter Tight",sans-serif;margin:1.4em 0 .5em}
-.cs .media{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.cs .media{grid-column:1/-1;display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
 .cs .media.one{grid-template-columns:1fr}
 .cs .media figure{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .cs .media img,.cs .media video{display:block;width:100%;height:auto}
@@ -485,14 +466,14 @@ html.csx body{overflow:hidden}
 .cs .nx i{position:absolute;left:0;right:0;bottom:0;height:60%;pointer-events:none;background:radial-gradient(60% 100% at 50% 100%,rgba(255,107,44,.35),transparent 70%);opacity:.0;transition:opacity .6s}
 .cs .nx:hover i{opacity:1}
 /* rise in */
-.cs article>*{opacity:0;transform:translateY(28px)}
-html.csx .cs article.on>*{opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-html.csx .cs article.on>:nth-child(1){transition-delay:.55s}
-html.csx .cs article.on>:nth-child(2){transition-delay:.62s}
-html.csx .cs article.on>:nth-child(3){transition-delay:.7s}
-html.csx .cs article.on>:nth-child(4){transition-delay:.78s}
-html.csx .cs article.on>:nth-child(5){transition-delay:.86s}
-html.csx .cs article.on>:nth-child(n+6){transition-delay:.94s}
+.cs article>*:not(.ch),.cs .ct{opacity:0;transform:translateY(28px)}
+html.csx .cs article.on>*:not(.ch),html.csx .cs article.on .ct{opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+html.csx .cs article.on>:nth-child(1),html.csx .cs article.on .ct{transition-delay:.25s}
+html.csx .cs article.on>:nth-child(2){transition-delay:.32s}
+html.csx .cs article.on>:nth-child(3){transition-delay:.38s}
+html.csx .cs article.on>:nth-child(4){transition-delay:.44s}
+html.csx .cs article.on>:nth-child(5){transition-delay:.5s}
+html.csx .cs article.on>:nth-child(n+6){transition-delay:.5s}
 @media(max-width:760px){.cs .blk,.cs .it{grid-template-columns:1fr}.cs .it .tx{position:static}.cs .it .im .more{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.cs,.cs article>*{transition:none!important}}
 @media(max-width:940px){.links{gap:16px;font-size:14px}}
@@ -669,7 +650,6 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   </div>
 </footer>
 <div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="csH" aria-hidden="true"><div class="cs-bar"><button type="button" class="bk" id="csB">← All work</button><span class="n" id="csN"></span><button type="button" class="x" id="csX" aria-label="Close">×</button></div><article id="csA"></article></div>
-<div class="pv-o" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvT" aria-hidden="true"><div class="bd"></div><div class="pv-b"><div class="im"><img id="pvI" alt=""></div><div class="pn"><span class="fr"></span><span class="gd"></span><div class="tag" id="pvG"></div><h3 id="pvT"></h3><p class="sub" id="pvS"></p><div><a class="btn p" href="#work" id="pvGo">See the case study</a></div></div><button class="pv-x" id="pvX" type="button" aria-label="Close">×</button></div></div>
 
 
 
@@ -916,29 +896,6 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
     b.innerHTML = Array.from({length:13}, () => `<i style="--h:${Math.round(84 + Math.random()*26)}px;width:${[1.5,2,2,2.5,3][Math.floor(Math.random()*5)]}px;--dl:${(Math.random()*.3).toFixed(2)}s;--d:${(2+Math.random()*3).toFixed(2)}s;opacity:${(.6 + Math.random()*.4).toFixed(2)}"></i>`).join('') + '<b></b>';
   });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
-  // project view: picture opens from a thin line, the panel slides open beside it
-  const pv = document.getElementById('pv'), pvX = document.getElementById('pvX');
-  let pvLast = null, pvT = 0;
-  const pvOpen = card => {
-    const i = work.findIndex(w => w[0] === card.dataset.k); if (i < 0) return;
-    const [f,t,h,sb,x] = work[i];
-    document.getElementById('pvI').src = 'img/'+f+'.'+(x||'jpg'); document.getElementById('pvI').alt = h+': '+sb;
-    document.getElementById('pvG').textContent = t; document.getElementById('pvT').textContent = h; document.getElementById('pvS').textContent = sb;
-    pvLast = card; clearTimeout(pvT);
-    root.classList.add('pv'); pv.setAttribute('aria-hidden','false');
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('pvin')));
-    setTimeout(() => pvX.focus({preventScroll:true}), 400);
-  };
-  const pvClose = () => {
-    if (!root.classList.contains('pv')) return;
-    root.classList.remove('pvin'); pv.setAttribute('aria-hidden','true');
-    pvT = setTimeout(() => { root.classList.remove('pv'); if (pvLast) pvLast.focus({preventScroll:true}); }, 750);
-  };
-  document.getElementById('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c){ e.preventDefault(); pvOpen(c); } });
-  pvX.addEventListener('click', pvClose);
-  pv.querySelector('.bd').addEventListener('click', pvClose);
-  pv.querySelector('.btn').addEventListener('click', e => { e.preventDefault(); const k = pvLast && pvLast.dataset.k; pvClose(); if (k) setTimeout(() => csOpen('c', k, pvLast), 380); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') pvClose(); });
   // case study + category view
   const cs = document.getElementById('cs'), csA = document.getElementById('csA'), csN = document.getElementById('csN');
   let csCur = null, csFrom = null, csT = 0;
@@ -955,9 +912,9 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
       const med = s.m.length ? `<div class="media${s.m.length === 1 ? ' one' : ''}">${s.m.map(m => fig(m)).join('')}</div>` : '';
       return `<section class="blk"><h2>${esc(s.h)}</h2><div class="tx">${tx}</div>${med}</section>`;
     }).join('');
-    return `<div class="k">${esc(c.client)} · ${esc(c.kind)}</div><h1 id="csH">${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p>`
+    return `<header class="ch"><figure class="lead-im"><img src="${c.hero}" alt="${esc(c.client)}"${` width="${(c.heroWH || [1400, 1050])[0]}" height="${(c.heroWH || [1400, 1050])[1]}"`}></figure>`
+      + `<div class="ct"><div class="k">${esc(c.client)} · ${esc(c.kind)}</div><h1 id="csH">${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p></div></header>`
       + `<div class="facts">${c.facts.map(([a,b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`
-      + `<figure class="hero"><img src="${c.hero}" alt="${esc(c.client)}"${c.heroWH ? ` width="${c.heroWH[0]}" height="${c.heroWH[1]}"` : ''}></figure>`
       + secs + `<a class="nx" href="#work" data-nx="c:${nx[0]}"><span>Next project</span><b>${esc(nx[2])}</b><i></i></a>`;
   };
   const catHtml = k => {
@@ -977,20 +934,41 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
     cs.scrollTop = 0;
     requestAnimationFrame(() => requestAnimationFrame(() => csA.classList.add('on')));
   };
+  // the picture lifts off the card and grows into the top of the project; closing sends it back
+  const csFly = (pic, r, back) => {
+    const fg = csA.querySelector('.lead-im'); if (!fg || rm.matches) return;
+    const b = fg.getBoundingClientRect(), h = b.width*r.height/r.width, top = b.top + (b.height - h)/2;
+    const el = document.createElement('div'); el.className = 'cs-fly';
+    el.style.cssText = `left:${b.left}px;top:${top}px;width:${b.width}px;height:${h}px`;
+    el.appendChild(pic.querySelector('img').cloneNode()); document.body.appendChild(el);
+    const small = `translate3d(${r.left - b.left}px,${r.top - top}px,0) scale(${r.width/b.width})`;
+    pic.style.visibility = 'hidden'; fg.style.visibility = 'hidden';
+    const an = el.animate(back ? [{transform:'none'}, {transform:small}] : [{transform:small}, {transform:'none'}], {duration: back ? 460 : 680, easing: back ? 'cubic-bezier(.4,0,.1,1)' : 'cubic-bezier(.3,.7,.1,1)', fill:'both'});
+    const img = fg.querySelector('img');
+    an.finished.then(() => back ? 0 : Promise.race([img.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 1500))])).then(() => {
+      pic.style.visibility = ''; fg.style.visibility = '';
+      el.animate([{opacity:1}, {opacity:0}], {duration: back ? 120 : 260, fill:'both'}).finished.then(() => el.remove());
+    });
+  };
   const csOpen = (t, k, from) => {
     if (t === 'c' && !CASES[k]) return; if (t === 'o' && !OTHER.some(o => o.k === k)) return;
     clearTimeout(csT); csFrom = from || csFrom;
+    const pic = from && from.querySelector('.pic'), r0 = pic && pic.getBoundingClientRect();
     csFill(t, k);
+    if (t === 'c' && r0 && r0.width) csFly(pic, r0, false);
     cs.setAttribute('aria-hidden', 'false'); root.classList.add('csx');
     setTimeout(() => document.getElementById('csX').focus({preventScroll:true}), 500);
   };
   const csClose = () => {
     if (!root.classList.contains('csx')) return;
+    const pic = csFrom && csCur === 'c:' + csFrom.dataset.k && csFrom.querySelector('.pic');
+    if (pic && cs.scrollTop < 200) csFly(pic, pic.getBoundingClientRect(), true);
     root.classList.remove('csx'); cs.setAttribute('aria-hidden', 'true');
-    csT = setTimeout(() => { csA.innerHTML = ''; csA.classList.remove('on'); }, 850);
+    csT = setTimeout(() => { csA.innerHTML = ''; csA.classList.remove('on'); }, 480);
     if (csFrom) csFrom.focus({preventScroll:true}); csFrom = null;
   };
   window.csOpen = csOpen;
+  document.getElementById('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c){ e.preventDefault(); csOpen('c', c.dataset.k, c); } });
   document.getElementById('csX').addEventListener('click', csClose);
   document.getElementById('csB').addEventListener('click', csClose);
   csA.addEventListener('click', e => {
@@ -1005,7 +983,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   document.getElementById('peek').innerHTML = work.slice(0,3).map(card).join('');
   const railHtml = work.map(card).join('');
   document.getElementById('rail').innerHTML = railHtml + railHtml.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ');
-  ['peek','strip'].forEach(id => document.getElementById(id).addEventListener('click', e => { const a = e.target.closest('a[data-k]'); if (a){ e.preventDefault(); pvOpen(a); } }));
+  ['peek','strip'].forEach(id => document.getElementById(id).addEventListener('click', e => { const a = e.target.closest('a[data-k]'); if (a){ e.preventDefault(); csOpen('c', a.dataset.k, a); } }));
   const heroBtns = [...document.querySelectorAll('.heros button')];
   const setHero = h => { root.dataset.hero = h; heroBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.h === h)); try { localStorage.setItem('mm-hero', h); } catch(e) {} layout(); };
   heroBtns.forEach(b => b.addEventListener('click', () => setHero(b.dataset.h)));
