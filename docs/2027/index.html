@@ -1033,21 +1033,21 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
       + items + `<a class="nx" href="#other" data-nx="o:${nx.k}"><span>Next: other work</span><b>${esc(nx.cat)}</b><i></i></a>`;
   };
   // films on Vimeo, keyed by the picture they play from: [Vimeo id, title, length].
-  // A 1 at the end means that video's Vimeo setting blocks playing on other sites, so the pop-up offers the Vimeo link instead. Remove it once embedding is allowed there.
+  // The video must be Embeddable in Vimeo. If one can't be, add a 1 at the end and the pop-up offers the Vimeo link instead.
   const FILMS = {
     '4091200e4aab':[901870105,'Hallite sales presenter','1:42'],
     '9b0a635930bd':[901210569,'SmartPad conference video','2:00'],
     '6f5d7a67551e':[901209980,'Shell CNNG animation','1:17'],
-    '9ad8b7447f5b':[901197061,'Shell RNG Benefits','0:51',1],
+    '9ad8b7447f5b':[901197061,'Shell RNG Benefits','0:51'],
     '23e8b7e0f9cc':[786963175,'Paragon conference video','3:00'],
-    'de3fecd77aa5':[677697571,'Procurement manager video','5:00',1],
-    'f1f7dd4a8aed':[502251096,'Rethinking the 2020s: Wealth','1:25',1],
-    '97b8ef456e40':[502250900,'Rethinking the 2020s: Security','1:25',1],
-    '7beee219dd49':[502251310,'Rethinking the 2020s: Health','1:25',1],
-    '5064dafa7766':[500438309,'Agency 53 animated banners','0:27',1],
+    'de3fecd77aa5':[677697571,'Procurement manager video','5:00'],
+    'f1f7dd4a8aed':[502251096,'Rethinking the 2020s: Wealth','1:25'],
+    '97b8ef456e40':[502250900,'Rethinking the 2020s: Security','1:25'],
+    '7beee219dd49':[502251310,'Rethinking the 2020s: Health','1:25'],
+    '5064dafa7766':[500438309,'Agency 53 animated banners','0:27'],
     '638ebfada594':[786957534,'Optime DHL presenter video','2:23'],
     'db287ac7a23f':[786962903,'Eni Environmental Golden Rules','3:44'],
-    '48311f454381':[502251500,'Digital Operation Personalisation','2:11',1]
+    '48311f454381':[502251500,'Digital Operation Personalisation','2:11']
   };
   const TRI = '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6L11.2 7z"/></svg>';
   const filmAdd = im => {
