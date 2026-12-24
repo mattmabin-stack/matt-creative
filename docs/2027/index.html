@@ -448,6 +448,39 @@ html.csx body{overflow:hidden}
 .cs .media figure{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .cs .media img,.cs .media video{display:block;width:100%;height:auto}
 .cs .media .tall{max-height:80vh;overflow-y:auto}
+/* project films: roll over the picture for "Play now", click and it grows into a pop-up player */
+.cs figure.film{position:relative;cursor:pointer}
+.cs figure.film img{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
+.film button{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;color:#fff;cursor:pointer;font:600 15px Inter,sans-serif;border-radius:inherit}
+.film button:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
+.film .pl,.film .tm{position:absolute;display:flex;align-items:center;gap:9px;border-radius:999px;white-space:nowrap}
+.film .pl{left:50%;top:50%;height:52px;padding:0 24px 0 20px;background:var(--or);color:#0B0A0F;opacity:0;transform:translate(-50%,-30%) scale(.94);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.film .tm{left:14px;bottom:14px;height:32px;padding:0 13px 0 11px;background:rgba(11,10,15,.78);font-size:13px;font-weight:500;transition:opacity .3s}
+.film svg,.fv-n svg{flex:none;width:.85em;height:.95em;fill:currentColor}
+@media(hover:hover){.cs figure.film:hover img{transform:scale(1.035);filter:brightness(.5)}.cs figure.film:hover .pl{opacity:1;transform:translate(-50%,-50%)}.cs figure.film:hover .tm{opacity:0}}
+.film:has(button:focus-visible) .pl{opacity:1;transform:translate(-50%,-50%)}
+.film .tm b{font-weight:600;display:none}
+@media(hover:none){.film .tm{height:40px;padding:0 16px 0 14px;background:var(--or);color:#0B0A0F}.film .tm b{display:inline}}
+.fv{position:fixed;inset:0;z-index:80;visibility:hidden;color:#F2EEE9}
+.fv.on{visibility:visible}
+.fv-bg{position:absolute;inset:0;opacity:0;transition:opacity .45s;background:radial-gradient(120% 34% at 50% 106%,rgba(255,107,44,.4),transparent 75%),#0B0A0F}
+.fv.go .fv-bg{opacity:1}
+.fv-s{position:absolute;left:50%;top:50%;width:min(92vw,calc((100dvh - 190px)*1.7778),1400px);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.fv-m{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#0B0A0F;will-change:transform,clip-path}
+.fv-m img,.fv-m iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.fv-m iframe{opacity:0;transition:opacity .5s}.fv-m.rdy iframe{opacity:1}
+.fv-m.no img{filter:brightness(.4)}
+.fv-n{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;font:500 15px/1.4 Inter,sans-serif}
+.fv-m.no .fv-n{display:flex}
+.fv-n a{white-space:nowrap;display:flex;align-items:center;gap:9px;height:52px;padding:0 24px;border-radius:999px;background:var(--or);color:#0B0A0F;font-weight:600;text-decoration:none}
+.fv-t{position:absolute;left:0;right:0;top:100%;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-top:18px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.fv-t b{font:700 clamp(18px,2vw,26px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.025em}
+.fv-t a{flex:none;font:500 14px Inter,sans-serif;color:inherit;text-underline-offset:4px}
+.fv.go .fv-t{opacity:1;transform:none;transition-delay:.35s}
+.fv-x{position:absolute;right:clamp(16px,3vw,32px);top:clamp(16px,3vw,28px);width:44px;height:44px;border-radius:999px;border:1px solid rgba(242,238,233,.35);background:none;color:inherit;font:400 22px/1 Inter,sans-serif;cursor:pointer;opacity:0;transition:opacity .4s,border-color .3s}
+.fv.go .fv-x{opacity:1}.fv-x:hover{border-color:var(--or)}
+.fv a:focus-visible,.fv button:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.fv *,.film *{transition:none!important}}
 .cs .media figcaption{font:500 11px "IBM Plex Mono",monospace;color:var(--soft);padding:12px 16px;border-top:1px solid var(--line)}
 .cs .wide{grid-column:1/-1}
 /* category items */
@@ -664,6 +697,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
     <div class="small"><span>mattmabin. © 2027</span><span class="note">Prototype home page. Project images from the current portfolio.</span></div>
   </div>
 </footer>
+<div class="fv" id="fv" role="dialog" aria-modal="true" aria-labelledby="fvT"><div class="fv-bg"></div><div class="fv-s"><div class="fv-m" id="fvM"></div><div class="fv-t"><b id="fvT"></b><a id="fvA" target="_blank" rel="noopener">Open on Vimeo</a></div></div><button type="button" class="fv-x" id="fvX" aria-label="Close video">×</button></div>
 <div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="csH" aria-hidden="true"><div class="cs-bar"><button type="button" class="bk" id="csB">← All work</button><span class="n" id="csN"></span><button type="button" class="x" id="csX" aria-label="Close">×</button></div><article id="csA"></article></div>
 
 
@@ -998,10 +1032,78 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
     return `<div class="k">Other work · ${o.items.length} ${o.items.length === 1 ? 'piece' : 'pieces'}</div><h1 id="csH">${esc(o.cat)}</h1><p class="lead">${esc(o.intro || o.sub)}</p>`
       + items + `<a class="nx" href="#other" data-nx="o:${nx.k}"><span>Next: other work</span><b>${esc(nx.cat)}</b><i></i></a>`;
   };
+  // films on Vimeo, keyed by the picture they play from: [Vimeo id, title, length].
+  // A 1 at the end means that video's Vimeo setting blocks playing on other sites, so the pop-up offers the Vimeo link instead. Remove it once embedding is allowed there.
+  const FILMS = {
+    '4091200e4aab':[901870105,'Hallite sales presenter','1:42'],
+    '9b0a635930bd':[901210569,'SmartPad conference video','2:00'],
+    '6f5d7a67551e':[901209980,'Shell CNNG animation','1:17'],
+    '9ad8b7447f5b':[901197061,'Shell RNG Benefits','0:51',1],
+    '23e8b7e0f9cc':[786963175,'Paragon conference video','3:00'],
+    'de3fecd77aa5':[677697571,'Procurement manager video','5:00',1],
+    'f1f7dd4a8aed':[502251096,'Rethinking the 2020s: Wealth','1:25',1],
+    '97b8ef456e40':[502250900,'Rethinking the 2020s: Security','1:25',1],
+    '7beee219dd49':[502251310,'Rethinking the 2020s: Health','1:25',1],
+    '5064dafa7766':[500438309,'Agency 53 animated banners','0:27',1],
+    '638ebfada594':[786957534,'Optime DHL presenter video','2:23'],
+    'db287ac7a23f':[786962903,'Eni Environmental Golden Rules','3:44'],
+    '48311f454381':[502251500,'Digital Operation Personalisation','2:11',1]
+  };
+  const TRI = '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6L11.2 7z"/></svg>';
+  const filmAdd = im => {
+    const f = FILMS[im.getAttribute('src').replace(/^.*\//, '').replace(/\.\w+$/, '')]; if (!f) return;
+    const fg = im.parentElement, b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', `Play now: ${f[1]}, ${f[2]}`);
+    b.innerHTML = `<span class="tm">${TRI}<b>Play now</b>${f[2]}</span><span class="pl">${TRI}Play now</span>`;
+    b.addEventListener('click', () => fvOpen(f, fg, im)); fg.classList.add('film'); fg.appendChild(b);
+  };
+  const fv = document.getElementById('fv'), fvM = document.getElementById('fvM'), fvX = document.getElementById('fvX');
+  let fvFig = null, fvAn = null, fvTm = 0;
+  // where the pop-up picture has to sit to cover the one on the page
+  const fvAt = fg => {
+    const r = fg.getBoundingClientRect(), b = fvM.parentElement.getBoundingClientRect(), k = Math.max(r.width/b.width, r.height/b.height);
+    const x = (b.width - r.width/k)/2, y = (b.height - r.height/k)/2;
+    return {transform:`translate(${r.left + r.width/2 - b.left - b.width/2}px,${r.top + r.height/2 - b.top - b.height/2}px) scale(${k})`, clipPath:`inset(${y}px ${x}px round ${14/k}px)`};
+  };
+  const FULL = {transform:'none', clipPath:'inset(0px 0px round 16px)'};
+  const fvNo = () => { clearTimeout(fvTm); const i = fvM.querySelector('iframe'); if (i) i.remove(); fvM.classList.add('no'); };
+  const fvOpen = (f, fg, im) => {
+    clearTimeout(fvTm); fvFig = fg; const url = 'https://vimeo.com/' + f[0];
+    document.getElementById('fvT').textContent = f[1]; document.getElementById('fvA').href = url;
+    fvM.className = 'fv-m'; fvM.innerHTML = `<img src="${im.getAttribute('src')}" alt=""><div class="fv-n"><a href="${url}" target="_blank" rel="noopener">${TRI}Watch on Vimeo</a></div>`;
+    fv.classList.add('on'); fv.offsetWidth; fv.classList.add('go'); fg.style.visibility = 'hidden';
+    if (fvAn) fvAn.cancel();
+    fvAn = fvM.animate([fvAt(fg), FULL], {duration: rm.matches ? 0 : 680, easing:'cubic-bezier(.3,.7,.1,1)', fill:'both'});
+    fvX.focus({preventScroll:true});
+    if (f[3]) { fvM.classList.add('no'); return; }
+    const p = document.createElement('iframe');
+    p.title = f[1]; p.allow = 'autoplay; fullscreen; picture-in-picture'; p.allowFullscreen = true;
+    p.src = `https://player.vimeo.com/video/${f[0]}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=FF6B2C`;
+    p.addEventListener('load', () => { fvTm = setTimeout(() => { if (p.isConnected) fvM.classList.add('rdy'); }, 500); });
+    fvM.appendChild(p);
+  };
+  // a page that may not show Vimeo's player (the claude.ai preview) gets the link instead
+  document.addEventListener('securitypolicyviolation', e => { if (fvFig && /vimeo/.test(e.blockedURI)) fvNo(); });
+  const fvClose = () => {
+    if (!fvFig) return;
+    const fg = fvFig; fvFig = null; clearTimeout(fvTm);
+    const i = fvM.querySelector('iframe'); if (i) i.remove(); fvM.classList.remove('no');
+    fv.classList.remove('go');
+    const an = fvAn = fvM.animate([FULL, fvAt(fg)], {duration: rm.matches ? 0 : 460, easing:'cubic-bezier(.4,0,.1,1)', fill:'both'});
+    an.finished.then(() => { fg.style.visibility = ''; fv.classList.remove('on'); fvM.innerHTML = ''; }, () => { fg.style.visibility = ''; });
+    const b = fg.querySelector('button'); if (b) b.focus({preventScroll:true});
+  };
+  fvX.addEventListener('click', fvClose); fv.querySelector('.fv-bg').addEventListener('click', fvClose);
+  addEventListener('keydown', e => {
+    if (!fvFig) return;
+    if (e.key === 'Escape'){ e.stopImmediatePropagation(); fvClose(); }
+    else if (e.key === 'Tab'){ const l = [...fv.querySelectorAll('a,button,iframe')].filter(x => x.offsetParent !== null || x === fvX), a = document.activeElement; if (e.shiftKey ? a === l[0] : a === l[l.length - 1]){ e.preventDefault(); l[e.shiftKey ? l.length - 1 : 0].focus(); } }
+  }, true);
   const csFill = (t, k) => {
     csCur = t + ':' + k; csA.classList.remove('on');
     if (t === 'c'){ const i = work.findIndex(w => w[0] === k); csA.innerHTML = caseHtml(k); csN.textContent = `${String(i + 1).padStart(2, '0')} / ${String(work.length).padStart(2, '0')}`; document.getElementById('csB').textContent = '← All work'; }
     else { const i = OTHER.findIndex(o => o.k === k); csA.innerHTML = catHtml(k); csN.textContent = `Other work ${String(i + 1).padStart(2, '0')} / ${String(OTHER.length).padStart(2, '0')}`; document.getElementById('csB').textContent = '← Other work'; }
+    csA.querySelectorAll('figure > img').forEach(filmAdd);
     cs.scrollTop = 0; litCs = t === 'c' ? [...csA.querySelectorAll('h1,.blk h2')].map(e => ({...litMake(e), hd:1})) : [];
     const mine = litCs; setTimeout(() => mine.forEach(litMove), 600);
     requestAnimationFrame(() => requestAnimationFrame(() => csA.classList.add('on')));
