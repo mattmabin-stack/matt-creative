@@ -427,8 +427,6 @@ html.csx body{overflow:hidden}
 .cs .k{font:500 12px "IBM Plex Mono",monospace;color:var(--or);text-transform:uppercase;letter-spacing:.06em}
 .cs h1{font:800 clamp(44px,7.4vw,112px)/.95 "Inter Tight",sans-serif;letter-spacing:-.045em;margin:18px 0 24px;max-width:13em}
 .cs .lead{font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--soft);max-width:38em;margin:0}
-.cs .lit{font-size:clamp(28px,4.3vw,64px);line-height:1.1;margin:clamp(56px,8vw,120px) 0 0;max-width:19em}
-.cs .ch h1{margin-bottom:0}
 .cs .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:clamp(40px,5vw,64px) 0;border-top:1px solid var(--line)}
 .cs .facts div{padding:16px 20px 18px 0;border-bottom:1px solid var(--line)}
 .cs .facts span{display:block;font:500 11px "IBM Plex Mono",monospace;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
@@ -492,12 +490,12 @@ html.csx .cs article.on>:nth-child(n+6){transition-delay:.5s}
 .me p.big{font:500 clamp(20px,2vw,25px)/1.35 Inter,sans-serif;letter-spacing:-.017em;color:var(--ink);margin-bottom:22px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .lit-h{margin:0 0 clamp(20px,2.4vw,32px)}
-.lit{margin:0 0 clamp(48px,6vw,88px);font:700 clamp(34px,5.9vw,92px)/1.06 "Inter Tight",sans-serif;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
-.lit .w{display:inline-block;white-space:nowrap}
-.lit i{font-style:normal;color:color-mix(in srgb,var(--ink) 20%,transparent);transition:color .35s}
-.lit i.on{color:var(--ink);animation:lit .95s ease-out}
+.litb{margin:0 0 clamp(48px,6vw,88px);font:700 clamp(34px,5.9vw,92px)/1.06 "Inter Tight",sans-serif;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.li .w{display:inline-block;white-space:nowrap}
+.li i{font-style:normal;color:color-mix(in srgb,var(--ink) 20%,transparent);transition:color .35s}
+.li i.on{color:var(--ink);animation:lit .95s ease-out backwards}
 @keyframes lit{0%{color:color-mix(in srgb,var(--ink) 20%,transparent)}30%,45%{color:var(--or)}100%{color:var(--ink)}}
-@media(prefers-reduced-motion:reduce){.lit i,.lit i.on{color:var(--ink);animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.li i,.li i.on{color:var(--ink);animation:none;transition:none}}
 .me-x{margin:32px 0;border-top:1px solid var(--line);transition:border-color .9s}
 .me-x div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);transition:border-color .9s}
 .me-x dt{font:700 19px/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em}
@@ -613,7 +611,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
 <section class="sec" id="me" style="padding-bottom:72px">
   <div class="wrap">
     <h2 class="lit-h rv">About me</h2>
-    <p class="lit" id="lit">I’m Matt, an easy-going senior graphic designer from Caterham. I’ve been in the design industry for more than ten years.</p>
+    <p class="litb" id="lit">I’m Matt, an easy-going senior graphic designer from Caterham. I’ve been in the design industry for more than ten years.</p>
   </div>
   <div class="wrap me">
     <div class="me-t rv">
@@ -956,22 +954,21 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   const cs = document.getElementById('cs'), csA = document.getElementById('csA'), csN = document.getElementById('csN');
   // big lines whose letters light up (grey, orange, then full colour) as you scroll
   const litMake = el => {
-    if (!el) return null;
+    el.classList.add('li');
     const t = el.textContent, e = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     el.innerHTML = '<span class="sr">' + e(t) + '</span><span aria-hidden="true">' + t.split(' ').map(w => '<span class="w">' + [...w].map(c => '<i>' + e(c) + '</i>').join('') + '</span>').join(' ') + '</span>';
     return {el, L:[...el.querySelectorAll('i')], n:0};
   };
   const litMove = o => {
-    if (!o) return;
-    const r = o.el.getBoundingClientRect(), h = innerHeight, a = h*.86, b = Math.min(h*.5, a - r.height*.35);
+    const r = o.el.getBoundingClientRect(), h = innerHeight, a = h*(o.hd ? .94 : .86), b = Math.min(h*(o.hd ? .7 : .5), a - r.height*.35);
     // starts when the first line is in view, done while the whole text is still on screen
     const p = Math.max(0, Math.min(1, (a - r.top) / (a - b + r.height*.35)));
     const n = Math.round(p * o.L.length);
-    for (let i = Math.min(n, o.n); i < Math.max(n, o.n); i++) o.L[i].classList.toggle('on', i < n);
+    for (let i = Math.min(n, o.n); i < Math.max(n, o.n); i++){ o.L[i].style.animationDelay = Math.max(0, i - o.n)*28 + 'ms'; o.L[i].classList.toggle('on', i < n); }
     o.n = n;
   };
-  const litMe = litMake(document.getElementById('lit'));
-  let litCs = null;
+  const litMe = litMake(document.getElementById('lit'));   // About intro; case studies light their headers
+  let litCs = [];
   let csCur = null, csFrom = null, csT = 0;
   const fig = (m, cls) => {
     const tall = m.wh && m.wh[1] / m.wh[0] > 1.9;
@@ -987,8 +984,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
       return `<section class="blk"><h2>${esc(s.h)}</h2><div class="tx">${tx}</div>${med}</section>`;
     }).join('');
     return `<header class="ch"><figure class="lead-im"><img src="${c.hero}" alt="${esc(c.client)}"${` width="${(c.heroWH || [1400, 1050])[0]}" height="${(c.heroWH || [1400, 1050])[1]}"`}></figure>`
-      + `<div class="ct"><div class="k">${esc(c.client)} · ${esc(c.kind)}</div><h1 id="csH">${esc(c.h1)}</h1></div></header>`
-      + `<p class="lit">${esc(c.lead)}</p>`
+      + `<div class="ct"><div class="k">${esc(c.client)} · ${esc(c.kind)}</div><h1 id="csH">${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p></div></header>`
       + `<div class="facts">${c.facts.map(([a,b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`
       + secs + `<a class="nx" href="#work" data-nx="c:${nx[0]}"><span>Next project</span><b>${esc(nx[2])}</b><i></i></a>`;
   };
@@ -1006,8 +1002,8 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
     csCur = t + ':' + k; csA.classList.remove('on');
     if (t === 'c'){ const i = work.findIndex(w => w[0] === k); csA.innerHTML = caseHtml(k); csN.textContent = `${String(i + 1).padStart(2, '0')} / ${String(work.length).padStart(2, '0')}`; document.getElementById('csB').textContent = '← All work'; }
     else { const i = OTHER.findIndex(o => o.k === k); csA.innerHTML = catHtml(k); csN.textContent = `Other work ${String(i + 1).padStart(2, '0')} / ${String(OTHER.length).padStart(2, '0')}`; document.getElementById('csB').textContent = '← Other work'; }
-    cs.scrollTop = 0; litCs = litMake(csA.querySelector('.lit'));
-    setTimeout(() => litMove(litCs), 750);
+    cs.scrollTop = 0; litCs = t === 'c' ? [...csA.querySelectorAll('h1,.blk h2')].map(e => ({...litMake(e), hd:1})) : [];
+    const mine = litCs; setTimeout(() => mine.forEach(litMove), 600);
     requestAnimationFrame(() => requestAnimationFrame(() => csA.classList.add('on')));
   };
   // the picture lifts off the card and grows into the top of the project; closing sends it back
@@ -1043,7 +1039,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
     csT = setTimeout(() => { csA.innerHTML = ''; csA.classList.remove('on'); }, 480);
     if (csFrom) csFrom.focus({preventScroll:true}); csFrom = null;
   };
-  cs.addEventListener('scroll', () => litMove(litCs), {passive:true});
+  cs.addEventListener('scroll', () => litCs.forEach(litMove), {passive:true});
   window.csOpen = csOpen;
   document.getElementById('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c){ e.preventDefault(); csOpen('c', c.dataset.k, c); } });
   document.getElementById('csX').addEventListener('click', csClose);
@@ -1067,7 +1063,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   setHero('c');
   // background graphics
   document.querySelectorAll('.fx-b').forEach(b => { b.innerHTML = Array.from({length:9}, () => { const x = Math.random(); return `<i style="left:${(x*100).toFixed(1)}%;width:${[1.5,2,2,2.5,3][Math.floor(Math.random()*5)]}px;--bb:${(Math.random()*18).toFixed(0)}%;--dl:${(Math.random()*.35).toFixed(2)}s;--d:${(2+Math.random()*3).toFixed(2)}s"></i>`; }).join('') + '<b></b>'; });
-  addEventListener('scroll', () => litMove(litMe), {passive:true}); addEventListener('resize', () => { litMove(litMe); litMove(litCs); }); litMove(litMe);
+  addEventListener('scroll', () => litMove(litMe), {passive:true}); addEventListener('resize', () => { litMove(litMe); litCs.forEach(litMove); }); litMove(litMe);
 
   const fxo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('fxon', e.isIntersecting)), {threshold:.15});
   document.querySelectorAll('.fxs').forEach(el => fxo.observe(el));
