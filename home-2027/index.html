@@ -488,6 +488,14 @@ html.csx .cs article.on>:nth-child(n+6){transition-delay:.5s}
 .me h2{margin-bottom:clamp(24px,3vw,36px)}
 .me p{margin:0 0 16px;max-width:34em;color:var(--soft);transition:color .9s}
 .me p.big{font:500 clamp(20px,2vw,25px)/1.35 Inter,sans-serif;letter-spacing:-.017em;color:var(--ink);margin-bottom:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lit-h{margin:0 0 clamp(20px,2.4vw,32px)}
+.lit{margin:0 0 clamp(48px,6vw,88px);font:700 clamp(34px,5.9vw,92px)/1.06 "Inter Tight",sans-serif;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.lit .w{display:inline-block;white-space:nowrap}
+.lit i{font-style:normal;color:color-mix(in srgb,var(--ink) 20%,transparent);transition:color .35s}
+.lit i.on{color:var(--ink);animation:lit .95s ease-out}
+@keyframes lit{0%{color:color-mix(in srgb,var(--ink) 20%,transparent)}30%,45%{color:var(--or)}100%{color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){.lit i,.lit i.on{color:var(--ink);animation:none;transition:none}}
 .me-x{margin:32px 0;border-top:1px solid var(--line);transition:border-color .9s}
 .me-x div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);transition:border-color .9s}
 .me-x dt{font:700 19px/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em}
@@ -601,10 +609,12 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
 </section>
 
 <section class="sec" id="me" style="padding-bottom:72px">
+  <div class="wrap">
+    <h2 class="lit-h rv">About me</h2>
+    <p class="lit" id="lit">I’m Matt, an easy-going senior graphic designer from Caterham. I’ve been in the design industry for more than ten years.</p>
+  </div>
   <div class="wrap me">
     <div class="me-t rv">
-      <h2>About me</h2>
-      <p class="big">I’m Matt, an easy-going senior graphic designer from Caterham. I’ve been in the design industry for <span class="hl">more than ten years</span>.</p>
       <p>I’ve handled every kind of project, from crafting motion graphics to perfecting PowerPoint decks. I love the challenge in every corner of design.</p>
       <p>Outside design I’ve played hockey for a good 25 years (astro, not ice, I can’t skate well). When it’s time to chill I’m a bit of a gaming nerd, a fascination from childhood that ultimately led me into design.</p>
     </div>
@@ -1034,6 +1044,21 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   setHero('c');
   // background graphics
   document.querySelectorAll('.fx-b').forEach(b => { b.innerHTML = Array.from({length:9}, () => { const x = Math.random(); return `<i style="left:${(x*100).toFixed(1)}%;width:${[1.5,2,2,2.5,3][Math.floor(Math.random()*5)]}px;--bb:${(Math.random()*18).toFixed(0)}%;--dl:${(Math.random()*.35).toFixed(2)}s;--d:${(2+Math.random()*3).toFixed(2)}s"></i>`; }).join('') + '<b></b>'; });
+  // About intro: each letter lights up (grey, orange, then full colour) as you scroll
+  const lit = document.getElementById('lit'), litT = lit.textContent, litL = [];
+  lit.innerHTML = '<span class="sr">' + litT + '</span><span aria-hidden="true">' + litT.split(' ').map(w => '<span class="w">' + [...w].map(c => '<i>' + c + '</i>').join('') + '</span>').join(' ') + '</span>';
+  litL.push(...lit.querySelectorAll('i'));
+  let litN = 0;
+  const litMove = () => {
+    const r = lit.getBoundingClientRect(), h = innerHeight, a = h*.86, b = Math.min(h*.5, a - r.height*.35);
+    // starts when the first line is in view, done while the whole text is still on screen
+    const p = Math.max(0, Math.min(1, (a - r.top) / (a - b + r.height*.35)));
+    const n = Math.round(p * litL.length);
+    for (let i = Math.min(n, litN); i < Math.max(n, litN); i++) litL[i].classList.toggle('on', i < n);
+    litN = n;
+  };
+  addEventListener('scroll', litMove, {passive:true}); addEventListener('resize', litMove); litMove();
+
   const fxo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('fxon', e.isIntersecting)), {threshold:.15});
   document.querySelectorAll('.fxs').forEach(el => fxo.observe(el));
   const bgBtns = [...document.querySelectorAll('.heros button[data-b]')];
