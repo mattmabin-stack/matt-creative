@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matt Mabin home page</title>
-<meta name="claude:search" content="A prototype home page for a designer and motion designer's portfolio. It opens in a light view with a black and white mountain and a grid of work, and a button switches the whole page to a dark view where colour spreads over the mountain, beams of orange light come down onto its peak and smoke drifts. An about section has a button that downloads a one-page CV as a PDF. Portfolio website, landing page, dark mode concept.">
+<meta name="claude:search" content="A prototype home page for a designer and motion designer's portfolio. It opens in a light view with a black and white mountain and a grid of work, and a button switches the whole page to a dark view where colour spreads over the mountain, beams of orange light come down onto its peak and smoke drifts. A showreel plays in a pop-up, a row shows brand logos, and an about section has a button that downloads a one-page CV as a PDF. Portfolio website, landing page, dark mode concept.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,700;0,800;1,800&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@500&family=Urbanist:wght@300;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
@@ -289,13 +289,26 @@ html.ld3[data-hero="c"] .cx-facts{opacity:1;transform:none}
 .cx-facts dl{margin:0 0 22px;border-top:1px solid var(--line);transition:border-color .9s}
 .cx-facts dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;transition:border-color .9s}
 .cx-facts dt{color:var(--soft)}.cx-facts dd{margin:0;text-align:right}
+.cx-facts dl .cl{display:block;padding-bottom:16px}
+.cx-cl{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;align-items:center}
+.cx-cl li{display:grid;place-items:center;height:34px}
+.cx-cl img{width:var(--w);height:auto;max-width:100%;max-height:34px;object-fit:contain;opacity:.82;transition:filter .9s}
+html.dark .cx-cl img{filter:invert(1)}
+@media(min-width:761px){html[data-hero="c"] .cx-facts{width:min(calc(var(--cs,35%) - clamp(16px,2vw,28px)*2),440px)}}
+@media(min-width:761px) and (max-width:1100px){.cx-cl{grid-template-columns:repeat(2,1fr)}}
+@media(max-height:820px) and (min-width:761px),(max-height:740px){
+  .cx-facts dl{margin-bottom:12px}.cx-facts dl div{padding:7px 0}.cx-facts dl .cl{padding-bottom:10px}.cx-cl{margin-top:8px}
+  html[data-hero="c"] .cx-facts{bottom:20px}
+}
+@media(max-height:740px),(max-height:820px) and (min-width:761px) and (max-width:1100px){.cx-cl li:nth-child(n+5){display:none}}
 @media(max-width:760px){
   .cx-top{top:calc(var(--ct,112px) + 8px)}
   .cx-name{top:calc(var(--ct,112px) + 40px);flex-direction:column;font-size:24vw;line-height:.84}
   .cx-name .w:nth-child(2){align-self:flex-end}
-  html[data-hero="c"] .cx-facts{left:16px;right:16px;width:auto;bottom:84px;padding:6px 16px 16px;border-radius:14px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  html[data-hero="c"] .cx-facts{left:16px;right:16px;width:auto;bottom:24px;padding:4px 16px 14px;border-radius:14px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 }
 
+@media(max-width:760px){.cx-facts dl{margin-bottom:14px}.cx-facts dl div{padding:9px 0}.cx-facts dl .cl{padding-bottom:12px}.cx-cl{margin-top:10px;row-gap:8px}}
 /* C: portrait in the panel instead of the mountain */
 .pt{display:none}
 html[data-hero="c"] .pt{display:block;position:absolute;overflow:hidden}
@@ -475,7 +488,7 @@ html.csx body{overflow:hidden}
 .fv-n a{white-space:nowrap;display:flex;align-items:center;gap:9px;height:52px;padding:0 24px;border-radius:999px;background:var(--or);color:#0B0A0F;font-weight:600;text-decoration:none}
 .fv-t{position:absolute;left:0;right:0;top:100%;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-top:18px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
 .fv-t b{font:700 clamp(18px,2vw,26px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.025em}
-.fv-t a{flex:none;font:500 14px Inter,sans-serif;color:inherit;text-underline-offset:4px}
+.fv-t a[hidden]{display:none}.fv-t a{flex:none;font:500 14px Inter,sans-serif;color:inherit;text-underline-offset:4px}
 .fv.go .fv-t{opacity:1;transform:none;transition-delay:.35s}
 .fv-x{position:absolute;right:clamp(16px,3vw,32px);top:clamp(16px,3vw,28px);width:44px;height:44px;border-radius:999px;border:1px solid rgba(242,238,233,.35);background:none;color:inherit;font:400 22px/1 Inter,sans-serif;cursor:pointer;opacity:0;transition:opacity .4s,border-color .3s}
 .fv.go .fv-x{opacity:1}.fv-x:hover{border-color:var(--or)}
@@ -536,6 +549,20 @@ html.csx .cs article.on>:nth-child(n+6){transition-delay:.5s}
 .me-b{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .me-b span{font-size:14px;color:var(--soft)}
 @media(max-width:860px){.me{grid-template-columns:minmax(0,1fr);gap:8px}}
+/* showreel: a big still that opens in the same pop-up as the films */
+.reel{position:relative;margin:0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0B0A0F;cursor:pointer}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
+.reel .pl{opacity:1;transform:translate(-50%,-50%);height:60px;padding:0 30px 0 25px;font-size:17px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.reel:hover img{transform:scale(1.02);filter:brightness(.7)}.reel:hover .pl{transform:translate(-50%,-50%) scale(1.05)}}
+.film.reel .tm{height:32px;padding:0 13px;background:rgba(11,10,15,.78);color:#fff}.film.reel .tm b,.film.reel .tm svg{display:none}
+.fv-m video{position:absolute;inset:0;width:100%;height:100%;background:#0B0A0F;opacity:0;transition:opacity .4s}.fv-m.rdy video{opacity:1}
+/* brands: one colour, so the row stays quiet */
+.brands{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(36px,4.5vw,60px) 0}
+.brands li{width:calc(100%/7);display:grid;place-items:center;padding:0 8px}
+.brands img{width:var(--w);height:auto;max-width:100%;opacity:.78;transition:opacity .3s,filter .9s}.brands img:hover{opacity:1}
+html.dark .brands img{filter:invert(1)}
+@media(max-width:1000px){.brands li{width:25%}.links .lr{display:none}}
+@media(max-width:600px){.brands li{width:calc(100%/3)}.brands img{max-width:92px;max-height:64px;object-fit:contain}}
 /* orange touches */
 :root{--ort:#C2440E}html.dark{--ort:#FF8A4C}
 ::selection{background:var(--or);color:#0B0A0F}
@@ -583,7 +610,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
 <body>
 <header class="nav" id="nav">
   <div class="wrap">
-    <nav class="links" aria-label="Main"><a href="#me">About</a><a href="#work">Work</a><a href="#about">What I do</a><a href="#contact">Contact</a></nav>
+    <nav class="links" aria-label="Main"><a class="lr" href="#reel">Showreel</a><a href="#work">Work</a><a href="#about">What I do</a><a href="#me">About</a><a href="#contact">Contact</a></nav>
     <a class="logo" id="logo" href="#top" aria-label="mattmabin."><b>m</b><b class="att">att</b><span class="mb">mabin</span><span class="dot"></span></a>
     <button id="mode" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"><i></i><i></i><i></i></span><span id="modeLbl">Dark mode</span></button>
     <button class="brg" id="brg" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="mn"><i></i><i></i></button>
@@ -592,7 +619,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
 <div class="mn" id="mn" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="mn-g" aria-hidden="true"><i style="--x:66%;--h:30%;--d:.35s"></i><i style="--x:74%;--h:62%;--d:.45s"></i><i style="--x:82%;--h:44%;--d:.55s"></i></div>
   <div class="mn-t"><a class="logo open" href="#top" aria-label="mattmabin."><b>m</b><b class="att">att</b><span class="mb">mabin</span><span class="dot"></span></a><button class="mn-x" id="mnX" type="button" aria-label="Close menu"><i></i><i></i></button></div>
-  <nav class="mn-l" aria-label="Menu"><a href="#me" style="--d:.25s">About</a><a href="#work" style="--d:.31s">Work</a><a href="#other" style="--d:.37s">Other work</a><a href="#about" style="--d:.43s">What I do</a><a href="#contact" style="--d:.49s">Contact</a></nav>
+  <nav class="mn-l" aria-label="Menu"><a href="#reel" style="--d:.25s">Showreel</a><a href="#work" style="--d:.3s">Work</a><a href="#other" style="--d:.35s">Other work</a><a href="#about" style="--d:.4s">What I do</a><a href="#me" style="--d:.45s">About</a><a href="#contact" style="--d:.5s">Contact</a></nav>
   <div class="mn-f"><a href="mailto:matt.mabin@gmail.com">matt.mabin@gmail.com</a><button id="mnM" type="button"><span class="ico" aria-hidden="true"><i></i><i></i><i></i></span><span id="mnMl">Dark mode</span></button></div>
 </div>
 
@@ -628,7 +655,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   </div>
   <div class="cx-top cx-rule" aria-hidden="true"><span>Graphic &amp; motion design</span></div>
   <div class="cx-facts">
-    <dl><div><dt>Services</dt><dd>Graphic design, motion &amp; web</dd></div><div><dt>Experience</dt><dd>10+ years</dd></div><div><dt>Local time</dt><dd>UK <span id="cxClock">--:--</span></dd></div></dl>
+    <dl><div><dt>Services</dt><dd>Graphic design, motion &amp; web</dd></div><div><dt>Experience</dt><dd>10+ years</dd></div><div class="cl"><dt>Clients I’ve worked with</dt><dd><ul class="cx-cl"><li><img src="img/brands/shell.webp" alt="Shell" width="148" height="137" style="--w:30px"></li><li><img src="img/brands/roche.webp" alt="Roche" width="308" height="160" style="--w:46px"></li><li><img src="img/brands/olympic-channel.webp" alt="Olympic Channel" width="240" height="160" style="--w:42px"></li><li><img src="img/brands/eni.webp" alt="Eni" width="112" height="160" style="--w:24px"></li><li><img src="img/brands/noah.webp" alt="Noah Media Group" width="164" height="160" style="--w:32px"></li><li><img src="img/brands/hallite.webp" alt="Hallite" width="612" height="160" style="--w:64px"></li><li><img src="img/brands/colas-rail.webp" alt="Colas Rail" width="295" height="97" style="--w:60px"></li><li><img src="img/brands/ot-group.webp" alt="OT Group" width="1125" height="160" style="--w:68px"></li></ul></dd></div></dl>
     <a class="btn p" href="#work">See the work</a>
   </div>
   <div class="strip" id="strip"><div class="rail" id="rail"></div></div>
@@ -638,6 +665,58 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
       <p class="lead h-in">Graphic and motion designer for pitch decks, video, websites and brands.</p>
       <div class="btns h-in"><a class="btn p" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="reel" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="head rv"><h2>Showreel</h2></div>
+    <figure class="film reel rv" id="reelF"><img src="img/showreel.jpg" alt="A wall of project pictures from the showreel" width="1600" height="900" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sec fxs" id="work" style="padding-bottom:56px">
+  <div class="fx" aria-hidden="true"><div class="fx-b"></div><div class="fx-h"></div><div class="fx-l"></div><i class="fx-g"></i><div class="fx-w" id="fxw">work<i></i></div></div>
+  <div class="wrap">
+    <div class="head rv"><h2>Work</h2><p>Pick a project to open its case study.</p></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec" id="other" style="padding-top:24px;padding-bottom:56px">
+  <div class="wrap">
+    <div class="head rv"><h2>Other work</h2><p>Smaller jobs and one-offs, grouped by type. Pick one to see every piece.</p></div>
+    <div class="ogrid" id="ogrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="brands" style="padding-top:48px;padding-bottom:72px">
+  <div class="wrap">
+    <div class="head rv"><h2>Brands I’ve worked with</h2></div>
+    <ul class="brands rv">
+      <li><img src="img/brands/shell.webp" alt="Shell" width="148" height="137" loading="lazy" style="--w:75px"></li>
+      <li><img src="img/brands/roche.webp" alt="Roche" width="308" height="160" loading="lazy" style="--w:100px"></li>
+      <li><img src="img/brands/olympic-channel.webp" alt="Olympic Channel" width="240" height="160" loading="lazy" style="--w:88px"></li>
+      <li><img src="img/brands/noah.webp" alt="Noah Media Group" width="164" height="160" loading="lazy" style="--w:73px"></li>
+      <li><img src="img/brands/eni.webp" alt="Eni" width="112" height="160" loading="lazy" style="--w:60px"></li>
+      <li><img src="img/brands/ot-group.webp" alt="OT Group" width="1125" height="160" loading="lazy" style="--w:150px"></li>
+      <li><img src="img/brands/hallite.webp" alt="Hallite" width="612" height="160" loading="lazy" style="--w:141px"></li>
+      <li><img src="img/brands/fishawack.webp" alt="Fishawack Health" width="411" height="160" loading="lazy" style="--w:116px"></li>
+      <li><img src="img/brands/colas-rail.webp" alt="Colas Rail" width="295" height="97" loading="lazy" style="--w:126px"></li>
+      <li><img src="img/brands/powercor.webp" alt="Powercor" width="442" height="80" loading="lazy" style="--w:150px"></li>
+      <li><img src="img/brands/space-time.webp" alt="Space &amp; Time" width="247" height="117" loading="lazy" style="--w:105px"></li>
+      <li><img src="img/brands/io.webp" alt="io" width="130" height="160" loading="lazy" style="--w:65px"></li>
+      <li><img src="img/brands/ergonomic-solutions.webp" alt="Ergonomic Solutions" width="569" height="200" loading="lazy" style="--w:122px"></li>
+      <li><img src="img/brands/lodresso.webp" alt="Lodresso" width="600" height="90" loading="lazy" style="--w:150px"></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec fxs" id="about" style="padding-top:48px;padding-bottom:96px">
+  <div class="fx" aria-hidden="true"><div class="fx-b"></div><div class="fx-h"></div><div class="fx-l"></div><i class="fx-g"></i></div>
+  <div class="wrap">
+    <div class="head rv"><h2>What I do</h2></div>
+    <div class="does rv" id="does"></div>
   </div>
 </section>
 
@@ -659,29 +738,6 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
       </dl>
       <div class="me-b"><a class="cvl cvdl" href="Matt-Mabin-CV-2027.pdf" download="Matt-Mabin-CV-2027.pdf"><svg class="ol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg><b>Download my CV</b></a><span id="cvMsg" role="status">PDF, one page</span></div>
     </div>
-  </div>
-</section>
-
-<section class="sec fxs" id="work" style="padding-bottom:56px">
-  <div class="fx" aria-hidden="true"><div class="fx-b"></div><div class="fx-h"></div><div class="fx-l"></div><i class="fx-g"></i><div class="fx-w" id="fxw">work<i></i></div></div>
-  <div class="wrap">
-    <div class="head rv"><h2>Work</h2><p>Pick a project to open its case study.</p></div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<section class="sec" id="other" style="padding-top:24px;padding-bottom:56px">
-  <div class="wrap">
-    <div class="head rv"><h2>Other work</h2><p>Smaller jobs and one-offs, grouped by type. Pick one to see every piece.</p></div>
-    <div class="ogrid" id="ogrid"></div>
-  </div>
-</section>
-
-<section class="sec fxs" id="about" style="padding-top:48px;padding-bottom:96px">
-  <div class="fx" aria-hidden="true"><div class="fx-b"></div><div class="fx-h"></div><div class="fx-l"></div><i class="fx-g"></i></div>
-  <div class="wrap">
-    <div class="head rv"><h2>What I do</h2></div>
-    <div class="does rv" id="does"></div>
   </div>
 </section>
 
@@ -1068,15 +1124,21 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
     return {transform:`translate(${r.left + r.width/2 - b.left - b.width/2}px,${r.top + r.height/2 - b.top - b.height/2}px) scale(${k})`, clipPath:`inset(${y}px ${x}px round ${14/k}px)`};
   };
   const FULL = {transform:'none', clipPath:'inset(0px 0px round 16px)'};
-  const fvNo = () => { clearTimeout(fvTm); const i = fvM.querySelector('iframe'); if (i) i.remove(); fvM.classList.add('no'); };
+  const fvNo = () => { clearTimeout(fvTm); const i = fvM.querySelector('iframe,video'); if (i) { if (i.pause) i.pause(); i.remove(); } fvM.classList.add('no'); };
   const fvOpen = (f, fg, im) => {
-    clearTimeout(fvTm); fvFig = fg; const url = 'https://vimeo.com/' + f[0];
-    document.getElementById('fvT').textContent = f[1]; document.getElementById('fvA').href = url;
-    fvM.className = 'fv-m'; fvM.innerHTML = `<img src="${im.getAttribute('src')}" alt=""><div class="fv-n"><a href="${url}" target="_blank" rel="noopener">${TRI}Watch on Vimeo</a>${PREVIEW ? '<span>Videos play right here on the real website, just not in this preview.</span>' : ''}</div>`;
+    clearTimeout(fvTm); fvFig = fg; const file = !f[0] && f[3], url = file || 'https://vimeo.com/' + f[0];
+    document.getElementById('fvT').textContent = f[1]; document.getElementById('fvA').href = url; document.getElementById('fvA').hidden = !!file;
+    fvM.className = 'fv-m'; fvM.innerHTML = `<img src="${im.getAttribute('src')}" alt=""><div class="fv-n"><a href="${url}" target="_blank" rel="noopener">${TRI}${file ? 'Open the video' : 'Watch on Vimeo'}</a>${PREVIEW && !file ? '<span>Videos play right here on the real website, just not in this preview.</span>' : ''}</div>`;
     fv.classList.add('on'); fv.offsetWidth; fv.classList.add('go'); fg.style.visibility = 'hidden';
     if (fvAn) fvAn.cancel();
     fvAn = fvM.animate([fvAt(fg), FULL], {duration: rm.matches ? 0 : 680, easing:'cubic-bezier(.3,.7,.1,1)', fill:'both'});
     fvX.focus({preventScroll:true});
+    if (file) {
+      const v = document.createElement('video');
+      v.controls = true; v.playsInline = true; v.src = file; v.setAttribute('aria-label', f[1]);
+      v.addEventListener('loadeddata', () => fvM.classList.add('rdy')); v.addEventListener('error', fvNo);
+      fvM.appendChild(v); const go = v.play(); if (go) go.catch(() => {}); return;
+    }
     if (f[3] || PREVIEW) { fvM.classList.add('no'); return; }
     const p = document.createElement('iframe');
     p.title = f[1]; p.allow = 'autoplay; fullscreen; picture-in-picture'; p.allowFullscreen = true; p.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -1092,10 +1154,16 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   });
   // a page that may not show Vimeo's player (the claude.ai preview) gets the link instead
   document.addEventListener('securitypolicyviolation', e => { if (fvFig && /vimeo/.test(e.blockedURI)) fvNo(); });
+  // the showreel is a file on this site, so it plays everywhere, the preview included
+  const reelF = document.getElementById('reelF'), reelB = document.createElement('button');
+  const REEL = [0, 'Showreel', '0:45', 'media/showreel-2027.mp4'];
+  reelB.type = 'button'; reelB.setAttribute('aria-label', 'Play now: showreel, 0:45, with sound');
+  reelB.innerHTML = `<span class="tm">0:45</span><span class="pl">${TRI}Play now</span>`;
+  reelB.addEventListener('click', () => fvOpen(REEL, reelF, reelF.querySelector('img'))); reelF.appendChild(reelB);
   const fvClose = () => {
     if (!fvFig) return;
     const fg = fvFig; fvFig = null; clearTimeout(fvTm);
-    const i = fvM.querySelector('iframe'); if (i) i.remove(); fvM.classList.remove('no');
+    const i = fvM.querySelector('iframe,video'); if (i) { if (i.pause) i.pause(); i.remove(); } fvM.classList.remove('no');
     fv.classList.remove('go');
     const an = fvAn = fvM.animate([FULL, fvAt(fg)], {duration: rm.matches ? 0 : 460, easing:'cubic-bezier(.4,0,.1,1)', fill:'both'});
     an.finished.then(() => { fg.style.visibility = ''; fv.classList.remove('on'); fvM.innerHTML = ''; }, () => { fg.style.visibility = ''; });
@@ -1105,7 +1173,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   addEventListener('keydown', e => {
     if (!fvFig) return;
     if (e.key === 'Escape'){ e.stopImmediatePropagation(); fvClose(); }
-    else if (e.key === 'Tab'){ const l = [...fv.querySelectorAll('a,button,iframe')].filter(x => x.offsetParent !== null || x === fvX), a = document.activeElement; if (e.shiftKey ? a === l[0] : a === l[l.length - 1]){ e.preventDefault(); l[e.shiftKey ? l.length - 1 : 0].focus(); } }
+    else if (e.key === 'Tab'){ const l = [...fv.querySelectorAll('a,button,iframe,video')].filter(x => x.offsetParent !== null || x === fvX), a = document.activeElement; if (e.shiftKey ? a === l[0] : a === l[l.length - 1]){ e.preventDefault(); l[e.shiftKey ? l.length - 1 : 0].focus(); } }
   }, true);
   const csFill = (t, k) => {
     csCur = t + ':' + k; csA.classList.remove('on');
@@ -1151,6 +1219,9 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   };
   cs.addEventListener('scroll', () => litCs.forEach(litMove), {passive:true});
   window.csOpen = csOpen;
+  // every page has its own address: #case-tmg opens a case study, #other-motion a page of other work
+  const csHash = () => { const m = /^#(case|other)-([a-z0-9-]+)$/.exec(location.hash); if (m) csOpen(m[1] === 'case' ? 'c' : 'o', m[2]); };
+  addEventListener('hashchange', csHash); csHash();
   document.getElementById('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c){ e.preventDefault(); csOpen('c', c.dataset.k, c); } });
   document.getElementById('csX').addEventListener('click', csClose);
   document.getElementById('csB').addEventListener('click', csClose);
@@ -1202,7 +1273,6 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   }));
 
   nameMeasure(); addEventListener('resize', nameMeasure); if (document.fonts) document.fonts.ready.then(nameMeasure);
-  const clk = document.getElementById('cxClock'); const tick = () => { clk.textContent = new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}); }; tick(); setInterval(tick, 15000);
 
 
 
