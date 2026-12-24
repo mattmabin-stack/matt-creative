@@ -469,7 +469,7 @@ html.csx body{overflow:hidden}
 .fv-m{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#0B0A0F;will-change:transform,clip-path}
 .fv-m img,.fv-m iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .fv-m iframe{opacity:0;transition:opacity .5s}.fv-m.rdy iframe{opacity:1}
-.fv-m.no img{filter:brightness(.4)}
+.fv-m.no img{filter:brightness(.28)}
 .fv-n{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;font:500 15px/1.4 Inter,sans-serif}
 .fv-m.no .fv-n{display:flex}
 .fv-n a{white-space:nowrap;display:flex;align-items:center;gap:9px;height:52px;padding:0 24px;border-radius:999px;background:var(--or);color:#0B0A0F;font-weight:600;text-decoration:none}
@@ -1058,6 +1058,8 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
     b.addEventListener('click', () => fvOpen(f, fg, im)); fg.classList.add('film'); fg.appendChild(b);
   };
   const fv = document.getElementById('fv'), fvM = document.getElementById('fvM'), fvX = document.getElementById('fvX');
+  // the claude.ai preview runs in a sealed frame, where Vimeo refuses to play
+  const PREVIEW = self.origin === 'null' || /(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname);
   let fvFig = null, fvAn = null, fvTm = 0;
   // where the pop-up picture has to sit to cover the one on the page
   const fvAt = fg => {
@@ -1070,18 +1072,24 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   const fvOpen = (f, fg, im) => {
     clearTimeout(fvTm); fvFig = fg; const url = 'https://vimeo.com/' + f[0];
     document.getElementById('fvT').textContent = f[1]; document.getElementById('fvA').href = url;
-    fvM.className = 'fv-m'; fvM.innerHTML = `<img src="${im.getAttribute('src')}" alt=""><div class="fv-n"><a href="${url}" target="_blank" rel="noopener">${TRI}Watch on Vimeo</a></div>`;
+    fvM.className = 'fv-m'; fvM.innerHTML = `<img src="${im.getAttribute('src')}" alt=""><div class="fv-n"><a href="${url}" target="_blank" rel="noopener">${TRI}Watch on Vimeo</a>${PREVIEW ? '<span>Videos play right here on the real website, just not in this preview.</span>' : ''}</div>`;
     fv.classList.add('on'); fv.offsetWidth; fv.classList.add('go'); fg.style.visibility = 'hidden';
     if (fvAn) fvAn.cancel();
     fvAn = fvM.animate([fvAt(fg), FULL], {duration: rm.matches ? 0 : 680, easing:'cubic-bezier(.3,.7,.1,1)', fill:'both'});
     fvX.focus({preventScroll:true});
-    if (f[3]) { fvM.classList.add('no'); return; }
+    if (f[3] || PREVIEW) { fvM.classList.add('no'); return; }
     const p = document.createElement('iframe');
-    p.title = f[1]; p.allow = 'autoplay; fullscreen; picture-in-picture'; p.allowFullscreen = true;
+    p.title = f[1]; p.allow = 'autoplay; fullscreen; picture-in-picture'; p.allowFullscreen = true; p.referrerPolicy = 'strict-origin-when-cross-origin';
     p.src = `https://player.vimeo.com/video/${f[0]}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=FF6B2C`;
-    p.addEventListener('load', () => { fvTm = setTimeout(() => { if (p.isConnected) fvM.classList.add('rdy'); }, 500); });
+    fvTm = setTimeout(fvNo, 12000);   // no word from the player: offer the link, never Vimeo's error page
     fvM.appendChild(p);
   };
+  // the picture stays up until Vimeo's player says it is ready
+  addEventListener('message', e => {
+    const p = fvM.querySelector('iframe'); if (!p || e.source !== p.contentWindow || e.origin !== 'https://player.vimeo.com') return;
+    let d = e.data; if (typeof d === 'string') try { d = JSON.parse(d); } catch { return; }
+    if (d && d.event === 'ready'){ clearTimeout(fvTm); fvM.classList.add('rdy'); }
+  });
   // a page that may not show Vimeo's player (the claude.ai preview) gets the link instead
   document.addEventListener('securitypolicyviolation', e => { if (fvFig && /vimeo/.test(e.blockedURI)) fvNo(); });
   const fvClose = () => {
