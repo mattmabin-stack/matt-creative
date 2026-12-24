@@ -42,4 +42,5 @@ for p in sorted(src.glob('*.dc.html')):
 for i in used: shutil.copy(root / 'assets' / assets[i], out / 'assets' / assets[i])
 shutil.copy(root / 'tools' / 'dc-lite.js', out / 'dc-lite.js')
 (out / '.nojekyll').write_text('')
+shutil.copytree(root / 'home-2027', out / '2027')
 print('pages:', sorted(names.values()), 'assets:', len(used))
