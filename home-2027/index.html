@@ -307,7 +307,7 @@ html.dark .cx-cl img{filter:invert(1)}
 }
 @media(max-height:740px),(max-height:820px) and (min-width:761px) and (max-width:1100px){.cx-cl li:nth-child(n+5){display:none}}
 @media(max-width:760px){
-  .cx-top{top:calc(var(--ct,112px) + 8px)}
+  .cx-top{top:calc(var(--ct,112px) - 22px);padding-bottom:7px;font-size:min(11px,2.75vw);line-height:14px;letter-spacing:.05em;white-space:nowrap}
   .cx-name{top:calc(var(--ct,112px) + 40px);flex-direction:column;font-size:24vw;line-height:.84}
   .cx-name .w:nth-child(2){align-self:flex-end}
   html[data-hero="c"] .cx-facts{left:16px;right:16px;width:auto;bottom:24px;padding:4px 16px 14px;border-radius:14px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
@@ -329,6 +329,8 @@ html.ld0[data-hero="c"] .pt-sw{animation:ptSweep 1.9s cubic-bezier(.5,0,.3,1) .7
 @media(prefers-reduced-motion:reduce){.pt img,.pt canvas{transform:none!important;filter:none!important;animation:none!important}.pt-sw{display:none}}
 html[data-hero="c"] .scene>.ly,html[data-hero="c"] #smoke,html[data-hero="c"] .shade{display:none}
 html[data-hero="c"] .scene{background:#1a0d08}
+/* narrow screens: the title goes on two lines beside the photo instead of running over it */
+@media(min-width:761px) and (max-width:900px){.cx-top{align-items:flex-end;line-height:14px;margin-top:-14px}.cx-top span:first-child{max-width:calc(var(--cs) - 28px)}}
 /* phones and tablets: the portrait moves down with the scroll while his head lifts, and the facts panel fades out of its way. CSS does the moving, so it can't jitter; the numbers match ptShift in the script */
 @keyframes ptStay{0%{transform:none;animation-timing-function:linear}53.125%{transform:translateY(calc(var(--hh)*.289));animation-timing-function:cubic-bezier(.333,.667,.667,1)}100%{transform:translateY(calc(var(--hh)*.4165))}}
 @keyframes factsOff{99%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden}}
@@ -662,11 +664,11 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   </div>
   <div class="peek" id="peek"></div>
   <div class="cx" aria-hidden="true">
-    <div class="cx-top"><span>Graphic &amp; motion design</span><span>Portfolio 2027</span></div>
+    <div class="cx-top"><span>Senior graphic &amp; motion designer</span><span>Portfolio 2027</span></div>
     <div class="cx-name"><span class="w"><b>matt</b></span><span class="w"><span class="lt">mabin</span><i class="dt"></i></span></div>
     <div class="cx-clip"><div class="cx-name"><span class="w"><b>matt</b></span><span class="w"><span class="lt">mabin</span><i class="dt"></i></span></div></div>
   </div>
-  <div class="cx-top cx-rule" aria-hidden="true"><span>Graphic &amp; motion design</span></div>
+  <div class="cx-top cx-rule" aria-hidden="true"><span>Senior graphic &amp; motion designer</span></div>
   <div class="cx-facts">
     <dl><div><dt>Services</dt><dd>Graphic design, motion &amp; web</dd></div><div><dt>Experience</dt><dd>10+ years</dd></div><div class="cl"><dt>Clients I’ve worked with</dt><dd><ul class="cx-cl"><li><img src="img/brands/shell.webp" alt="Shell" width="148" height="137" style="--w:30px"></li><li><img src="img/brands/roche.webp" alt="Roche" width="308" height="160" style="--w:46px"></li><li><img src="img/brands/olympic-channel.webp" alt="Olympic Channel" width="240" height="160" style="--w:42px"></li><li><img src="img/brands/eni.webp" alt="Eni" width="112" height="160" style="--w:24px"></li><li><img src="img/brands/noah.webp" alt="Noah Media Group" width="164" height="160" style="--w:32px"></li><li><img src="img/brands/hallite.webp" alt="Hallite" width="612" height="160" style="--w:64px"></li><li><img src="img/brands/colas-rail.webp" alt="Colas Rail" width="295" height="97" style="--w:60px"></li><li><img src="img/brands/ot-group.webp" alt="OT Group" width="1125" height="160" style="--w:68px"></li></ul></dd></div></dl>
     <a class="btn p" href="#work">See the work</a>
@@ -916,9 +918,11 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   // parallax: layers drift with the mouse and scroll, nearer layers more
   const ptm = document.getElementById('ptm'), cxNames = [...document.querySelectorAll('.cx-name')], cxTop = document.querySelector('.cx-top'), cxRule = document.querySelector('.cx-rule'), logoEl = document.getElementById('logo'), cxFacts = document.querySelector('.cx-facts');
   let NM = null;
+  const GLIDE = .5, pdEls = ['pt', 'scene'].map(id => document.getElementById(id)).concat(document.querySelector('.cx-clip')); // GLIDE: where the opening comes to rest, as a share of the hero's height
   // phones and tablets: how far CSS (ptStay) has moved the portrait down at this scroll, so the flying name changes colour at its edge
   const ptCss = CSS.supports('animation-timeline: scroll()');
-  function ptShift(sy){ if (!ptCss || rm.matches) return 0; const a = H*.34, b = H*.3, u = Math.max(0, Math.min(1, (sy - a)/b)); return .85*(Math.max(0, Math.min(sy, a)) + b*(u - u*u/2)); }
+  function ptShift(sy){ return !ptCss || rm.matches ? 0 : ptHold(sy); }
+  function ptHold(sy){ const a = H*.34, b = H*.3, u = Math.max(0, Math.min(1, (sy - a)/b)); return .85*(Math.max(0, Math.min(sy, a)) + b*(u - u*u/2)); }
   // head lift: the frames of the Gemini video (img/lift2/00-38.webp, upscaled 1.5x), moved by the scroll. On phones and tablets (AUTO) it plays by itself once the page moves, from smaller frames (img/lift-s), and nothing is pinned with scripts there because that jitters on touch screens. Head down to head up. He blinked in 01-15 of the video, so those frames carry his open eyes from frames 00 and 20.
   const liftC = document.getElementById('ptLift'), liftX = liftC.getContext('2d'), liftFrom = 0, liftN = 39, liftF = [];
   const AUTO = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
@@ -1021,7 +1025,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   function nameFrame(){
     if (!NM) return;
     if (AUTO) return nameAuto();
-    const sy = scrollY, P1 = H*0.22, P2 = H*0.6;
+    const sy = scrollY, P1 = H*0.2, P2 = H*0.48;
     const e1 = ease(clamp01(sy/P1)), q = clamp01((sy - P1)/(P2 - P1)), e2 = ease(q);
     const lr = logoEl.getBoundingClientRect();
     const st = lr.width / NM.w, sc = 1 + (st - 1)*e2;
@@ -1031,8 +1035,8 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
     const t = `translate3d(${(cxv - NM.w*sc/2 + mx).toFixed(2)}px,${(cyv - NM.h*sc/2 + sy - NM.top + my).toFixed(2)}px,0) scale(${sc.toFixed(4)})`;
     const op = 1 - clamp01((q - .9)/.1);
     for (const n of cxNames){ n.style.transform = t; n.style.opacity = op; const [a,b] = n.children; a.style.transform = `translateX(${(-NM.g*(1-e1)).toFixed(2)}px)`; b.style.transform = `translateX(${(NM.g*(1-e1)).toFixed(2)}px)`; }
-    liftTo(clamp01((sy - H*0.01)/(H*0.25)));
-    root.style.setProperty('--lo', (1 - op).toFixed(3)); root.style.setProperty('--dg', (1 - clamp01(sy/(H*0.3))).toFixed(3));
+    liftTo(clamp01((sy - H*0.02)/(H*0.42)));
+    logoEl.style.setProperty('--lo', (1 - op).toFixed(3)); for (const n of cxNames) n.style.setProperty('--dg', (1 - clamp01(sy/(H*0.3))).toFixed(3));
     cxRule.style.opacity = cxTop.style.opacity = (1 - clamp01(sy/(H*0.12))).toFixed(3); cxFacts.style.transition = sy > 2 ? "opacity .15s, transform 1s" : ""; cxFacts.style.opacity = sy > 2 ? (1 - clamp01((sy - H*0.05)/(H*0.2))).toFixed(3) : "";
   }
   addEventListener('scroll', nameFrame, {passive:true});
@@ -1042,8 +1046,8 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
     cx += (tx - cx)*0.08; cy += (ty - cy)*0.08;
     const sy = Math.min(scrollY, H);
     // the photo panel slides down a little as you scroll, so the head lift stays in view
-    const pd = AUTO ? 0 : Math.min(sy, H*0.32)*0.55; root.style.setProperty('--pd', pd.toFixed(1)+'px'); root.classList.toggle('pdm', pd > 0);
-    ptm.style.transform = `translate3d(${(-cx*16).toFixed(2)}px,${(-cy*10 + sy*0.28).toFixed(2)}px,0) scale(${(1 + sy/H*0.06).toFixed(4)})`;
+    const pd = AUTO ? 0 : ptHold(sy); for (const el of pdEls) el.style.setProperty('--pd', pd.toFixed(1)+'px'); root.classList.toggle('pdm', pd > 0);
+    ptm.style.transform = `translate3d(${(-cx*16).toFixed(2)}px,${(-cy*10 + Math.min(sy, H*GLIDE)*0.08).toFixed(2)}px,0) scale(${(1 + sy/H*0.06).toFixed(4)})`;
     nameFrame();
     cxRule.style.transform = cxTop.style.transform = `translate3d(${(cx*12).toFixed(2)}px,${(cy*6 - sy*0.1).toFixed(2)}px,0)`;
     for (const l of lys) l.el.style.transform = `translate3d(${(-cx*28*l.d).toFixed(2)}px,${(-cy*16*l.d + sy*l.d*0.35).toFixed(2)}px,0)`;
@@ -1052,6 +1056,49 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   function kick(){ if (!praf && !rm.matches) praf = requestAnimationFrame(para); }
   addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; tx = e.clientX/innerWidth*2 - 1; ty = e.clientY/innerHeight*2 - 1; kick(); }, {passive:true});
   if (!AUTO) addEventListener('scroll', () => { if (!rm.matches && scrollY < H*1.2) para(); }, {passive:true});
+  // Mouse and trackpad: the first scroll down plays the whole opening in one smooth move (portrait down, head up, name into the menu bar) and stops at the showreel.
+  // Scrolling up inside the hero plays it back to the top. After that the page scrolls as normal. Touch screens never come here.
+  if (!AUTO) {
+    let gRaf = 0, gDir = 0, lastT = 0, lastD = 0, tail = false, setT = 0;
+    const rest = () => Math.round(H*GLIDE), jump = y => scrollTo({top:y, behavior:'instant'});
+    const free = e => rm.matches || root.dataset.hero !== 'c' || getComputedStyle(document.body).overflowY === 'hidden' || document.getElementById('fv').classList.contains('on') || (e.target.closest && e.target.closest('.cs,.fv,.mn,input,textarea,select'));
+    const stop = () => { cancelAnimationFrame(gRaf); gRaf = 0; };
+    const glide = dir => {
+      stop(); clearTimeout(setT); gDir = dir;
+      const from = scrollY, to = dir > 0 ? rest() : 0, ms = Math.max(450, 1500*Math.sqrt(Math.abs(to - from)/rest()));
+      let t0 = 0;
+      const step = now => {
+        if (!t0) t0 = now - 16;
+        const t = Math.min(1, (now - t0)/ms), e = t < .4 ? t*t/.4 : 1 - Math.pow((1 - t)/.6, 2)*.6; // quick, soft start and a longer, softer landing
+        jump(from + (to - from)*e); para();
+        gRaf = t < 1 ? requestAnimationFrame(step) : 0;
+      };
+      gRaf = requestAnimationFrame(step);
+    };
+    const inside = dir => dir > 0 ? scrollY < rest() - 2 : scrollY > 0 && scrollY <= rest() + 2;
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || free(e)) return;
+      const dir = Math.sign(e.deltaY), d = Math.abs(e.deltaY), now = e.timeStamp, gap = now - lastT, fading = d < lastD || (d === lastD && d < 40);
+      lastT = now; lastD = d;
+      if (gRaf) { if (e.cancelable) e.preventDefault(); tail = true; if (dir !== gDir) glide(dir); return; }
+      // the rest of the same trackpad push is not a new scroll
+      if (tail && dir === gDir && gap < 90 && fading) { if (e.cancelable) e.preventDefault(); return; }
+      tail = false;
+      if (!inside(dir)) { clearTimeout(setT); if (dir < 0 && scrollY < H*1.6) setT = setTimeout(settle, 220); return; }
+      if (!e.cancelable) { clearTimeout(setT); if (dir < 0) setT = setTimeout(settle, 160); return; }
+      e.preventDefault(); tail = true; glide(dir);
+    }, {passive:false});
+    // an upward scroll that began further down and ran out inside the hero carries on to the top
+    function settle(){ if (!gRaf && scrollY > 0 && scrollY < rest() - 2) glide(-1); }
+    addEventListener('keydown', e => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || free(e)) return;
+      const dir = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey) ? -1 : 0;
+      if (!dir || (e.key === ' ' && e.target.closest && e.target.closest('a,button,[role=button]'))) return;
+      if (gRaf ? dir === gDir : inside(dir)) { e.preventDefault(); if (!gRaf) glide(dir); }
+    });
+    addEventListener('pointerdown', stop, {passive:true}); // a click, or a drag of the scroll bar, takes over at once
+    addEventListener('resize', stop);
+  }
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= .1){ e.target.classList.add('seen'); if (!e.target.classList.contains('card')) io.unobserve(e.target); } else if (!e.isIntersecting && e.target.classList.contains('card')) e.target.classList.remove('seen'); }), {threshold:[0,.12]});
   document.querySelectorAll('.burst').forEach(b => {
