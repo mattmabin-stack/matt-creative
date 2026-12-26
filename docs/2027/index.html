@@ -269,7 +269,9 @@ html[data-hero="b"] .shade.c{background:none}
 html[data-hero="c"] .copy{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
 html[data-hero="c"] .shade.c{background:linear-gradient(to top,color-mix(in srgb,var(--bg) 70%,transparent),transparent 30%)}
 html[data-hero="c"] .scene{clip-path:inset(100% var(--cs,35%) 0 var(--cs,35%) round 14px 14px 0 0);transition:clip-path 1.4s cubic-bezier(.7,0,.3,1) .15s;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
-html.ld0[data-hero="c"] .scene{clip-path:inset(var(--ct,112px) var(--cs,35%) 0 var(--cs,35%) round 14px 14px 0 0)}
+html.ld0[data-hero="c"] .scene{clip-path:inset(calc(var(--ct,112px) + var(--pd,0px)) var(--cs,35%) 0 var(--cs,35%) round 14px 14px 0 0)}
+html.pdm[data-hero="c"] .scene{transition:none}
+#pt{transform:translate3d(0,var(--pd,0px),0)}
 html.dark[data-hero="c"] .scene{background:#120E15}
 html[data-hero="c"] .cx{display:block;position:absolute;inset:0;z-index:5;pointer-events:none}
 .cx-top{position:absolute;left:clamp(16px,2vw,28px);right:clamp(16px,2vw,28px);top:calc(var(--ct,112px) + 22vh);display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line);font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);transform-origin:left;transition:border-color .9s,color .9s}
@@ -325,7 +327,7 @@ html.ld0[data-hero="c"] .pt-sw{animation:ptSweep 1.9s cubic-bezier(.5,0,.3,1) .7
 html[data-hero="c"] .scene>.ly,html[data-hero="c"] #smoke,html[data-hero="c"] .shade{display:none}
 html[data-hero="c"] .scene{background:#1a0d08}
 
-.cx-clip{position:absolute;inset:0;clip-path:inset(var(--ct,112px) var(--cs,35%) 0 var(--cs,35%))}
+.cx-clip{position:absolute;inset:0;clip-path:inset(calc(var(--ct,112px) + var(--pd,0px)) var(--cs,35%) 0 var(--cs,35%))}
 .cx-clip .cx-name{color:#F2EEE9}
 .cx-name,.cx-top{will-change:transform}
 /* the hairline is its own copy of the label row, so it runs behind the portrait */
@@ -1025,6 +1027,8 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   function para(){
     cx += (tx - cx)*0.08; cy += (ty - cy)*0.08;
     const sy = Math.min(scrollY, H);
+    // the photo panel slides down a little as you scroll, so the head lift stays in view
+    const pd = AUTO ? 0 : Math.min(sy, H*0.32)*0.55; root.style.setProperty('--pd', pd.toFixed(1)+'px'); root.classList.toggle('pdm', pd > 0);
     ptm.style.transform = `translate3d(${(-cx*16).toFixed(2)}px,${(-cy*10 + sy*0.28).toFixed(2)}px,0) scale(${(1 + sy/H*0.06).toFixed(4)})`;
     nameFrame();
     cxRule.style.transform = cxTop.style.transform = `translate3d(${(cx*12).toFixed(2)}px,${(cy*6 - sy*0.1).toFixed(2)}px,0)`;
