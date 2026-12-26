@@ -326,6 +326,14 @@ html.ld0[data-hero="c"] .pt-sw{animation:ptSweep 1.9s cubic-bezier(.5,0,.3,1) .7
 @media(prefers-reduced-motion:reduce){.pt img,.pt canvas{transform:none!important;filter:none!important;animation:none!important}.pt-sw{display:none}}
 html[data-hero="c"] .scene>.ly,html[data-hero="c"] #smoke,html[data-hero="c"] .shade{display:none}
 html[data-hero="c"] .scene{background:#1a0d08}
+/* phones and tablets: the portrait moves down with the scroll while his head lifts, and the facts panel fades out of its way. CSS does the moving, so it can't jitter; the numbers match ptShift in the script */
+@keyframes ptStay{0%{transform:none;animation-timing-function:linear}53.125%{transform:translateY(calc(var(--hh)*.289));animation-timing-function:cubic-bezier(.333,.667,.667,1)}100%{transform:translateY(calc(var(--hh)*.4165))}}
+@keyframes factsOff{99%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden}}
+@supports (animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){
+  html.auto[data-hero="c"] .scene,html.auto.dark[data-hero="c"] .scene{background:none}
+  html.auto[data-hero="c"] .pt{background:#1a0d08;border-radius:14px 14px 0 0;animation:ptStay linear both;animation-timeline:scroll(root);animation-range:0px calc(var(--hh)*.64)}
+  html.auto.ld3[data-hero="c"] .cx-facts{animation:factsOff linear forwards;animation-timeline:scroll(root);animation-range:calc(var(--hh)*.03) calc(var(--hh)*.2)}
+}}
 
 .cx-clip{position:absolute;inset:0;clip-path:inset(calc(var(--ct,112px) + var(--pd,0px)) var(--cs,35%) 0 var(--cs,35%))}
 .cx-clip .cx-name{color:#F2EEE9}
@@ -830,7 +838,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
       sc.style.setProperty('--ct', ct+'px'); sc.style.setProperty('--cs', ((W - pw)/2)+'px');
       root.style.setProperty('--ct', ct+'px'); root.style.setProperty('--cs', ((W - pw)/2)+'px');
       size = Math.max(ph*1.05, pw*1.6); py = ct + ph*0.34;
-      const pt = document.getElementById('pt'); pt.style.left = ((W - pw)/2)+'px'; pt.style.top = ct+'px'; pt.style.width = pw+'px'; pt.style.height = ph+'px';
+      const pt = document.getElementById('pt'); root.style.setProperty('--hh', H+'px'); pt.style.left = ((W - pw)/2)+'px'; pt.style.top = ct+'px'; pt.style.width = pw+'px'; pt.style.height = ph+'px';
     }
     for (const m of document.querySelectorAll('.mtn')){ const tall = m.classList.contains('col'); m.style.width = size+'px'; m.style.height = (tall ? size*4/3 : size)+'px'; m.style.left = (px - PX*size)+'px'; m.style.top = (py - PY*size - (tall ? size/3 : 0))+'px'; }
     peak = {x:px, y:py, s:size};
@@ -905,6 +913,9 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   // parallax: layers drift with the mouse and scroll, nearer layers more
   const ptm = document.getElementById('ptm'), cxNames = [...document.querySelectorAll('.cx-name')], cxTop = document.querySelector('.cx-top'), cxRule = document.querySelector('.cx-rule'), logoEl = document.getElementById('logo'), cxFacts = document.querySelector('.cx-facts');
   let NM = null;
+  // phones and tablets: how far CSS (ptStay) has moved the portrait down at this scroll, so the flying name changes colour at its edge
+  const ptCss = CSS.supports('animation-timeline: scroll()');
+  function ptShift(sy){ if (!ptCss || rm.matches) return 0; const a = H*.34, b = H*.3, u = Math.max(0, Math.min(1, (sy - a)/b)); return .85*(Math.max(0, Math.min(sy, a)) + b*(u - u*u/2)); }
   // head lift: the frames of the Gemini video (img/lift2/00-38.webp, upscaled 1.5x), moved by the scroll. On phones and tablets (AUTO) it plays by itself once the page moves, from smaller frames (img/lift-s), and nothing is pinned with scripts there because that jitters on touch screens. Head down to head up. He blinked in 01-15 of the video, so those frames carry his open eyes from frames 00 and 20.
   const liftC = document.getElementById('ptLift'), liftX = liftC.getContext('2d'), liftFrom = 0, liftN = 39, liftF = [];
   const AUTO = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
@@ -953,7 +964,7 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   // Phones and tablets: once the page moves, the name shrinks up into the menu bar by itself. It flies as a fixed layer, so the scroll can't shake it.
   // Two copies: dark letters outside the photo, light letters inside it, like the big name.
   let fly = null, flyKey = '';
-  function flyClip(){ if (fly) fly.lt.style.clipPath = `inset(${Math.max(0, (W < 760 ? 84 : 96) - scrollY)}px var(--cs) ${Math.max(0, innerHeight - H + scrollY)}px var(--cs))`; }
+  function flyClip(){ if (fly) fly.lt.style.clipPath = `inset(${Math.max(0, (W < 760 ? 84 : 96) - scrollY + ptShift(scrollY))}px var(--cs) ${Math.max(0, innerHeight - H + scrollY)}px var(--cs))`; }
   function flyRest(){ // settled: show the real name in the hero, or the real logo in the menu bar
     fly.el.style.visibility = 'hidden';
     for (const n of cxNames) n.style.visibility = moved ? 'hidden' : '';
