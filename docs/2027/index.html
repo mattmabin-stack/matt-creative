@@ -571,6 +571,9 @@ html.csx .cs article.on>:nth-child(n+6){transition-delay:.5s}
 @media(hover:hover){.reel:hover img{transform:scale(1.02);filter:brightness(.7)}.reel:hover .pl{transform:translate(-50%,-50%) scale(1.05)}}
 .film.reel .tm{height:32px;padding:0 13px;background:rgba(11,10,15,.78);color:#fff}.film.reel .tm b,.film.reel .tm svg{display:none}
 .fv-m video{position:absolute;inset:0;width:100%;height:100%;background:#0B0A0F;opacity:0;transition:opacity .4s}.fv-m.rdy video{opacity:1}
+/* the video is still loading: a thin orange line runs along the bottom of the picture */
+.fv-m.wait::after{content:"";position:absolute;left:0;bottom:0;z-index:1;width:35%;height:4px;background:var(--or);pointer-events:none;animation:fvWait 1.2s ease-in-out infinite alternate}
+@keyframes fvWait{to{left:65%}}
 /* brands: one colour, so the row stays quiet */
 .brands{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(36px,4.5vw,60px) 0}
 .brands li{width:calc(100%/7);display:grid;place-items:center;padding:0 8px}
@@ -1200,9 +1203,13 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
     fvX.focus({preventScroll:true});
     if (file) {
       const v = document.createElement('video');
-      v.controls = true; v.playsInline = true; v.src = file; v.setAttribute('aria-label', f[1]);
-      v.addEventListener('loadeddata', () => fvM.classList.add('rdy')); v.addEventListener('error', fvNo);
-      fvM.appendChild(v); const go = v.play(); if (go) go.catch(() => {}); return;
+      v.controls = true; v.playsInline = true; v.src = PHONE && f[4] || file; v.setAttribute('aria-label', f[1]);
+      const wait = on => { if (v.isConnected) fvM.classList.toggle('wait', on); };
+      v.addEventListener('loadeddata', () => fvM.classList.add('rdy')); v.addEventListener('error', () => { wait(false); fvNo(); });
+      v.addEventListener('waiting', () => wait(true)); for (const t of ['playing', 'pause', 'ended']) v.addEventListener(t, () => wait(false));
+      fvM.appendChild(v); wait(true);
+      // a phone that won't start it by itself still gets the player, with its own play button
+      const go = v.play(); if (go) go.catch(() => { wait(false); if (v.isConnected && !v.error) fvM.classList.add('rdy'); }); return;
     }
     if (f[3] || PREVIEW) { fvM.classList.add('no'); return; }
     const p = document.createElement('iframe');
@@ -1221,14 +1228,16 @@ html.mnx .mn-l a,html.mnx .mn-f{opacity:1;transform:none;transition:opacity .5s 
   document.addEventListener('securitypolicyviolation', e => { if (fvFig && /vimeo/.test(e.blockedURI)) fvNo(); });
   // the showreel is a file on this site, so it plays everywhere, the preview included
   const reelF = document.getElementById('reelF'), reelB = document.createElement('button');
-  const REEL = [0, 'Showreel', '0:45', 'media/showreel-2027.mp4'];
+  const REEL = [0, 'Showreel', '0:45', 'media/showreel-2027.mp4', 'media/showreel-2027-phone.mp4'];
+  // phones and tablets get a lighter copy (720p, 10 MB instead of 25), so it doesn't keep stopping on mobile data
+  const PHONE = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
   reelB.type = 'button'; reelB.setAttribute('aria-label', 'Play now: showreel, 0:45, with sound');
   reelB.innerHTML = `<span class="tm">0:45</span><span class="pl">${TRI}Play now</span>`;
   reelB.addEventListener('click', () => fvOpen(REEL, reelF, reelF.querySelector('img'))); reelF.appendChild(reelB);
   const fvClose = () => {
     if (!fvFig) return;
     const fg = fvFig; fvFig = null; clearTimeout(fvTm);
-    const i = fvM.querySelector('iframe,video'); if (i) { if (i.pause) i.pause(); i.remove(); } fvM.classList.remove('no');
+    const i = fvM.querySelector('iframe,video'); if (i) { if (i.pause) i.pause(); i.remove(); } fvM.classList.remove('no', 'wait');
     fv.classList.remove('go');
     const an = fvAn = fvM.animate([FULL, fvAt(fg)], {duration: rm.matches ? 0 : 460, easing:'cubic-bezier(.4,0,.1,1)', fill:'both'});
     an.finished.then(() => { fg.style.visibility = ''; fv.classList.remove('on'); fvM.innerHTML = ''; }, () => { fg.style.visibility = ''; });
